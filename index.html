@@ -268,8 +268,8 @@ function gap(a, b) { return Math.round((parseDay(b) - parseDay(a)) / 864e5); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
 function blank() {
-  return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice(), chapters: ALL11.slice(0, 9)}, cards: {}, days: {}, ds: {}, nd: {d: "", n: 0},
-          set: {len: 12, perDay: 25, ret: 0.9, write: false, kinds: {work: 1, interview: 1, q: 1, formula: 1, gist: 0, word: 0}}, focus: "all", hide: {}, t: 0, v: 4};
+  return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice(), chapters: ALL11.slice(0, 9), "book-numerical": ALL11.slice()}, cards: {}, days: {}, ds: {}, nd: {d: "", n: 0},
+          set: {len: 12, perDay: 25, ret: 0.9, write: false, kinds: {work: 1, interview: 1, q: 1, formula: 1, gist: 0, word: 0}}, focus: "all", hide: {}, t: 0, v: 5};
 }
 function load() {
   try {
@@ -308,7 +308,9 @@ function migrate(s) {
     if (s.focus === "gist" || s.focus === "word") s.focus = "all";
     s.t = Date.now();
   }
-  if (s.v < 4) s.v = 4;
+  // v5 (2026-12-09): Machine's Arithmetic is in, for its job and interview cards.
+  if (s.v < 5) { s.sel["book-numerical"] = ALL11.slice(); s.t = Date.now(); }
+  if (s.v < 5) s.v = 5;
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
   return s;
 }
