@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex.css">
 <style>
 /* VOICE everyday study app, upbeat but calm, opened in a spare minute on a Poco X3 Pro (393 x ~800 CSS px)
    IDEA a polished Android study app: a bold blue home band with today's ring, big rounded cards you flick away
@@ -19,7 +20,7 @@
 --bg:light-dark(#f2f4fa,#0b1020);--surf:light-dark(#ffffff,#151b2e);--surf2:light-dark(#e9edf8,#1d2541);--ink:light-dark(#0e1530,#eef1fb);--mut:light-dark(#5b6480,#98a2c3);--line:light-dark(#dfe3ef,#262f50);
 --pri:light-dark(#2f5bea,#5b7cff);--pri2:light-dark(#1d3db8,#2f4fd6);--onpri:#fff;--soft:light-dark(#e6ecff,#1c2650);
 --miss:light-dark(#e5484d,#ff6369);--shaky:light-dark(#d48806,#ffb340);--solid:light-dark(#2f5bea,#6d8bff);--easy:light-dark(#12a150,#2fd479);
---kg:light-dark(#2f5bea,#7d97ff);--kw:light-dark(#0b8f8a,#3cd1c9);--kq:light-dark(#7a45e6,#b18cff);--kf:light-dark(#e2542f,#ff8a65);--kj:light-dark(#c2255c,#f783ac);--ki:light-dark(#0f8a4f,#4cd38a);
+--kg:light-dark(#2f5bea,#7d97ff);--kw:light-dark(#0b8f8a,#3cd1c9);--kq:light-dark(#7a45e6,#b18cff);--kf:light-dark(#e2542f,#ff8a65);--kj:light-dark(#c2255c,#f783ac);--ki:light-dark(#0f8a4f,#4cd38a);--kn:light-dark(#b8860b,#f5c451);
 --code:light-dark(#f3f5fb,#0f1426);--sh:0 1px 2px rgba(14,21,48,.06),0 8px 24px rgba(14,21,48,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -72,7 +73,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fc span{color:var(--mut);font-weight:600}
 /* Cards */
 .kc{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:20px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.k-gist{--c:var(--kg)}.k-word{--c:var(--kw)}.k-quiz,.k-review{--c:var(--kq)}.k-formula{--c:var(--kf)}.k-work{--c:var(--kj)}.k-interview{--c:var(--ki)}
+.k-gist{--c:var(--kg)}.k-word{--c:var(--kw)}.k-quiz,.k-review{--c:var(--kq)}.k-formula{--c:var(--kf)}.k-work{--c:var(--kj)}.k-interview{--c:var(--ki)}.k-notation{--c:var(--kn)}
 .src{font-size:13px;color:var(--mut);font-weight:600;text-align:right}
 .chead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card{position:relative;background:var(--surf);border-radius:26px;padding:20px;box-shadow:var(--sh);touch-action:pan-y;will-change:transform}
@@ -113,6 +114,7 @@ textarea:focus{border-color:var(--pri);outline:0}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px max(14px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .dock .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .dock .in.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dock .in.one{grid-template-columns:minmax(0,1fr)}
 .dock .hint{max-width:560px;margin:0 auto 8px;font-size:13px;color:var(--mut);text-align:center;font-weight:600}
 .g{min-height:64px;border-radius:16px;border:0;font-weight:800;display:grid;place-items:center;line-height:1.1;padding:6px 2px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--surf))}
 .g small{font-weight:600;font-size:12px;opacity:.85}
@@ -207,6 +209,18 @@ nav.tabs a.on span.p{background:var(--soft);color:var(--pri)}
 .peek{cursor:pointer;transition:transform .12s}.peek:active{transform:scale(.98)}
 .peekgo{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:14px;font-weight:700;font-size:15px;color:var(--pri)}
 .peekgo svg{width:18px;height:18px}
+.fu{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ki) 10%,transparent)}
+.fu>b{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ki);text-transform:uppercase;letter-spacing:.04em}
+.fu>b svg{width:16px;height:16px}.fu p{margin:6px 0 0}.fu .md{margin-top:8px}
+.timer{height:6px;border-radius:3px;background:var(--surf2);overflow:hidden;margin:14px 0 2px}
+.timer i{display:block;height:100%;background:var(--ki);transform-origin:left;animation:tmr linear forwards}
+@keyframes tmr{from{transform:scaleX(1)}to{transform:scaleX(0);background:var(--miss)}}
+textarea.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
+.weakb{margin:12px 0 0;justify-content:center;gap:8px;background:var(--surf);box-shadow:var(--sh);color:var(--ink)}
+.weakb svg{width:18px;height:18px;color:var(--miss)}.weakb span{background:var(--miss);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px}
+.mx{overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:8px 0;font-size:1.05em;-webkit-overflow-scrolling:touch}
+.mx .katex-display{margin:0}.mi .katex{font-size:1.05em}
+.nq{font-size:17px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -219,10 +233,10 @@ nav.tabs a.on span.p{background:var(--soft);color:var(--pri)}
 <script>
 {
 const KEY = "rv1";
-const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula", work: "At work", interview: "Interview"};
-const TYPES = [["work", "At work", "Situations, bugs, code and decisions from the job"], ["interview", "Interview", "Questions as interviewers ask them, with the follow-up"], ["q", "Q&A", "Chapter tests and review questions"], ["gist", "Ideas", "The main idea of each section"], ["formula", "Formulas", "Write it, say where it is used"], ["word", "Words", "Definitions"]];
+const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula", work: "At work", interview: "Interview", notation: "Notation"};
+const TYPES = [["work", "At work", "Situations, bugs, code and decisions from the job"], ["interview", "Interview", "Questions as interviewers ask them, with the follow-up"], ["notation", "Notation", "Read paper maths: one symbol or line at a time"], ["q", "Desk Q&A", "Long chapter tests and review questions. Off in rounds; use the Desk focus when you have paper"], ["gist", "Ideas", "The main idea of each section"], ["formula", "Formulas", "Write it, say where it is used"], ["word", "Words", "Definitions"]];
 const typeOf = c => c.k === "quiz" || c.k === "review" ? "q" : c.k;
-const FOCUS = [["all", "Mixed"], ["work", "Work"], ["interview", "Interview"], ["q", "Q&A"], ["formula", "Formulas"], ["gist", "Ideas"], ["word", "Words"]];
+const FOCUS = [["all", "Mixed"], ["work", "Work"], ["interview", "Interview"], ["notation", "Notation"], ["formula", "Formulas"], ["q", "Desk"], ["gist", "Ideas"], ["word", "Words"]];
 const LONG = c => c.k === "quiz" || c.k === "review";
 const ALL11 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const GRADES = [["Missed", "g0"], ["Shaky", "g1"], ["Solid", "g2"], ["Easy", "g3"]];
@@ -233,8 +247,11 @@ const FURTHER = {
   quiz: ["Which step would trip you up in an interview?", "Explain the answer in two sentences."],
   review: ["Which step would trip you up in an interview?", "What one idea does the answer turn on?"],
   work: ["Where could this bite you in your own projects?", "What would you log or test to catch it early?"],
-  interview: ["Say your answer out loud in under a minute.", "Give one example from your own projects."]};
+  interview: ["Say your answer out loud in under a minute.", "Give one example from your own projects."],
+  notation: ["Say the line out loud in words.", "Where have you seen this symbol in a paper or a docstring?"]};
 const IC = {
+  undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   book: '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/>',
   chart: '<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
@@ -273,7 +290,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;",
 
 function blank() {
   return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice(), chapters: ALL11.slice(0, 9), "book-numerical": ALL11.slice()}, cards: {}, days: {}, ds: {}, nd: {d: "", n: 0},
-          set: {len: 12, perDay: 25, ret: 0.9, write: false, kinds: {work: 1, interview: 1, q: 1, formula: 1, gist: 0, word: 0}}, focus: "all", hide: {}, t: 0, v: 5};
+          set: {len: 12, perDay: 15, ret: 0.9, write: false, kinds: {work: 1, interview: 1, notation: 1, formula: 1, q: 0, gist: 0, word: 0}, timer: 0}, focus: "all", hide: {}, t: 0, v: 6};
 }
 function load() {
   try {
@@ -314,7 +331,14 @@ function migrate(s) {
   }
   // v5 (2026-12-09): Machine's Arithmetic is in, for its job and interview cards.
   if (s.v < 5) { s.sel["book-numerical"] = ALL11.slice(); s.t = Date.now(); }
-  if (s.v < 5) s.v = 5;
+  // v6 (2026-12-09, after the review): long Q&A cards leave the rounds (Desk focus keeps them),
+  // a notation track starts, and new cards drop to 15 a day for spare minutes.
+  if (s.v < 6) {
+    Object.assign(s.set.kinds, {q: 0, notation: 1});
+    if (s.set.perDay === 25) s.set.perDay = 15;
+    s.t = Date.now();
+  }
+  if (s.v < 6) s.v = 6;
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
   return s;
 }
@@ -349,13 +373,16 @@ function schedule(st, g) {
 const ivText = d => d <= 1 ? "tomorrow" : d < 31 ? d + " days" : d < 365 ? Math.round(d / 30) + " mo" : "1 yr";
 
 // ---------- text ----------
+// Maths is rendered at build time (KaTeX) and stored in deck.math; cards hold @@M12@@ (inline) or a line @@D12@@ (display).
+const mathTok = h => h.replace(/@@M(\d+)@@/g, (m, n) => deck && deck.math ? '<span class="mi">' + deck.math[+n] + "</span>" : m);
+function plainMath(s) { return String(s).replace(/@@[MD](\d+)@@/g, (m, n) => deck && deck.tex ? "$" + deck.tex[+n] + "$" : m); }
 function inline(s) {
-  return String(s).split(/(`[^`\n]+`)/).map(p => {
+  return mathTok(String(s).split(/(`[^`\n]+`)/).map(p => {
     if (p.length > 1 && p[0] === "`" && p.endsWith("`")) return "<code>" + esc(p.slice(1, -1)) + "</code>";
     return esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[\s(])\*(\S(?:[^*\n]*?\S)?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>")
       .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
-  }).join("");
+  }).join(""));
 }
 function md(src) {
   const L = String(src).split("\n"), out = [];
@@ -369,6 +396,8 @@ function md(src) {
       i++; out.push("<pre><code>" + esc(b.join("\n")) + "</code></pre>"); continue;
     }
     if (!l.trim()) { i++; continue; }
+    const dm = /^\s*@@D(\d+)@@\s*$/.exec(l);
+    if (dm) { out.push('<div class="mx">' + (deck && deck.math ? deck.math[+dm[1]] : "") + "</div>"); i++; continue; }
     if (/^\s*\|/.test(l)) {
       const rows = [];
       while (i < L.length && /^\s*\|/.test(L[i])) { if (!/^\s*\|?[\s:|-]+$/.test(L[i])) rows.push(L[i]); i++; }
@@ -386,7 +415,7 @@ function md(src) {
       continue;
     }
     const p = [];
-    while (i < L.length && L[i].trim() && !/^\s*```/.test(L[i]) && !/^\s*\|/.test(L[i]) && !(isList(L[i]) && p.length)) {
+    while (i < L.length && L[i].trim() && !/^\s*```/.test(L[i]) && !/^\s*\|/.test(L[i]) && !/^\s*@@D\d+@@\s*$/.test(L[i]) && !(isList(L[i]) && p.length)) {
       p.push(inline(L[i].replace(/^#{1,4}\s+(.*)$/, "**$1**"))); i++;
     }
     out.push("<p>" + p.join("<br>") + "</p>");
@@ -396,14 +425,14 @@ function md(src) {
 
 // ---------- choosing cards ----------
 function where(c) { const b = bookName[c.b] || c.b; return c.s ? b + " " + c.s : b + " · ch " + c.c; }
-function inSel(c) { const s = S.sel[c.b]; return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id] && S.set.kinds[typeOf(c)] !== 0; }
-function inFocus(c) { const f = S.focus || "all"; return f === "all" || S.set.kinds[f] === 0 || typeOf(c) === f; }
+function inSel(c) { const s = S.sel[c.b], ty = typeOf(c); return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id] && (S.set.kinds[ty] !== 0 || S.focus === ty); }
+function inFocus(c) { const f = S.focus || "all"; return f === "all" || typeOf(c) === f; }
 function pool(all) { return deck.cards.filter(c => inSel(c) && (all || inFocus(c))); }
 function newLeft() { return Math.max(0, S.set.perDay - (S.nd.d === today() ? S.nd.n : 0)); }
 function plan(all) {
   const t = today(), p = pool(all);
   const due = p.filter(c => S.cards[c.id] && S.cards[c.id].due <= t).sort((a, b) => nowR(S.cards[a.id]) - nowR(S.cards[b.id]));
-  const fresh = p.filter(c => !S.cards[c.id]).sort((a, b) => bookIdx[a.b] - bookIdx[b.b] || a.c - b.c || LONG(a) - LONG(b) || a.i - b.i);
+  const fresh = p.filter(c => !S.cards[c.id]).sort((a, b) => (a.k === "notation") - (b.k === "notation") || (a.k === "notation" ? a.i - b.i : bookIdx[a.b] - bookIdx[b.b] || a.c - b.c || LONG(a) - LONG(b) || a.i - b.i));
   return {due, fresh};
 }
 // New cards alternate between books (interleaving), each book in reading order.
@@ -417,7 +446,8 @@ function interleave(fresh) {
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function item(c) {
   const st = S.cards[c.id];
-  return {c, rev: c.k === "word" && st && st.n >= 2 && Math.random() < 0.5, conf: null, typed: "", shown: false, tries: 0, write: S.set.write};
+  const code = c.k === "work" && c.t === "Code";
+  return {c, rev: c.k === "word" && st && st.n >= 2 && Math.random() < 0.5, conf: null, typed: "", shown: false, tries: 0, write: S.set.write || code, code, t0: 0, fu: 0};
 }
 function buildRound(len) {
   const {due, fresh} = plan(), out = [], cap = S.focus === "q" ? 99 : 3;
@@ -428,13 +458,23 @@ function buildRound(len) {
   // Job cards first: work and interview cards alternate, with one other card after every two.
   const wq = interleave(fresh.filter(c => c.k === "work")), iq = interleave(fresh.filter(c => c.k === "interview")), wk = [];
   for (let a = 0; a < Math.max(wq.length, iq.length); a++) { if (a < wq.length) wk.push(wq[a]); if (a < iq.length) wk.push(iq[a]); }
-  const rest = interleave(fresh.filter(c => c.k !== "work" && c.k !== "interview")), mixed = [];
-  for (let a = 0, b = 0; a < wk.length || b < rest.length;) { for (let k = 0; k < 2 && a < wk.length; k++) mixed.push(wk[a++]); if (b < rest.length) mixed.push(rest[b++]); }
+  // Pattern: job, job, notation, job, job, other. Notation goes in level order (L1 first).
+  const nt = fresh.filter(c => c.k === "notation"), rest = interleave(fresh.filter(c => c.k !== "work" && c.k !== "interview" && c.k !== "notation")), mixed = [];
+  for (let a = 0, b = 0, m = 0, turn = 0; a < wk.length || b < rest.length || m < nt.length; turn++) {
+    for (let k = 0; k < 2 && a < wk.length; k++) mixed.push(wk[a++]);
+    if (turn % 2 === 0 ? m < nt.length : b >= rest.length && m < nt.length) mixed.push(nt[m++]); else if (b < rest.length) mixed.push(rest[b++]);
+  }
   const fq = mixed.find(LONG);
   if (fq && n > 0 && !long) { add(fq); n--; }
   for (const c of mixed) { if (n <= 0) break; if (c !== fq && add(c)) n--; }
   return {q: shuffle(out).map(item), pos: 0, res: [], missed: [], conf: []};
 }
+// Weak drill: job and notation cards you graded Missed or Shaky last time, or that keep slipping.
+function weakCards() {
+  return pool(true).filter(c => (c.k === "work" || c.k === "interview" || c.k === "notation") && S.cards[c.id] && (S.cards[c.id].g <= 1 || S.cards[c.id].d >= 8))
+    .sort((x, y) => nowR(S.cards[x.id]) - nowR(S.cards[y.id]));
+}
+function weakRound() { return {q: shuffle(weakCards().slice(0, S.set.len)).map(item), pos: 0, res: [], missed: [], conf: [], weak: true}; }
 function chapterRound(b, ch) {
   const cs = deck.cards.filter(c => c.b === b && c.c === ch && !S.hide[c.id]);
   const seen = cs.filter(c => S.cards[c.id]).sort((x, y) => nowR(S.cards[x.id]) - nowR(S.cards[y.id]));
@@ -451,6 +491,8 @@ function logDay(isReview, g, conf) {
 }
 function grade(g) {
   const it = round.q[round.pos], c = it.c, st = S.cards[c.id], t = today();
+  round.undo = {pos: round.pos, id: c.id, prev: st ? Object.assign({}, st) : null, nd: Object.assign({}, S.nd), day: S.days[t], ds: S.ds[t] ? S.ds[t].slice() : null,
+    q: round.q.slice(), res: round.res.slice(), missed: round.missed.slice(), conf: round.conf.slice(), t};
   if (!st) { if (S.nd.d !== t) S.nd = {d: t, n: 0}; S.nd.n++; }
   if (it.tries === 0) logDay(!!st && st.last !== t, g, it.conf);
   S.cards[c.id] = schedule(st, g);
@@ -468,29 +510,59 @@ function grade(g) {
   window.scrollTo(0, 0);
 }
 
+function undoGrade() {
+  const u = round && round.undo; if (!u) return;
+  if (u.prev) S.cards[u.id] = u.prev; else delete S.cards[u.id];
+  S.nd = u.nd;
+  if (u.day == null) delete S.days[u.t]; else S.days[u.t] = u.day;
+  if (u.ds) S.ds[u.t] = u.ds; else delete S.ds[u.t];
+  Object.assign(round, {pos: u.pos, q: u.q, res: u.res, missed: u.missed, conf: u.conf, undo: null});
+  save(); sync.card(u.id); sync.meta(); render(); toast("Grade undone");
+}
+
 // ---------- views ----------
-function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (c.k === "work" || c.k === "interview" ? " · " + esc(c.t) : "") + (rev ? " · reversed" : "") + "</span>"; }
+function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (c.k === "work" || c.k === "interview" ? " · " + esc(c.t) : c.k === "notation" ? " · L" + c.lv : "") + (rev ? " · reversed" : "") + "</span>"; }
 function cardBody(it, open) {
   const c = it.c;
   let h = "";
   if (c.k === "work") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">What would you do? Answer before you look.</p>');
   else if (c.k === "interview") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Answer out loud, as you would in the interview.</p>');
   else if (LONG(c)) h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Work it out on paper first.</p>');
+  else if (c.k === "notation") h += '<div class="q md nq">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">' + (ASKN[c.t] || "Read it.") + "</p>");
+  else if (c.k === "formula" && c.x) h += '<div class="q md nq">' + md(c.x) + "</div>" + (open ? "" : '<p class="ask">' + ASKN.Decode + "</p>");
   else if (c.k === "formula") h += '<div class="front">' + inline(c.f) + "</div>" + (open ? "" : '<p class="ask">Write the formula. Where is it used?</p>');
   else if (c.k === "word" && it.rev) h += '<div class="front def">' + inline(c.a) + "</div>" + (open ? "" : '<p class="ask">Which term is this?</p>');
   else if (c.k === "word") h += '<div class="front">' + inline(c.f) + "</div>" + (open ? "" : '<p class="ask">What does it mean?</p>');
   else h += '<div class="front">' + inline(c.t) + "</div>" + (open ? "" : '<p class="ask">What is the main idea?</p>');
   return h;
 }
+// Interview answers end with **Follow-up:** "question" → answer. Split it so the follow-up is asked, then revealed.
+function splitFollow(a) {
+  const k = a.indexOf("**Follow-up:**");
+  if (k < 0) return null;
+  const rest = a.slice(k + 14).trim(), arrow = rest.indexOf("→");
+  if (arrow < 0) return null;
+  return {main: a.slice(0, k).trim(), q: rest.slice(0, arrow).trim().replace(/^"|"$/g, ""), ans: rest.slice(arrow + 1).trim()};
+}
+const ASKN = {"Read it": "Say it out loud in words.", "To code": "Write it in NumPy or PyTorch.", "Symbols": "What does each symbol mean? Shapes too.",
+  "Work it": "Work it through with the numbers.", "To maths": "Write this code as maths notation.", "Spot it": "What's wrong with this notation?", "Decode": "What does it compute, and where is it used?"};
 function cardFace(it, open) {
   const c = it.c;
   let h = '<div class="chead">' + chip(c, it.rev) + '<span class="src">' + esc(where(c)) + "</span></div>";
   h += '<div class="body' + (open ? " asked" : "") + '">' + cardBody(it, open);
-  if (!open && it.write) h += '<textarea id="typed" placeholder="Your answer" aria-label="Your answer">' + esc(it.typed) + "</textarea>";
+  if (!open && (c.k === "interview" || c.k === "notation") && S.set.timer) {
+    if (!it.t0) it.t0 = Date.now();
+    h += '<div class="timer" aria-hidden="true"><i style="animation-duration:' + S.set.timer + "s;animation-delay:-" + ((Date.now() - it.t0) / 1000).toFixed(1) + 's"></i></div>';
+  }
+  if (!open && it.write) h += '<textarea id="typed" class="' + (it.code ? "mono" : "") + '" placeholder="' + (it.code ? "Type the key 2-3 lines" : "Your answer") + '" aria-label="Your answer" spellcheck="false" autocapitalize="off">' + esc(it.typed) + "</textarea>";
   h += "</div>";
   if (open) {
     if (it.typed.trim()) h += '<div class="mine"><b>You wrote</b>' + esc(it.typed) + "</div>";
-    h += '<div class="ans md">' + (c.k === "word" && it.rev ? "<p><strong>" + inline(c.f) + "</strong></p>" : "") + md(c.a) + "</div>";
+    const sf = c.k === "interview" && splitFollow(c.a);
+    if (sf) {
+      h += '<div class="ans md">' + md(sf.main) + "</div>";
+      h += '<div class="fu"><b>' + icon("chat") + " They follow up</b><p>" + inline(sf.q) + "</p>" + (it.fu ? '<div class="md">' + md(sf.ans) + "</div>" : '<p class="ask">Answer it out loud too.</p>') + "</div>";
+    } else h += '<div class="ans md">' + (c.k === "word" && it.rev ? "<p><strong>" + inline(c.f) + "</strong></p>" : "") + md(c.a) + "</div>";
     if (it.tries) h += '<p class="flag">You missed this one a moment ago.</p>';
     const f = FURTHER[c.k]; h += '<p class="further">' + icon("bulb") + "<span>" + f[c.i % f.length] + "</span></p>";
   }
@@ -506,9 +578,12 @@ function viewRound() {
   let h = '<div class="rbar"><a href="#" class="x" aria-label="End round">' + icon("x") + '</a><div class="prog"><i style="width:' + (100 * round.pos / round.q.length) +
     '%"></i></div><span class="cnt">' + (round.pos + 1) + "/" + round.q.length + "</span></div>";
   h += '<div class="card in' + (it.shown ? "" : " fresh") + '" id="card"><div class="tint" id="tint"></div>' + cardFace(it, it.shown) + "</div>";
-  h += '<div class="acts">' + (it.shown ? "" : '<button id="wr" class="' + (it.write ? "on" : "") + '">' + icon("pen") + "Write</button>") +
+  const needFu = it.shown && !it.fu && it.c.k === "interview" && splitFollow(it.c.a);
+  h += '<div class="acts">' + (round.undo && round.undo.pos === round.pos - 1 ? '<button id="undo">' + icon("undo") + "Undo</button>" : "") + (it.shown ? "" : '<button id="wr" class="' + (it.write ? "on" : "") + '">' + icon("pen") + "Write</button>") +
     '<button id="ask">' + icon("chat") + 'Ask Claude</button><button id="hide">' + icon("hide") + "Hide</button></div>";
-  if (it.shown) {
+  if (needFu) {
+    h += '<div class="dock"><div class="in one"><button class="btn pri" id="fu">Show the follow-up answer</button></div></div>';
+  } else if (it.shown) {
     h += '<div class="dock"><p class="hint">' + (it.conf === "sure" ? "You felt sure. Be honest if you missed it." : "Swipe right for Solid, left for Missed") + '</p><div class="in">' +
       GRADES.map((g, i) => {
         const d = gap(today(), schedule(st, i).due);
@@ -530,13 +605,17 @@ function viewRound() {
   };
   app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { it.conf = b.dataset.c; it.shown = true; render(); window.scrollTo(0, 0); });
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
-  if (it.shown) swipe(document.getElementById("card"));
+  const fb = document.getElementById("fu");
+  if (fb) fb.onclick = () => { it.fu = 1; render(); };
+  const ub = document.getElementById("undo");
+  if (ub) ub.onclick = undoGrade;
+  if (it.shown && !needFu) swipe(document.getElementById("card"));
 }
 // Swipe the revealed card: right = Solid, left = Missed.
 function swipe(el) {
   const tint = document.getElementById("tint");
   let x0 = 0, y0 = 0, dx = 0, on = false, horiz = null;
-  el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; on = true; horiz = null; x0 = e.clientX; y0 = e.clientY; dx = 0; });
+  el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; if (e.target.closest(".scroll, pre, .mx, textarea, .fu")) return; on = true; horiz = null; x0 = e.clientX; y0 = e.clientY; dx = 0; });
   el.addEventListener("pointermove", e => {
     if (!on) return;
     dx = e.clientX - x0; const dy = e.clientY - y0;
@@ -622,7 +701,9 @@ function viewToday() {
       : '<p class="s" style="margin:0;font-weight:600">' + (fresh.length ? "Spacing is doing its work. Come back tomorrow." : due.length ? "Nothing in this focus. Try Mixed." : "Tick your next finished chapter.") + "</p>";
   }
   h += "</section>";
-  h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.filter(f => f[0] === "all" || S.set.kinds[f[0]] !== 0).map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
+  h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.filter(f => f[0] === "all" || f[0] === "q" || S.set.kinds[f[0]] !== 0).map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
+  const weak = weakCards().length;
+  if (weak) h += '<button class="btn wide weakb" id="weak">' + icon("bolt") + " Drill weak cards <span>" + weak + "</span></button>";
   if (r.q.length) h += '<h2>Up next</h2><div class="card peek" id="peek" role="button" tabindex="0" aria-label="Answer this card">' + '<div class="chead">' + chip(r.q[0].c, r.q[0].rev) + '<span class="src">' + esc(where(r.q[0].c)) + "</span></div>" + cardBody(r.q[0], false) + '<div class="peekgo">Tap to answer ' + icon("next") + "</div></div>";
   h += '<div class="tiles"><div class="tile"><b>' + dueAll + '</b><span>due now</span></div><div class="tile"><b>' + newLeft() + '</b><span>new left</span></div><div class="tile"><b>' + done + "</b><span>done today</span></div></div>";
   h += '<h2>Next 7 days</h2><div class="box">' + forecast() + "</div>";
@@ -631,6 +712,8 @@ function viewToday() {
   app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.focus = b.dataset.f; save(); render(); });
   const go = document.getElementById("go");
   if (go) go.onclick = () => { round = r; location.hash = "round"; };
+  const wb = document.getElementById("weak");
+  if (wb) wb.onclick = () => { round = weakRound(); location.hash = "round"; };
   const pk = document.getElementById("peek");
   if (pk) pk.onclick = pk.onkeydown = e => { if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; round = r; location.hash = "round"; };
   const qk = document.getElementById("quick");
@@ -804,6 +887,7 @@ function viewChapters() {
   h += '<div class="setrow"><label for="len">Cards per round</label>' + pickBtn("len", S.set.len + " cards") + "</div>";
   h += '<div class="setrow"><label for="pd">New cards a day</label>' + pickBtn("pd", S.set.perDay + " a day") + "</div>";
   h += '<div class="setrow"><label for="ret">Recall target</label>' + pickBtn("ret", RET.find(o => o[0] === S.set.ret)[1]) + "</div>";
+  h += '<div class="setrow"><label for="tmr">Answer timer<small class="note" style="display:block;font-weight:500">Interview and notation cards</small></label>' + pickBtn("tmr", S.set.timer ? S.set.timer + " seconds" : "Off") + "</div>";
   h += '<div class="setrow"><label for="wrt">Write box open</label><span class="sw"><input type="checkbox" id="wrt"' + (S.set.write ? " checked" : "") + "><i></i></span></div>";
   if (hid) h += '<div class="setrow"><label>' + hid + " hidden card" + (hid > 1 ? "s" : "") + '</label><button class="btn" id="unhide" style="min-height:42px">Unhide</button></div>';
   h += "</div>";
@@ -823,6 +907,7 @@ function viewChapters() {
   const keep = () => { S.t = Date.now(); save(); sync.meta(); render(); };
   document.getElementById("len").onclick = () => openPicker("Cards per round", [[5, "5 cards", "About two minutes"], [8, "8 cards"], [12, "12 cards", "About five minutes"], [16, "16 cards"], [20, "20 cards", "About ten minutes"]], S.set.len, v => { S.set.len = v; keep(); });
   document.getElementById("pd").onclick = () => openPicker("New cards a day", [[5, "5 a day", "Gentle"], [10, "10 a day"], [15, "15 a day"], [25, "25 a day", "Default"], [40, "40 a day"], [60, "60 a day", "Heavy: lots of reviews later"]], S.set.perDay, v => { S.set.perDay = v; keep(); });
+  document.getElementById("tmr").onclick = () => openPicker("Answer timer", [[0, "Off"], [60, "60 seconds", "A crisp interview answer"], [90, "90 seconds", "Room for an example"]], S.set.timer || 0, v => { S.set.timer = v; keep(); });
   document.getElementById("ret").onclick = () => openPicker("Recall target", RET.map(o => [o[0], o[1], o[2]]), S.set.ret, v => { S.set.ret = v; keep(); });
   const uh = document.getElementById("unhide");
   if (uh) uh.onclick = () => { S.hide = {}; S.t = Date.now(); save(); sync.meta(); render(); };
@@ -852,8 +937,8 @@ function pushDue() {
 
 // ---------- helpers ----------
 function askPrompt(cards, one) {
-  const list = cards.slice(0, 30).map(c => "- [" + KIND[c.k] + ", " + where(c) + (c.s ? " " + c.t : "") + "] " + (c.k === "gist" ? c.t : c.f.slice(0, 400)) +
-    (one ? "\n  The card's answer: " + c.a.slice(0, 1200) : "")).join("\n");
+  const list = cards.slice(0, 30).map(c => "- [" + KIND[c.k] + ", " + where(c) + (c.s ? " " + c.t : "") + "] " + (c.k === "gist" ? c.t : plainMath(c.x || c.f).slice(0, 400)) +
+    (one ? "\n  The card's answer: " + plainMath(c.a).slice(0, 1200) : "")).join("\n");
   return (one ? "I'm revising this card and want to understand it properly, not just memorise it."
               : "I'm revising with my Quick Revision cards. These are cards I keep missing.") +
     " For each: explain it from my books in the story style (the problem, where it's used, the idea with a tiny worked example), then ask me one short check question and grade my answer 0-3.\n\n" + list;
@@ -875,7 +960,18 @@ function render() {
   else if (v === "progress") viewProgress();
   else if (v === "chapters") viewChapters();
   else viewToday();
+  fitMath();
 }
+// Long paper formulas shrink to fit the phone (down to 60%); only the very longest still scroll sideways.
+function fitMath() {
+  app.querySelectorAll(".mx").forEach(mx => {
+    mx.style.fontSize = "";
+    const r = mx.clientWidth / mx.scrollWidth;
+    if (r < 1) mx.style.fontSize = Math.max(0.6, r * 0.97).toFixed(3) + "em";
+  });
+}
+if (document.fonts) document.fonts.ready.then(() => fitMath());
+window.addEventListener("resize", () => fitMath());
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
 // Sync through the person's Claude account when the page runs on claude.ai; this device's storage otherwise.

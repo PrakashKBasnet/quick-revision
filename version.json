@@ -1,10 +1,11 @@
 {
- "content": 9,
+ "content": 10,
  "apk": 3,
- "hash": "201e14b55683bc8c8922602da7c9345e3cc14ff4633a230443f45be3bbafaea4",
+ "hash": "98ff93d2637cef00962dece200a44466aee1d06293ee19140bca17733ce8a743",
  "files": [
   "index.html",
-  "deck.json"
+  "deck.json",
+  "katex.css"
  ],
  "apkFile": "quick-revision.apk"
 }
