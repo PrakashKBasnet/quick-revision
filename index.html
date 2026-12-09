@@ -4,150 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quick Revision</title>
-<meta name="claude:search" content="A phone-first spaced-repetition flashcard app for an AI and machine learning self-study library. Tick the chapters you have studied, then run short rounds of recall cards: section summaries, key terms, formulas, review and chapter test questions, scheduled with the FSRS algorithm. It asks for confidence before each answer, brings missed cards back in the same round, and shows a memory map of every chapter. Looks like a stack of index cards set in a research-paper serif.">
+<meta name="claude:search" content="A phone-first spaced-repetition flashcard app for an AI and machine learning self-study library. Tick the chapters you have studied, then run short rounds of recall cards: section summaries, key terms, formulas, review and chapter test questions, scheduled with the FSRS algorithm. Confidence buttons before each answer, swipe to grade, missed cards return in the same round, and a memory map of every chapter. A modern study app in bold blue with big rounded cards and a daily progress ring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool, calm and quick, opened in a spare minute on a Poco X3 Pro (393 x ~800 CSS px)
-   IDEA a stack of index cards on the desk, set like the course's research-journal pages
-   PICTURE the live card on top of the stack; on Progress, a memory map where each chapter is a vessel filling up
-   COLOUR paper and ink from the course app, arXiv link blue leads, journal red marks misses
-   TYPE Source Serif 4 for card text, Source Sans 3 for controls
-   LAYOUT one column; everything you press sits in the bottom half for one thumb */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#1a1916);--card:light-dark(#fff,#24221e);--card2:light-dark(#f1eee6,#2c2924);--ink:light-dark(#1c1b19,#ece7db);--mut:light-dark(#6a655c,#a59e90);--line:light-dark(#e3dfd5,#3a362f);--blue:light-dark(#1f4e8c,#9dbbe8);--red:light-dark(#8c2f39,#e3a1a8);--amber:light-dark(#8a5a0b,#e2b866);--green:light-dark(#2f6b3a,#9fd3a6);--code:light-dark(#f5f3ee,#17161a);--onblue:light-dark(#fff,#10151d)}
+/* VOICE everyday study app, upbeat but calm, opened in a spare minute on a Poco X3 Pro (393 x ~800 CSS px)
+   IDEA a polished Android study app: a bold blue home band with today's ring, big rounded cards you flick away
+   PICTURE the live card; on Today, the progress ring and card count in the band; on Progress, chapter tiles filling up
+   COLOUR cobalt blue leads; coral for missed, amber shaky, blue solid, green easy; each card type has its own chip colour
+   TYPE Figtree for everything, JetBrains Mono for code
+   LAYOUT one column, controls in the bottom half for one thumb, answers get the full width */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4fa,#0b1020);--surf:light-dark(#ffffff,#151b2e);--surf2:light-dark(#e9edf8,#1d2541);--ink:light-dark(#0e1530,#eef1fb);--mut:light-dark(#5b6480,#98a2c3);--line:light-dark(#dfe3ef,#262f50);
+--pri:light-dark(#2f5bea,#5b7cff);--pri2:light-dark(#1d3db8,#2f4fd6);--onpri:#fff;--soft:light-dark(#e6ecff,#1c2650);
+--miss:light-dark(#e5484d,#ff6369);--shaky:light-dark(#d48806,#ffb340);--solid:light-dark(#2f5bea,#6d8bff);--easy:light-dark(#12a150,#2fd479);
+--kg:light-dark(#2f5bea,#7d97ff);--kw:light-dark(#0b8f8a,#3cd1c9);--kq:light-dark(#7a45e6,#b18cff);--kf:light-dark(#e2542f,#ff8a65);
+--code:light-dark(#f3f5fb,#0f1426);--sh:0 1px 2px rgba(14,21,48,.06),0 8px 24px rgba(14,21,48,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:600px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-main.inround{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
-h1{font:600 30px/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:6px 0 2px}
-h2{font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:26px 0 10px}
-.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:var(--blue)}
-button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.btn{min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
-.btn.main{background:var(--blue);border-color:var(--blue);color:var(--onblue);font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main.inround{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+.top{padding-top:max(16px,env(safe-area-inset-top))}
+h1{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:18px;font-weight:700;margin:26px 0 10px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+a{color:var(--pri)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{min-height:52px;padding:12px 18px;border-radius:16px;border:0;background:var(--surf2);font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--pri);color:var(--onpri)}
 .btn.wide{width:100%}
-.btn:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
-.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 4px}
-.seg button{min-height:42px;border:0;border-left:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mut);padding:0 2px}
-.seg button:first-child{border-left:0}
-.seg button.on{background:var(--ink);color:var(--bg)}
-.stack{position:relative;margin:14px 0 16px;padding-top:12px}
-.stack::before,.stack::after{content:"";position:absolute;left:14px;right:14px;top:0;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
-.stack::after{left:7px;right:7px;top:6px;background:var(--card)}
-.card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;box-shadow:0 1px 0 var(--line)}
-.card.in{animation:rise .18s ease-out}
-@keyframes rise{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
-.lab{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}
-.lab b{color:var(--red);font-weight:600;white-space:nowrap}
-.lab span{text-align:right}
-.front{font:600 25px/1.2 "Source Serif 4",Georgia,serif;margin:12px 0 6px;overflow-wrap:anywhere}
-.front.def{font-size:21px;font-weight:400}
-.ask{color:var(--mut);font-size:15px;margin:0}
-.md{font:17px/1.6 "Source Serif 4",Georgia,serif}
-.md p{margin:0 0 .7em}.md ul,.md ol{margin:0 0 .7em;padding-left:1.3em}
-.md code{font:.84em "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
-.md pre{background:var(--code);border-left:2px solid var(--line);padding:10px 12px;overflow-x:auto;font-size:13.5px;margin:0 0 .8em}
-.md pre code{background:none;padding:0;overflow-wrap:normal}
-.scroll{overflow-x:auto;margin:0 0 .8em}
-.md table{border-collapse:collapse;font-size:14px}.md td,.md th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
-.q.md{margin-top:12px}
-.ans{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.mine{background:var(--card2);border-radius:8px;padding:8px 10px;margin:12px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.mine b{display:block;font-size:13px;color:var(--mut);font-weight:600}
-textarea{width:100%;min-height:96px;margin-top:12px;font:16px/1.45 "Source Sans 3",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
-.further{font-size:15px;color:var(--mut);margin:10px 0 0;font-style:italic}
-.flag{border-left:3px solid var(--red);padding:6px 10px;margin:12px 0 0;font-size:15px;background:color-mix(in srgb,var(--red) 8%,transparent)}
-.links{display:flex;gap:18px;margin:10px 2px 0;font-size:14px}
-.links button{background:none;border:0;padding:8px 0;color:var(--mut);text-decoration:underline;min-height:40px}
-.big{font:600 clamp(42px,12vw,58px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
-.fig{border-top:2px solid var(--ink);padding-top:6px}.fig b{display:block;font-size:23px;font-variant-numeric:tabular-nums;line-height:1.2}.fig span{font-size:13px;color:var(--mut)}
-.fc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin:6px 0 0}
-.fc div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
-.fc i{display:block;width:100%;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px}
-.fc b{font-weight:600;font-variant-numeric:tabular-nums}
-.fc span{color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:300px}
-.grid i{aspect-ratio:1;border-radius:3px;background:var(--card2);border:1px solid var(--line)}
-.grid i.l1{background:color-mix(in srgb,var(--blue) 35%,var(--card))}.grid i.l2{background:color-mix(in srgb,var(--blue) 65%,var(--card))}.grid i.l3{background:var(--blue)}
-.grid i.today{outline:2px solid var(--red);outline-offset:1px}
-.map{margin:0 0 16px}
-.map h3{font:600 16px "Source Sans 3",sans-serif;margin:0 0 6px;display:flex;justify-content:space-between}
-.map h3 span{font-weight:400;color:var(--mut);font-size:14px}
-.cells{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
-.cell{position:relative;height:46px;border:1px solid var(--line);border-radius:5px;background:var(--card);overflow:hidden;padding:0;display:block}
-.cell i{position:absolute;left:0;right:0;bottom:0;display:block}
-.cell b{position:relative;font-size:13px;font-weight:600;display:block;text-align:center;line-height:44px;mix-blend-mode:normal}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:4px 0 0}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
-.rate{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-.rate .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.rate .in.two2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.rate .hint{max-width:600px;margin:0 auto 8px;font-size:13px;color:var(--mut);text-align:center}
-.g{min-height:62px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;display:grid;place-items:center;line-height:1.1;padding:6px 2px}
-.g small{font-weight:400;font-size:13px;color:var(--mut)}
-.g0{color:var(--red)}.g1{color:var(--amber)}.g2{color:var(--blue)}.g3{color:var(--green)}
-.rv{min-height:62px;font-size:17px}
-.rv.sure{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
-.bar{height:5px;background:var(--card2);border-radius:3px;margin:6px 0 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;max-width:150px;text-align:center;padding:14px 2px 16px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;min-height:52px}
-nav.tabs a.on{color:var(--blue);box-shadow:inset 0 2px 0 var(--blue)}
-details.book,details.sci{border-top:1px solid var(--line);padding:4px 0}
-details summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
-details.book summary{font:600 18px "Source Serif 4",Georgia,serif}
-details summary::-webkit-details-marker{display:none}
-details summary span{font:400 14px "Source Sans 3",sans-serif;color:var(--mut);white-space:nowrap}
-details.sci summary{font-weight:600}
-details.sci p{margin:0 0 10px;font-size:15px}
-details.sci cite{color:var(--mut);font-style:normal;font-size:14px;display:block}
-label.ch{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0}
-label.ch input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
-label.ch small{color:var(--mut);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
-.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;margin:0 0 8px}
-.set label{font-size:15px}
-select{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
-.skim{border-top:1px solid var(--line);padding:14px 0}
-.skim h3{font:600 18px/1.25 "Source Serif 4",Georgia,serif;margin:0 0 4px}
-.skim .w{font-size:15px;color:var(--mut);margin-top:6px}.skim .w b{color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.box{background:var(--surf);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.box+.box{margin-top:12px}
 .note{font-size:14px;color:var(--mut)}
-.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.stat b{font-variant-numeric:tabular-nums;font-size:18px}
-.stat .note{grid-column:1/-1}
+/* Today band */
+.band{margin:0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:max(18px,env(safe-area-inset-top)) 20px 22px;background:linear-gradient(160deg,var(--pri),var(--pri2));color:#fff;border-radius:0 0 28px 28px}
+.bandtop{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;opacity:.92}
+.streak{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);padding:4px 10px 4px 8px;border-radius:20px;font-weight:700}
+.streak svg{width:16px;height:16px;fill:#ffd166;stroke:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:14px 0 18px}
+.hero .n{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.hero .l{font-size:18px;font-weight:700;margin-top:4px}
+.hero .s{font-size:15px;opacity:.85}
+.ring{position:relative;width:104px;height:104px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;text-align:center;line-height:1.05}
+.ring b small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.band .two .btn{background:rgba(255,255,255,.18);color:#fff}
+.band .two .btn.go{background:#fff;color:var(--pri2)}
+.chips{display:flex;gap:6px;margin:16px 0 4px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:0;background:var(--surf);box-shadow:var(--sh);font-weight:700;font-size:14px;color:var(--mut)}
+.chip.on{background:var(--ink);color:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.tile{background:var(--surf);border-radius:18px;padding:12px 12px 10px;box-shadow:var(--sh)}
+.tile b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--mut);font-weight:600}
+.fc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:112px}
+.fc div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;gap:4px}
+.fc i{display:block;width:100%;max-width:30px;background:var(--pri);border-radius:8px;min-height:6px}
+.fc div:not(:first-child) i{background:var(--soft)}
+.fc b{font-weight:700;font-variant-numeric:tabular-nums}
+.fc span{color:var(--mut);font-weight:600}
+/* Cards */
+.kc{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:20px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.k-gist{--c:var(--kg)}.k-word{--c:var(--kw)}.k-quiz,.k-review{--c:var(--kq)}.k-formula{--c:var(--kf)}
+.src{font-size:13px;color:var(--mut);font-weight:600;text-align:right}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card{position:relative;background:var(--surf);border-radius:26px;padding:20px;box-shadow:var(--sh);touch-action:pan-y;will-change:transform}
+.card.in{animation:rise .2s ease-out}
+@keyframes rise{from{transform:translateY(14px);opacity:.3}to{transform:none;opacity:1}}
+.card.fresh{min-height:min(52vh,430px);display:flex;flex-direction:column}
+.card.fresh .body{flex:1;display:flex;flex-direction:column;justify-content:center}
+.front{font-size:27px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:16px 0 8px;overflow-wrap:anywhere}
+.front.def{font-size:21px;font-weight:600;line-height:1.35}
+.asked .front{font-size:20px;margin:12px 0 2px}
+.asked .q{font-size:15px;color:var(--mut)}
+.ask{color:var(--mut);font-size:15px;margin:0;font-weight:500}
+.md{font-size:17px;line-height:1.6}
+.md p{margin:0 0 .75em}.md ul,.md ol{margin:0 0 .75em;padding-left:1.25em}.md li{margin:.2em 0}
+.md strong{font-weight:700}
+.md code{font:.86em "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}
+.md pre{background:var(--code);padding:12px 14px;border-radius:14px;font-size:12.5px;line-height:1.5;margin:0 0 .8em;white-space:pre-wrap;word-break:break-word}
+.md pre code{background:none;padding:0}
+.scroll{overflow-x:auto;margin:0 0 .8em}
+.md table{border-collapse:collapse;font-size:14px}.md td{border-bottom:1px solid var(--line);padding:5px 8px;white-space:nowrap}
+.q.md{margin-top:14px}
+.ans{margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}
+.mine{background:var(--surf2);border-radius:14px;padding:10px 12px;margin:14px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mine b{display:block;font-size:12px;color:var(--mut);font-weight:800;text-transform:none}
+textarea{width:100%;min-height:110px;margin-top:14px;font:16px/1.45 Figtree,sans-serif;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--pri);outline:0}
+.further{font-size:15px;color:var(--mut);margin:12px 0 0;display:flex;gap:8px;align-items:flex-start}
+.further svg{width:18px;height:18px;margin-top:2px;color:var(--pri)}
+.flag{border-radius:14px;padding:10px 12px;margin:14px 0 0;font-size:15px;font-weight:600;color:var(--miss);background:color-mix(in srgb,var(--miss) 12%,transparent)}
+.tint{position:absolute;inset:0;border-radius:26px;pointer-events:none;opacity:0;transition:opacity .1s}
+.acts{display:flex;justify-content:center;gap:28px;margin:12px 0 0}
+.acts button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;min-width:56px;min-height:48px;padding:4px}
+.acts button.on{color:var(--pri)}
+.rbar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 0 14px}
+.x{width:44px;height:44px;border-radius:14px;border:0;background:var(--surf);box-shadow:var(--sh);display:grid;place-items:center;color:var(--ink);text-decoration:none}
+.prog{height:10px;background:var(--surf2);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--pri);border-radius:6px;transition:width .25s}
+.cnt{font-weight:800;font-variant-numeric:tabular-nums;color:var(--mut)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px max(14px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.dock .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dock .in.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dock .hint{max-width:560px;margin:0 auto 8px;font-size:13px;color:var(--mut);text-align:center;font-weight:600}
+.g{min-height:64px;border-radius:16px;border:0;font-weight:800;display:grid;place-items:center;line-height:1.1;padding:6px 2px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--surf))}
+.g small{font-weight:600;font-size:12px;opacity:.85}
+.g0{--c:var(--miss)}.g1{--c:var(--shaky)}.g2{--c:var(--solid)}.g3{--c:var(--easy)}
+.cf{min-height:64px;font-size:17px}
+/* Done */
+.donut{position:relative;width:180px;height:180px;margin:8px auto 18px}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:40px;font-weight:800;line-height:1}
+.donut b small{display:block;font-size:14px;color:var(--mut);font-weight:700}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.gl div{border-radius:14px;padding:8px 6px;text-align:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surf));font-weight:700;font-size:13px}
+.gl b{display:block;font-size:22px;font-weight:800}
 .list{margin:0;padding:0;list-style:none}
-.list li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
-.list li span{display:block;color:var(--mut);font-size:13px}
-.empty{padding:20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.list li{padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.list li:last-child{border-bottom:0}
+.list li span{display:block;color:var(--mut);font-size:13px;font-weight:500}
+/* Progress */
+.map h3{font-size:16px;font-weight:800;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.map h3 span{font-weight:600;color:var(--mut);font-size:13px}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cell{position:relative;height:56px;border:0;border-radius:14px;background:var(--surf2);overflow:hidden;padding:0}
+.cell i{position:absolute;left:0;right:0;bottom:0;display:block}
+.cell b{position:relative;font-size:15px;font-weight:800;display:block;text-align:center;line-height:56px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:12px 0 0;font-weight:600}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.stat span{font-size:14px;font-weight:600}
+.stat p{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.grid i{aspect-ratio:1;border-radius:6px;background:var(--surf2)}
+.grid i.l1{background:color-mix(in srgb,var(--pri) 35%,var(--surf2))}.grid i.l2{background:color-mix(in srgb,var(--pri) 65%,var(--surf2))}.grid i.l3{background:var(--pri)}
+.grid i.today{outline:2px solid var(--miss);outline-offset:1px}
+details.sci{border-bottom:1px solid var(--line)}
+details.sci:last-child{border-bottom:0}
+details summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:700}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:20px;color:var(--mut);font-weight:600}
+details[open] summary::after{content:"–"}
+details.sci p{margin:0 0 10px;font-size:15px}
+details.sci cite{color:var(--mut);font-style:normal;font-size:13px;display:block;margin-bottom:12px}
+/* Chapters & settings */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow label{font-weight:600}
+select,input[type=time]{font:600 16px Figtree,sans-serif;min-height:42px;padding:6px 10px;border-radius:12px;border:0;background:var(--surf2);color:var(--ink);max-width:60%}
+.sw{position:relative;width:52px;height:32px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:20px;background:var(--surf2);transition:background .2s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw input:checked+i{background:var(--pri)}
+.sw input:checked+i::after{transform:translateX(20px)}
+details.book summary{font-size:17px}
+details.book summary span{font-weight:600;font-size:13px;color:var(--mut);margin-left:auto}
+details.book summary::after{margin-left:8px}
+label.ch{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:500}
+label.ch input{width:22px;height:22px;flex:none;accent-color:var(--pri)}
+label.ch small{color:var(--mut);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.warn{font-size:14px;color:var(--miss);font-weight:600;margin:8px 0}
+/* Skim */
+.sec h3{font-size:17px;font-weight:800;margin:0 0 6px}
+.sec h3 span{color:var(--kg);margin-right:6px}
+.sec .w{font-size:14px;color:var(--mut);margin-top:8px}.sec .w b{color:var(--ink)}
+.empty{text-align:center;padding:28px 18px}
+.empty b{display:block;font-size:20px;margin-bottom:6px}
+/* Tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:4;background:color-mix(in srgb,var(--surf) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -1px 0 var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs a{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;color:var(--mut);text-decoration:none;font-weight:700;font-size:12px;min-height:56px;border-radius:16px}
+nav.tabs a span.p{display:grid;place-items:center;width:56px;height:30px;border-radius:15px}
+nav.tabs a.on{color:var(--ink)}
+nav.tabs a.on span.p{background:var(--soft);color:var(--pri)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main id="app"><h1>Quick revision</h1><p class="sub" id="load">Loading your cards…</p></main>
-<nav class="tabs" id="tabs"><a href="#" data-v="">Today</a><a href="#skim" data-v="skim">Skim</a><a href="#progress" data-v="progress">Progress</a><a href="#chapters" data-v="chapters">Chapters</a></nav>
+<main id="app"><div class="top"><h1>Quick Revision</h1><p class="note" id="load">Loading your cards…</p></div></main>
+<nav class="tabs" id="tabs"></nav>
 <div class="toast" id="toast"></div>
 <script>
 {
 const KEY = "rv1";
-const KIND = {gist: "Gist", word: "Word", quiz: "Chapter test", review: "Review question", formula: "Formula"};
+const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula"};
 const FOCUS = [["all", "Mixed"], ["gist", "Ideas"], ["word", "Words"], ["q", "Q&A"], ["formula", "Formulas"]];
 const LONG = c => c.k === "quiz" || c.k === "review";
 const ALL11 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const GRADES = [["Missed", "g0"], ["Shaky", "g1"], ["Solid", "g2"], ["Easy", "g3"]];
 const FURTHER = {
   gist: ["Why is this true? Say the reason, not just the fact.", "Where does this show up in a model you've used?", "What would go wrong if you ignored it?"],
-  word: ["Use it in one sentence about a real model.", "What is it easily confused with, and how do they differ?"],
-  formula: ["Which input changes the answer most? Try doubling it.", "Say each symbol out loud in plain words."],
-  quiz: ["Which step would you be most likely to get wrong in an interview?", "Could you explain the answer to someone in two sentences?"],
-  review: ["Which step would you be most likely to get wrong in an interview?", "What is the one idea the answer turns on?"]};
+  word: ["Use it in one sentence about a real model.", "What is it easily confused with?"],
+  formula: ["Which input changes the answer most?", "Say each symbol out loud in plain words."],
+  quiz: ["Which step would trip you up in an interview?", "Explain the answer in two sentences."],
+  review: ["Which step would trip you up in an interview?", "What one idea does the answer turn on?"]};
+const IC = {
+  home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book: '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/>',
+  chart: '<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.4A8 8 0 1 1 21 12z"/>',
+  hide: '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.6 9.6 0 0 1 12 5c5 0 9 4.5 10 7-.5 1.2-1.3 2.4-2.3 3.4M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7 1.9 0 3.6-.6 5.1-1.5"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  flame: '<path d="M12 2c1.2 3.3 4.5 5.4 4.5 10a4.5 4.5 0 0 1-9 0c0-2.2 1-3.6 2.2-4.6 0 2 .9 3.3 2.1 3.3 0-3.4-1.2-5.7.2-8.7z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>'};
+const icon = (n, cls) => '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>";
+const TABS = [["", "Today", "home"], ["skim", "Skim", "book"], ["progress", "Progress", "chart"], ["chapters", "Chapters", "list"]];
+document.getElementById("tabs").innerHTML = TABS.map(t => '<a href="#' + t[0] + '" data-v="' + t[0] + '"><span class="p">' + icon(t[2]) + "</span>" + t[1] + "</a>").join("");
 
 // FSRS-5 with its published default parameters (open-spaced-repetition, "The Algorithm").
 const W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
@@ -156,6 +231,7 @@ const DECAY = -0.5, FACTOR = 19 / 81;
 let deck = null, byId = {}, bookName = {}, bookIdx = {};
 let round = null;
 const app = document.getElementById("app");
+const AND = window.AndroidApp || null;
 
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
@@ -203,7 +279,11 @@ function migrate(s) {
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
   return s;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let pushT;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  clearTimeout(pushT); pushT = setTimeout(pushDue, 400);
+}
 let S = load();
 
 // ---------- FSRS ----------
@@ -276,7 +356,7 @@ function md(src) {
 }
 
 // ---------- choosing cards ----------
-function where(c) { const b = bookName[c.b] || c.b; return c.s ? b + " " + c.s : b + ", chapter " + c.c; }
+function where(c) { const b = bookName[c.b] || c.b; return c.s ? b + " " + c.s : b + " · ch " + c.c; }
 function inSel(c) { const s = S.sel[c.b]; return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id]; }
 function inFocus(c) { const f = S.focus || "all"; return f === "all" || (f === "q" ? LONG(c) : c.k === f); }
 function pool(all) { return deck.cards.filter(c => inSel(c) && (all || inFocus(c))); }
@@ -345,20 +425,28 @@ function grade(g) {
 }
 
 // ---------- views ----------
+function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (rev ? " · reversed" : "") + "</span>"; }
+function cardBody(it, open) {
+  const c = it.c;
+  let h = "";
+  if (LONG(c)) h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Work it out on paper first.</p>');
+  else if (c.k === "formula") h += '<div class="front">' + inline(c.f) + "</div>" + (open ? "" : '<p class="ask">Write the formula. Where is it used?</p>');
+  else if (c.k === "word" && it.rev) h += '<div class="front def">' + inline(c.a) + "</div>" + (open ? "" : '<p class="ask">Which term is this?</p>');
+  else if (c.k === "word") h += '<div class="front">' + inline(c.f) + "</div>" + (open ? "" : '<p class="ask">What does it mean?</p>');
+  else h += '<div class="front">' + inline(c.t) + "</div>" + (open ? "" : '<p class="ask">What is the main idea?</p>');
+  return h;
+}
 function cardFace(it, open) {
-  const c = it.c, st = S.cards[c.id];
-  let h = '<div class="lab"><b>' + KIND[c.k] + (it.rev ? ", reversed" : "") + "</b><span>" + esc(where(c)) + "</span></div>";
-  if (LONG(c)) h += '<div class="q md">' + md(c.f) + '</div><p class="ask">Work it out on paper first, then check.</p>';
-  else if (c.k === "formula") h += '<div class="front">' + inline(c.f) + '</div><p class="ask">Write the formula, then say where it is used.</p>';
-  else if (c.k === "word" && it.rev) h += '<div class="front def">' + inline(c.a) + '</div><p class="ask">Which term is this? From ' + esc(c.t) + ".</p>";
-  else if (c.k === "word") h += '<div class="front">' + inline(c.f) + '</div><p class="ask">What does it mean? From ' + esc(c.t) + ".</p>";
-  else h += '<div class="front">' + inline(c.t) + '</div><p class="ask">Say the main idea in a sentence or two.</p>';
-  if (!open && it.write) h += '<textarea id="typed" placeholder="Write your answer before you look" aria-label="Your answer">' + esc(it.typed) + "</textarea>";
+  const c = it.c;
+  let h = '<div class="chead">' + chip(c, it.rev) + '<span class="src">' + esc(where(c)) + "</span></div>";
+  h += '<div class="body' + (open ? " asked" : "") + '">' + cardBody(it, open);
+  if (!open && it.write) h += '<textarea id="typed" placeholder="Your answer" aria-label="Your answer">' + esc(it.typed) + "</textarea>";
+  h += "</div>";
   if (open) {
     if (it.typed.trim()) h += '<div class="mine"><b>You wrote</b>' + esc(it.typed) + "</div>";
     h += '<div class="ans md">' + (c.k === "word" && it.rev ? "<p><strong>" + inline(c.f) + "</strong></p>" : "") + md(c.a) + "</div>";
-    if (it.tries) h += '<p class="flag">Second look at a card you missed a few cards ago.</p>';
-    const f = FURTHER[c.k]; h += '<p class="further">Go further: ' + f[c.i % f.length] + "</p>";
+    if (it.tries) h += '<p class="flag">You missed this one a moment ago.</p>';
+    const f = FURTHER[c.k]; h += '<p class="further">' + icon("bulb") + "<span>" + f[c.i % f.length] + "</span></p>";
   }
   return h;
 }
@@ -369,20 +457,19 @@ function viewRound() {
   const it = round.q[round.pos], st = S.cards[it.c.id];
   document.getElementById("tabs").style.display = "none";
   app.classList.add("inround");
-  let h = '<div class="row" style="justify-content:space-between"><a href="#" class="note">End round</a><span class="note">' + (round.pos + 1) + " of " + round.q.length +
-    '</span></div><div class="bar"><i style="width:' + (100 * round.pos / round.q.length) + '%"></i></div>';
-  h += '<div class="stack"><div class="card in">' + cardFace(it, it.shown) + "</div></div>";
-  h += '<div class="links">' + (it.shown ? "" : '<button id="wr">' + (it.write ? "Hide the writing box" : "Write it down") + "</button>") +
-    '<button id="ask">Ask Claude</button><button id="hide">Hide card</button></div>';
+  let h = '<div class="rbar"><a href="#" class="x" aria-label="End round">' + icon("x") + '</a><div class="prog"><i style="width:' + (100 * round.pos / round.q.length) +
+    '%"></i></div><span class="cnt">' + (round.pos + 1) + "/" + round.q.length + "</span></div>";
+  h += '<div class="card in' + (it.shown ? "" : " fresh") + '" id="card"><div class="tint" id="tint"></div>' + cardFace(it, it.shown) + "</div>";
+  h += '<div class="acts">' + (it.shown ? "" : '<button id="wr" class="' + (it.write ? "on" : "") + '">' + icon("pen") + "Write</button>") +
+    '<button id="ask">' + icon("chat") + 'Ask Claude</button><button id="hide">' + icon("hide") + "Hide</button></div>";
   if (it.shown) {
-    const sure = it.conf === "sure";
-    h += '<div class="rate">' + (sure ? '<p class="hint">You felt sure. If you missed it, say so: confident misses are the ones that stick once fixed.</p>' : "") +
-      '<div class="in">' + GRADES.map((g, i) => {
-        const next = schedule(st, i), d = gap(today(), next.due);
-        return '<button class="g ' + g[1] + '" data-g="' + i + '">' + i + " · " + g[0] + "<small>" + (i === 0 ? "see again" : ivText(d)) + "</small></button>";
+    h += '<div class="dock"><p class="hint">' + (it.conf === "sure" ? "You felt sure. Be honest if you missed it." : "Swipe right for Solid, left for Missed") + '</p><div class="in">' +
+      GRADES.map((g, i) => {
+        const d = gap(today(), schedule(st, i).due);
+        return '<button class="g ' + g[1] + '" data-g="' + i + '">' + g[0] + "<small>" + (i === 0 ? "again" : ivText(d)) + "</small></button>";
       }).join("") + "</div></div>";
   } else {
-    h += '<div class="rate"><p class="hint">Answer in your head first, then say how sure you are.</p><div class="in two2"><button class="btn rv" data-c="unsure">Not sure</button><button class="btn rv sure" data-c="sure">I know it</button></div></div>';
+    h += '<div class="dock"><div class="in duo"><button class="btn cf" data-c="unsure">Not sure</button><button class="btn pri cf" data-c="sure">I know it</button></div></div>';
   }
   app.innerHTML = h;
   const ta = document.getElementById("typed");
@@ -393,27 +480,60 @@ function viewRound() {
   document.getElementById("hide").onclick = () => {
     S.hide[it.c.id] = 1; S.t = Date.now(); save(); sync.meta();
     round.q = round.q.filter((x, k) => k < round.pos || x.c.id !== it.c.id);
-    toast("Hidden. Bring it back from Chapters."); render();
+    toast("Card hidden. Undo it in Chapters."); render();
   };
   app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { it.conf = b.dataset.c; it.shown = true; render(); window.scrollTo(0, 0); });
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
+  if (it.shown) swipe(document.getElementById("card"));
+}
+// Swipe the revealed card: right = Solid, left = Missed.
+function swipe(el) {
+  const tint = document.getElementById("tint");
+  let x0 = 0, y0 = 0, dx = 0, on = false, horiz = null;
+  el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; on = true; horiz = null; x0 = e.clientX; y0 = e.clientY; dx = 0; });
+  el.addEventListener("pointermove", e => {
+    if (!on) return;
+    dx = e.clientX - x0; const dy = e.clientY - y0;
+    if (horiz === null && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) { horiz = Math.abs(dx) > Math.abs(dy); if (horiz) el.setPointerCapture(e.pointerId); }
+    if (!horiz) return;
+    el.style.transition = "none";
+    el.style.transform = "translateX(" + dx + "px) rotate(" + dx / 25 + "deg)";
+    tint.style.background = dx > 0 ? "color-mix(in srgb,var(--solid) 22%,transparent)" : "color-mix(in srgb,var(--miss) 22%,transparent)";
+    tint.style.opacity = Math.min(1, Math.abs(dx) / 110);
+  });
+  const end = () => {
+    if (!on) return; on = false;
+    if (horiz && Math.abs(dx) > 100) {
+      el.style.transition = "transform .18s ease-in"; el.style.transform = "translateX(" + (dx > 0 ? 600 : -600) + "px) rotate(" + (dx > 0 ? 18 : -18) + "deg)";
+      setTimeout(() => grade(dx > 0 ? 2 : 0), 160);
+    } else { el.style.transition = "transform .2s"; el.style.transform = ""; tint.style.opacity = 0; }
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
 }
 
+function donut(parts, total, label) {
+  const R = 70, C = 2 * Math.PI * R;
+  let off = 0, segs = "";
+  parts.forEach(([n, col]) => { if (!n) return; const len = C * n / total; segs += '<circle cx="90" cy="90" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="18" stroke-dasharray="' + Math.max(0, len - 3) + " " + C + '" stroke-dashoffset="' + -off + '"/>'; off += len; });
+  return '<div class="donut"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="' + R + '" fill="none" stroke="var(--surf2)" stroke-width="18"/>' + segs + "</svg><b><span>" + label + "</span></b></div>";
+}
 function viewDone() {
   app.classList.remove("inround");
   document.getElementById("tabs").style.display = "";
   const n = [0, 0, 0, 0]; round.res.forEach(g => n[g]++);
+  const tot = round.res.length, ok = n[2] + n[3];
   const sureWrong = round.conf.filter(x => x[0] === "sure" && x[1] <= 1).length;
-  const tm = addDays(1), dueTm = pool(true).filter(c => S.cards[c.id] && S.cards[c.id].due <= tm).length;
-  let h = "<h1>Round done</h1><p class=sub>" + round.res.length + " cards. " + (dueTm === 1 ? "1 card is" : dueTm + " cards are") + " due by tomorrow.</p>";
-  h += '<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr))">' + GRADES.map((g, i) => '<div class="fig"><b class="' + g[1] + '">' + n[i] + "</b><span>" + g[0] + "</span></div>").join("") + "</div>";
-  if (sureWrong) h += '<p class="flag">' + sureWrong + " card" + (sureWrong > 1 ? "s" : "") + " you felt sure about but missed. Those are worth a second look in the book.</p>";
+  let h = '<div class="top"><h1>Round complete</h1></div>';
+  h += donut([[n[0], "var(--miss)"], [n[1], "var(--shaky)"], [n[2], "var(--solid)"], [n[3], "var(--easy)"]], Math.max(1, tot),
+    (tot ? Math.round(100 * ok / tot) : 0) + "%<small>remembered</small>");
+  h += '<div class="gl">' + GRADES.map((g, i) => '<div class="' + g[1] + '"><b>' + n[i] + "</b>" + g[0] + "</div>").join("") + "</div>";
+  if (sureWrong) h += '<p class="flag">' + sureWrong + " felt sure but missed. Worth a second look.</p>";
   if (round.missed.length) {
-    h += "<h2>Reread these sections</h2><ul class=list>" + round.missed.map(c => "<li>" + (c.k === "gist" ? inline(c.t) : c.k === "word" ? inline(c.f) : esc(KIND[c.k])) +
-      "<span>" + esc(where(c)) + (c.s && c.k !== "gist" ? ", " + esc(c.t) : "") + "</span></li>").join("") + "</ul>";
-    h += '<button class="btn wide" id="askm" style="margin-top:10px">Ask Claude about the missed cards</button>';
+    h += '<h2>Reread</h2><div class="box"><ul class=list>' + round.missed.map(c => "<li>" + (c.k === "gist" ? inline(c.t) : c.k === "word" ? inline(c.f) : esc(KIND[c.k])) +
+      "<span>" + esc(where(c)) + (c.s && c.k !== "gist" ? " · " + esc(c.t) : "") + "</span></li>").join("") + "</ul></div>";
+    h += '<button class="btn wide" id="askm" style="margin-top:12px">' + icon("chat") + "Ask Claude about these</button>";
   }
-  h += '<div class="two" style="margin-top:22px"><button class="btn main" id="again">Another round</button><a class="btn" href="#" style="display:grid;place-items:center;text-decoration:none;color:var(--ink)">Done</a></div>';
+  h += '<div class="two" style="margin-top:20px"><button class="btn pri" id="again">Another round</button><a class="btn" href="#">Done</a></div>';
   app.innerHTML = h;
   document.getElementById("again").onclick = () => { round = buildRound(S.set.len); render(); };
   const am = document.getElementById("askm");
@@ -427,7 +547,7 @@ function forecast() {
     days.push([k === 0 ? "Today" : parseDay(d).toLocaleDateString(undefined, {weekday: "short"}), n]);
   }
   const max = Math.max(1, ...days.map(x => x[1]));
-  return '<div class="fc">' + days.map(x => "<div><b>" + x[1] + '</b><i style="height:' + Math.round(70 * x[1] / max) + '%"></i><span>' + x[0] + "</span></div>").join("") + "</div>";
+  return '<div class="fc">' + days.map(x => "<div><b>" + x[1] + '</b><i style="height:' + Math.max(6, Math.round(64 * x[1] / max)) + '%"></i><span>' + x[0] + "</span></div>").join("") + "</div>";
 }
 function streak() {
   let n = 0; const d = new Date();
@@ -435,22 +555,32 @@ function streak() {
   while (S.days[ymd(d)]) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+function ring(done, goal) {
+  const R = 44, C = 2 * Math.PI * R, f = goal ? Math.min(1, done / goal) : 1;
+  return '<div class="ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="' + R + '" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10"/>' +
+    '<circle cx="52" cy="52" r="' + R + '" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + (C * f) + " " + C + '"/></svg><b><span>' + done +
+    "<small>of " + goal + " today</small></span></b></div>";
+}
 
 function viewToday() {
-  const {due, fresh} = plan(), r = buildRound(S.set.len);
+  const {due, fresh} = plan(), r = buildRound(S.set.len), dueAll = plan(true).due.length;
   const chs = Object.values(S.sel).reduce((a, s) => a + s.length, 0), newN = r.q.filter(x => !S.cards[x.c.id]).length;
-  let h = "<h1>Today</h1><p class=sub>" + parseDay(today()).toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "long"}) + "</p>";
-  h += '<div class="seg" role="group" aria-label="Focus">' + FOCUS.map(f => '<button class="' + ((S.focus || "all") === f[0] ? "on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
-  if (!chs) h += '<div class="empty"><p>Tick the chapters you have studied, and their cards come here.</p><a class="btn main wide" style="display:block;text-decoration:none;line-height:28px" href="#chapters">Choose my chapters</a></div>';
-  else if (r.q.length) {
-    h += '<div class="stack"><div class="card">' + cardFace(r.q[0], false).replace(/<textarea[\s\S]*?<\/textarea>/, "") + "</div></div>";
-    h += '<div class="row" style="align-items:baseline;margin-bottom:12px"><span class="big">' + r.q.length + "</span><span>cards · " + (r.q.length - newN) + " due, " + newN + " new</span></div>";
-    h += '<div class="two"><button class="btn main" id="go">Start round</button><button class="btn" id="quick">Quick 5</button></div>';
-  } else h += '<div class="empty"><p>' + (fresh.length ? "Nothing due, and you've had today's " + S.set.perDay + " new cards. Spacing is doing its work: come back tomorrow." :
-    due.length ? "Nothing left in this focus. Switch to Mixed." : "Every card from your chapters is learned and none are due. Tick the next chapter you've finished.") + "</p></div>";
-  h += '<div class="figs"><div class="fig"><b>' + due.length + "</b><span>due now</span></div><div class=fig><b>" + newLeft() + "</b><span>new left today</span></div><div class=fig><b>" + streak() + "</b><span>day streak</span></div></div>";
-  h += "<h2>Coming up</h2>" + forecast();
-  h += '<p class="note" style="margin-top:22px">' + sync.status + "</p>";
+  const done = S.days[today()] || 0, goal = done + dueAll + Math.min(newLeft(), plan(true).fresh.length);
+  let h = '<section class="band"><div class="bandtop"><span>' + parseDay(today()).toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "short"}) +
+    '</span><span class="streak">' + icon("flame") + streak() + "</span></div>";
+  if (!chs) h += '<div class="hero"><div><div class="l">Pick your chapters</div><div class="s">Tick what you have finished.</div></div></div><a class="btn go wide" style="background:#fff;color:var(--pri2)" href="#chapters">Choose chapters</a>';
+  else {
+    h += '<div class="hero"><div><div class="n">' + r.q.length + '</div><div class="l">' + (r.q.length === 1 ? "card" : "cards") + " ready</div>" +
+      '<div class="s">' + (r.q.length ? (r.q.length - newN) + " due · " + newN + " new" : fresh.length || due.length ? "All done for now" : "Everything learned") + "</div></div>" + ring(done, Math.max(goal, 1)) + "</div>";
+    h += r.q.length ? '<div class="two"><button class="btn go" id="go">Start round</button><button class="btn" id="quick">Quick 5</button></div>'
+      : '<p class="s" style="margin:0;font-weight:600">' + (fresh.length ? "Spacing is doing its work. Come back tomorrow." : due.length ? "Nothing in this focus. Try Mixed." : "Tick your next finished chapter.") + "</p>";
+  }
+  h += "</section>";
+  h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
+  if (r.q.length) h += '<h2>Up next</h2><div class="card">' + '<div class="chead">' + chip(r.q[0].c, r.q[0].rev) + '<span class="src">' + esc(where(r.q[0].c)) + "</span></div>" + cardBody(r.q[0], false) + "</div>";
+  h += '<div class="tiles"><div class="tile"><b>' + dueAll + '</b><span>due now</span></div><div class="tile"><b>' + newLeft() + '</b><span>new left</span></div><div class="tile"><b>' + done + "</b><span>done today</span></div></div>";
+  h += '<h2>Next 7 days</h2><div class="box">' + forecast() + "</div>";
+  h += '<p class="note" style="margin-top:18px;text-align:center">' + sync.status + "</p>";
   app.innerHTML = h;
   app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.focus = b.dataset.f; save(); render(); });
   const go = document.getElementById("go");
@@ -464,14 +594,9 @@ function chapterStats(b, n) {
   const r = seen.length ? seen.reduce((a, id) => a + nowR(S.cards[id]), 0) / seen.length : 0;
   return {total: ids.length, seen: seen.length, r};
 }
-function rColor(r) {
-  if (r >= 0.9) return "var(--green)";
-  if (r >= 0.8) return "var(--blue)";
-  if (r >= 0.7) return "var(--amber)";
-  return "var(--red)";
-}
+function rColor(r) { return r >= 0.9 ? "var(--easy)" : r >= 0.8 ? "var(--solid)" : r >= 0.7 ? "var(--shaky)" : "var(--miss)"; }
 function viewProgress() {
-  let h = '<h1>Progress</h1><p class="sub">Each box is a chapter. It fills as you meet its cards; the colour is how much you would remember right now.</p>';
+  let h = '<div class="top"><h1>Progress</h1></div>';
   for (const b of deck.books) {
     const sel = S.sel[b.id] || [];
     if (!sel.length) continue;
@@ -481,39 +606,35 @@ function viewProgress() {
       if (on) { seen += s.seen; total += s.total; }
       const fill = s.total ? Math.round(100 * s.seen / s.total) : 0;
       return '<button class="cell" data-sk="' + b.id + "|" + n + '" aria-label="' + esc(b.name + " chapter " + n + ": " + t + ", " + s.seen + " of " + s.total + " cards met" + (s.seen ? ", about " + Math.round(100 * s.r) + "% remembered" : "")) +
-        '"' + (on ? "" : ' style="opacity:.35"') + '><i style="height:' + fill + "%;background:" + (s.seen ? "color-mix(in srgb," + rColor(s.r) + " 55%,transparent)" : "transparent") + '"></i><b>' + n + "</b></button>";
+        '"' + (on ? "" : ' style="opacity:.35"') + '><i style="height:' + fill + "%;background:" + (s.seen ? "color-mix(in srgb," + rColor(s.r) + " 45%,transparent)" : "transparent") + '"></i><b>' + n + "</b></button>";
     }).join("");
-    h += '<div class="map"><h3>' + esc(b.name) + "<span>" + seen + " of " + total + " cards met</span></h3><div class=cells>" + cells + "</div></div>";
+    h += '<div class="box map"><h3>' + esc(b.name) + "<span>" + seen + " / " + total + " cards</span></h3><div class=cells>" + cells + "</div></div>";
   }
-  h += '<div class="legend"><span><i style="background:var(--green)"></i>90%+ remembered</span><span><i style="background:var(--blue)"></i>80–90%</span><span><i style="background:var(--amber)"></i>70–80%</span><span><i style="background:var(--red)"></i>under 70%</span></div>';
+  h += '<div class="legend"><span><i style="background:var(--easy)"></i>90%+</span><span><i style="background:var(--solid)"></i>80–90%</span><span><i style="background:var(--shaky)"></i>70–80%</span><span><i style="background:var(--miss)"></i>below</span><span>Fill = cards met</span></div>';
   const tot = [0, 0, 0, 0, 0, 0];
   for (let k = 0; k < 30; k++) { const d = S.ds[addDays(-k)]; if (d) d.forEach((v, j) => tot[j] += v); }
   const pc = (a, b) => b >= 5 ? Math.round(100 * a / b) + "%" : "–";
-  h += "<h2>How well it's sticking</h2>";
-  h += '<div class="stat"><span>Recall on review cards, last 30 days</span><b>' + pc(tot[1], tot[0]) + '</b><span class="note">Target ' + Math.round(100 * S.set.ret) + "%. " +
-    (tot[0] < 20 ? "Needs about 20 reviews to mean much." : tot[1] / tot[0] < S.set.ret - 0.07 ? "Below target: try smaller rounds more often, or lower new cards a day." : "On track.") + "</span></div>";
-  h += '<div class="stat"><span>When you said "I know it", you were right</span><b>' + pc(tot[3], tot[2]) + '</b><span class="note">' +
-    (tot[2] < 15 ? "This is your calibration. It needs a few more rounds." : tot[3] / tot[2] < 0.8 ? "You're often sure and wrong. Pause a beat before you tap I know it." : "Your confidence is a good guide.") + "</span></div>";
-  h += '<div class="stat"><span>When you said "Not sure", you were right</span><b>' + pc(tot[5], tot[4]) + '</b><span class="note">' +
-    (tot[4] >= 15 && tot[5] / tot[4] > 0.7 ? "You know more than you think." : "Being unsure and checking is exactly how this should feel.") + "</span></div>";
-  h += "<h2>Last four weeks</h2>" + heat();
+  h += '<h2>Last 30 days</h2><div class="stats"><div class="box stat"><b>' + pc(tot[1], tot[0]) + "</b><span>Recall</span><p>" +
+    (tot[0] < 20 ? "Target " + Math.round(100 * S.set.ret) + "%. Needs ~20 reviews." : tot[1] / tot[0] < S.set.ret - 0.07 ? "Below target. Try smaller, more frequent rounds." : "On target (" + Math.round(100 * S.set.ret) + "%).") + "</p></div>";
+  h += '<div class="box stat"><b>' + pc(tot[3], tot[2]) + '</b><span>Right when sure</span><p>' +
+    (tot[2] < 15 ? "Your calibration. Needs a few rounds." : tot[3] / tot[2] < 0.8 ? "Often sure and wrong. Pause before I know it." : "Your confidence is reliable.") + "</p></div></div>";
+  h += '<h2>Activity</h2><div class="box">' + heat() + "</div>";
   const trouble = deck.cards.filter(c => { const st = S.cards[c.id]; return st && !S.hide[c.id] && (st.l >= 3 || (st.g <= 1 && st.d >= 7)); })
     .sort((a, b) => (S.cards[b.id].l || 0) - (S.cards[a.id].l || 0)).slice(0, 30);
-  h += "<h2>Trouble cards</h2>";
-  h += trouble.length ? '<p class="note">Cards you keep missing. Flashcards alone won\'t fix these: reread the section, or ask Claude for a different explanation.</p><ul class=list>' +
-    trouble.map(c => "<li>" + (c.k === "gist" ? inline(c.t) : c.k === "word" ? inline(c.f) : esc(KIND[c.k]) + ": " + inline(c.f.slice(0, 90))) + "<span>" + esc(where(c)) + ", missed " + (S.cards[c.id].l || 0) + " times</span></li>").join("") +
-    '</ul><button class="btn wide" id="askt" style="margin-top:10px">Ask Claude about these</button>' : '<p class="note">Cards you keep missing gather here.</p>';
-  h += "<h2>Backup</h2><p class=note>Your progress lives on this phone. Copy a backup now and then and keep it in a note or send it to yourself. Uninstalling the app deletes progress.</p>" +
-    '<div class="two"><button class="btn" id="bk">Copy backup</button><button class="btn" id="rs">Restore…</button></div><div id="rsbox"></div>';
-  h += "<h2>Why it works</h2>" + SCIENCE;
+  if (trouble.length) {
+    h += '<h2>Trouble cards</h2><div class="box"><ul class=list>' + trouble.map(c => "<li>" + (c.k === "gist" ? inline(c.t) : c.k === "word" ? inline(c.f) : esc(KIND[c.k]) + ": " + inline(c.f.slice(0, 80))) +
+      "<span>" + esc(where(c)) + " · missed " + (S.cards[c.id].l || 0) + "×</span></li>").join("") + '</ul></div><button class="btn wide" id="askt" style="margin-top:12px">' + icon("chat") + "Ask Claude about these</button>";
+  }
+  h += '<h2>Backup</h2><div class="box"><p class="note" style="margin:0 0 12px">Progress lives on this phone only. Copy a backup now and then.</p><div class="two"><button class="btn" id="bk">Copy backup</button><button class="btn" id="rs">Restore</button></div><div id="rsbox"></div></div>';
+  h += '<h2>Why it works</h2><div class="box" style="padding-top:4px;padding-bottom:4px">' + SCIENCE + "</div>";
   app.innerHTML = h;
   app.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { S.skim = b.dataset.sk; save(); location.hash = "skim"; });
   const at = document.getElementById("askt");
   if (at) at.onclick = () => copyText(askPrompt(trouble, false), "Copied. Paste it into Claude.");
-  document.getElementById("bk").onclick = () => copyText("QUICK-REVISION-BACKUP " + JSON.stringify(S), "Backup copied. Paste it somewhere safe.");
+  document.getElementById("bk").onclick = () => copyText("QUICK-REVISION-BACKUP " + JSON.stringify(S), "Backup copied. Keep it somewhere safe.");
   document.getElementById("rs").onclick = () => {
     const box = document.getElementById("rsbox");
-    box.innerHTML = '<textarea id="rst" placeholder="Paste a backup here" aria-label="Backup to restore"></textarea><button class="btn main wide" id="rsgo" style="margin-top:8px">Restore and combine</button>';
+    box.innerHTML = '<textarea id="rst" placeholder="Paste a backup here" aria-label="Backup to restore"></textarea><button class="btn pri wide" id="rsgo" style="margin-top:10px">Restore and combine</button>';
     document.getElementById("rsgo").onclick = () => {
       try {
         const raw = document.getElementById("rst").value.trim().replace(/^QUICK-REVISION-BACKUP\s*/, ""), b = JSON.parse(raw);
@@ -538,68 +659,102 @@ function heat() {
 }
 
 const SCIENCE = [
-  ["Recall, don't reread", "Pulling an answer out of memory strengthens it far more than reading it again. Students who practised recall remembered much more a week later than students who reread, even though rereading felt better.",
-   "Roediger & Karpicke (2006), Psychological Science; Karpicke & Blunt (2011), Science", "Every card asks first and shows second. Skim is there for a quick refresher, but rounds do the real work."],
-  ["Space it out", "The same practice spread over days beats one long session, and the best gap grows as the memory gets stronger.",
-   "Cepeda et al. (2006), Psychological Bulletin; Cepeda et al. (2008), Psychological Science", "FSRS-5 estimates how stable each memory is and brings a card back just before you'd likely forget it, aiming for the recall target you set."],
+  ["Recall, don't reread", "Pulling an answer out of memory strengthens it far more than reading it again.",
+   "Roediger & Karpicke (2006), Psychological Science; Karpicke & Blunt (2011), Science", "Every card asks first, answers second."],
+  ["Space it out", "Practice spread over days beats one long session, and the best gap grows as the memory gets stronger.",
+   "Cepeda et al. (2006), Psychological Bulletin; Cepeda et al. (2008), Psychological Science", "FSRS-5 brings each card back just before you'd likely forget it."],
   ["Make the answer yourself", "Producing an answer, even a wrong one, leaves a stronger trace than recognising the right one.",
-   "Slamecka & Graf (1978), Journal of Experimental Psychology: Human Learning and Memory", "The optional writing box, and reversed word cards where you produce the term."],
-  ["Check your confidence", "Errors made with high confidence are corrected especially well once you see the answer, because the surprise grabs attention.",
-   "Butterfield & Metcalfe (2001), Journal of Experimental Psychology: Learning, Memory, and Cognition", "You say how sure you are before the answer appears, confident misses come back sooner, and Progress shows how trustworthy your confidence is."],
-  ["Relearn until it sticks", "Recalling each item correctly once per session, across several sessions, gives durable memory for modest time.",
-   "Rawson & Dunlosky (2011), Journal of Experimental Psychology: General", "A missed card returns a few cards later in the same round until you get it."],
-  ["Mix it up", "Mixing topics feels harder than practising one at a time but builds the skill of telling which idea applies.",
-   "Rohrer & Taylor (2007), Instructional Science; Kornell & Bjork (2008), Psychological Science", "New cards alternate between your books, and rounds mix chapters and card types."],
-  ["Ask why", "Explaining why a fact is true, or how it connects to what you know, helps it last.",
-   "Dunlosky et al. (2013), Psychological Science in the Public Interest", "The Go further prompt after each answer, and Ask Claude for a fresh explanation."]
-].map(x => '<details class="sci"><summary>' + x[0] + '<span>+</span></summary><p>' + x[1] + "</p><p><b>In this app:</b> " + x[3] + "</p><cite>" + x[2] + "</cite></details>").join("");
+   "Slamecka & Graf (1978), Journal of Experimental Psychology: Human Learning and Memory", "The Write box, and reversed word cards."],
+  ["Check your confidence", "Mistakes made with high confidence get corrected especially well once you see the answer.",
+   "Butterfield & Metcalfe (2001), Journal of Experimental Psychology: Learning, Memory, and Cognition", "Not sure / I know it before every answer, and confident misses come back sooner."],
+  ["Relearn until it sticks", "Getting each item right once per session, across several sessions, gives lasting memory for little time.",
+   "Rawson & Dunlosky (2011), Journal of Experimental Psychology: General", "Missed cards return later in the same round."],
+  ["Mix it up", "Mixing topics feels harder but builds the skill of telling which idea applies.",
+   "Rohrer & Taylor (2007), Instructional Science; Kornell & Bjork (2008), Psychological Science", "New cards alternate between books; rounds mix chapters and types."],
+  ["Ask why", "Explaining why something is true, or how it connects, helps it last.",
+   "Dunlosky et al. (2013), Psychological Science in the Public Interest", "The prompt under each answer, and Ask Claude."]
+].map(x => '<details class="sci"><summary>' + x[0] + "</summary><p>" + x[1] + "</p><p><b>Here:</b> " + x[3] + "</p><cite>" + x[2] + "</cite></details>").join("");
 
 function viewSkim() {
   const opts = [];
   for (const b of deck.books) for (const [n, t] of b.chapters) if ((S.sel[b.id] || []).indexOf(n) >= 0) opts.push([b.id, n, b.name + " " + n + ": " + t]);
-  if (!opts.length) { app.innerHTML = '<h1>Skim</h1><div class="empty">Tick a chapter in <a href="#chapters">Chapters</a> to skim it here.</div>'; return; }
+  if (!opts.length) { app.innerHTML = '<div class="top"><h1>Skim</h1></div><div class="box empty"><b>Nothing to skim yet</b><a href="#chapters">Choose your chapters</a></div>'; return; }
   const cur = S.skim && opts.find(o => o[0] + "|" + o[1] === S.skim) || opts[0];
   const cs = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && (c.k === "gist" || c.k === "word")), secs = [];
   for (const c of cs) { let s = secs[secs.length - 1]; if (!s || s.t !== c.t) secs.push(s = {t: c.t, s: c.s, gist: "", words: []}); if (c.k === "gist") s.gist = c.a; else s.words.push(c); }
-  let h = '<h1>Skim</h1><p class="sub">A quick reread of one chapter. Reading feels like learning but fades fast, so finish with the quiz.</p><select id="sk" aria-label="Chapter" style="width:100%">' +
+  let h = '<div class="top"><h1>Skim</h1></div><select id="sk" aria-label="Chapter" style="width:100%;max-width:100%">' +
     opts.map(o => '<option value="' + esc(o[0] + "|" + o[1]) + '"' + (o === cur ? " selected" : "") + ">" + esc(o[2]) + "</option>").join("") + "</select>";
-  h += '<button class="btn main wide" id="cq" style="margin-top:12px">Quiz me on this chapter</button>';
-  h += secs.map(s => '<div class="skim"><h3>' + esc((s.s ? s.s + " " : "") + s.t) + '</h3><div class="md">' + md(s.gist || "") + "</div>" +
-    (s.words.length ? '<div class="w">' + s.words.map(w => "<b>" + inline(w.f) + "</b>: " + inline(w.a)).join(" · ") + "</div>" : "") + "</div>").join("");
+  h += '<button class="btn pri wide" id="cq" style="margin:12px 0 16px">Quiz me on this chapter</button>';
+  h += secs.map(s => '<div class="box sec"><h3>' + (s.s ? "<span>" + esc(s.s) + "</span>" : "") + esc(s.t) + '</h3><div class="md">' + md(s.gist || "") + "</div>" +
+    (s.words.length ? '<div class="w">' + s.words.map(w => "<b>" + inline(w.f) + "</b> " + inline(w.a)).join(" · ") + "</div>" : "") + "</div>").join("");
   app.innerHTML = h;
   document.getElementById("sk").onchange = e => { S.skim = e.target.value; save(); render(); };
   document.getElementById("cq").onclick = () => { round = chapterRound(cur[0], cur[1]); location.hash = "round"; };
 }
 
+function reminderBox() {
+  if (!AND) return "";
+  if (typeof AND.getReminder !== "function") return '<h2>Reminder</h2><div class="box"><p class="note" style="margin:0">Update the app to get daily reminders: it will offer the download when you next open it.</p></div>';
+  let r = {};
+  try { r = JSON.parse(AND.getReminder()); } catch (e) {}
+  const tm = pad(r.h == null ? 20 : r.h) + ":" + pad(r.m || 0);
+  let h = '<h2>Reminder</h2><div class="box"><div class="setrow"><label for="remon">' + icon("bell") + ' Daily reminder</label><span class="sw"><input type="checkbox" id="remon"' + (r.on ? " checked" : "") + '><i></i></span></div>';
+  h += '<div class="setrow"><label for="remt">Time</label><input type="time" id="remt" value="' + tm + '"></div>';
+  if (r.on && r.allowed === false) h += '<p class="warn">Notifications are blocked for this app.</p>';
+  h += '<p class="note" style="margin:10px 0">Only sent when cards are waiting. On Poco and Xiaomi phones, also turn on <b>Autostart</b> and set <b>Battery saver</b> to <b>No restrictions</b> for Quick Revision, or the phone may block it.</p>';
+  h += '<div class="two"><button class="btn" id="remtest">Send a test</button><button class="btn" id="remset">App settings</button></div></div>';
+  return h;
+}
 function viewChapters() {
   const hid = Object.keys(S.hide).length;
-  let h = '<h1>Chapters</h1><p class="sub">Tick what you have finished. Only ticked chapters send cards to your rounds.</p>';
-  h += '<div class="set"><label for="len">Cards in a round</label><select id="len">' + [8, 12, 16, 20].map(n => "<option" + (n === S.set.len ? " selected" : "") + ">" + n + "</option>").join("") + "</select>";
-  h += '<label for="pd">New cards a day</label><select id="pd">' + [5, 10, 15, 25, 40, 60].map(n => "<option" + (n === S.set.perDay ? " selected" : "") + ">" + n + "</option>").join("") + "</select>";
-  h += '<label for="ret">How much to remember</label><select id="ret">' + [[0.85, "85%, fewer reviews"], [0.9, "90%, balanced"], [0.95, "95%, exam mode"]]
-    .map(o => '<option value="' + o[0] + '"' + (o[0] === S.set.ret ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select>";
-  h += '<label for="wrt">Writing box open by default</label><select id="wrt"><option value="0">Off</option><option value="1"' + (S.set.write ? " selected" : "") + ">On</option></select></div>";
+  let h = '<div class="top"><h1>Chapters</h1></div>', books = '<h2>Finished chapters</h2><div class="box" style="padding-top:4px;padding-bottom:4px">';
   for (const b of deck.books) {
     if (!b.count) continue;
     const s = S.sel[b.id] || [];
-    h += '<details class="book"' + (s.length ? " open" : "") + "><summary>" + esc(b.name) + "<span>" + s.length + " of " + b.chapters.length + " ticked</span></summary>";
-    h += b.chapters.map(([n, t]) => {
+    books += '<details class="book"><summary>' + esc(b.name) + "<span>" + s.length + "/" + b.chapters.length + "</span></summary>";
+    books += b.chapters.map(([n, t]) => {
       const st = chapterStats(b, n);
       return '<label class="ch"><input type="checkbox" data-b="' + b.id + '" data-c="' + n + '"' + (s.indexOf(n) >= 0 ? " checked" : "") + "><span>" + n + ". " + esc(t) + "</span><small>" + st.seen + "/" + st.total + "</small></label>";
     }).join("") + "</details>";
   }
-  if (hid) h += '<p class="note" style="margin-top:18px">' + hid + ' hidden card' + (hid > 1 ? "s" : "") + '. <button class="btn" id="unhide" style="margin-left:8px">Unhide all</button></p>';
+  books += "</div>";
+  h += reminderBox().replace("<h2>Reminder</h2>", "");
+  h += '<h2>Settings</h2><div class="box" style="padding-top:2px;padding-bottom:2px">';
+  h += '<div class="setrow"><label for="len">Cards per round</label><select id="len">' + [8, 12, 16, 20].map(n => "<option" + (n === S.set.len ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>";
+  h += '<div class="setrow"><label for="pd">New cards a day</label><select id="pd">' + [5, 10, 15, 25, 40, 60].map(n => "<option" + (n === S.set.perDay ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>";
+  h += '<div class="setrow"><label for="ret">Recall target</label><select id="ret">' + [[0.85, "85% · lighter"], [0.9, "90% · balanced"], [0.95, "95% · exam"]]
+    .map(o => '<option value="' + o[0] + '"' + (o[0] === S.set.ret ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select></div>";
+  h += '<div class="setrow"><label for="wrt">Write box open</label><span class="sw"><input type="checkbox" id="wrt"' + (S.set.write ? " checked" : "") + "><i></i></span></div>";
+  if (hid) h += '<div class="setrow"><label>' + hid + " hidden card" + (hid > 1 ? "s" : "") + '</label><button class="btn" id="unhide" style="min-height:42px">Unhide</button></div>';
+  h += "</div>" + books;
   app.innerHTML = h;
   app.querySelectorAll("input[data-b]").forEach(x => x.onchange = () => {
     const b = x.dataset.b, c = +x.dataset.c, s = (S.sel[b] || []).filter(v => v !== c);
     if (x.checked) s.push(c);
     S.sel[b] = s.sort((p, q) => p - q); S.t = Date.now(); save(); sync.meta();
-    x.closest("details").querySelector("summary span").textContent = s.length + " of " + deck.books[bookIdx[b]].chapters.length + " ticked";
+    x.closest("details").querySelector("summary span").textContent = s.length + "/" + deck.books[bookIdx[b]].chapters.length;
   });
-  const setv = (id, f) => { document.getElementById(id).onchange = e => { f(e.target.value); S.t = Date.now(); save(); sync.meta(); }; };
-  setv("len", v => S.set.len = +v); setv("pd", v => S.set.perDay = +v); setv("ret", v => S.set.ret = +v); setv("wrt", v => S.set.write = v === "1");
+  const setv = (id, f, prop) => { document.getElementById(id).onchange = e => { f(e.target[prop || "value"]); S.t = Date.now(); save(); sync.meta(); }; };
+  setv("len", v => S.set.len = +v); setv("pd", v => S.set.perDay = +v); setv("ret", v => S.set.ret = +v); setv("wrt", v => S.set.write = v, "checked");
   const uh = document.getElementById("unhide");
   if (uh) uh.onclick = () => { S.hide = {}; S.t = Date.now(); save(); sync.meta(); render(); };
+  const ron = document.getElementById("remon");
+  if (ron) {
+    const apply = () => { const [hh, mm] = (document.getElementById("remt").value || "20:00").split(":").map(Number); AND.setReminder(ron.checked, hh, mm); pushDue(); setTimeout(render, 600); };
+    ron.onchange = apply; document.getElementById("remt").onchange = apply;
+    document.getElementById("remtest").onclick = () => { pushDue(); toast(AND.testReminder() ? "Sent. Check your notifications." : "Notifications are blocked. Open App settings."); };
+    document.getElementById("remset").onclick = () => AND.openSettings();
+  }
+}
+window.onReminderChange = () => { if (location.hash === "#chapters") render(); };
+
+// Tell the app what is due when, so tonight's reminder can say how much is waiting.
+function pushDue() {
+  if (!AND || typeof AND.syncDue !== "function" || !deck) return;
+  const t = today(), due = {}, p = pool(true);
+  let fresh = 0;
+  for (const c of p) { const st = S.cards[c.id]; if (!st) { fresh++; continue; } const k = st.due < t ? t : st.due; due[k] = (due[k] || 0) + 1; }
+  try { AND.syncDue(JSON.stringify({due, fresh, perDay: S.set.perDay, ndDate: S.nd.d, ndN: S.nd.n}), S.days[t] ? t : ""); } catch (e) {}
 }
 
 // ---------- helpers ----------
@@ -611,7 +766,7 @@ function askPrompt(cards, one) {
     " For each: explain it from my books in the story style (the problem, where it's used, the idea with a tiny worked example), then ask me one short check question and grade my answer 0-3.\n\n" + list;
 }
 function copyText(txt, ok) {
-  if (window.AndroidApp) { window.AndroidApp.copy(txt); toast(ok); return; }
+  if (AND) { AND.copy(txt); toast(ok); return; }
   navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast("Copy was blocked here."));
 }
 let tt;
@@ -620,7 +775,7 @@ function toast(m) { const t = document.getElementById("toast"); t.textContent = 
 function render() {
   if (!deck) return;
   const v = location.hash.replace("#", "");
-  if (v !== "round") { app.classList.remove("inround"); document.getElementById("tabs").style.display = ""; round = round && round.pos < round.q.length && v === "round" ? round : null; }
+  if (v !== "round") { app.classList.remove("inround"); document.getElementById("tabs").style.display = ""; round = null; }
   document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
   if (v === "round") viewRound();
   else if (v === "skim") viewSkim();
@@ -631,7 +786,7 @@ function render() {
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
 // Sync through the person's Claude account when the page runs on claude.ai; this device's storage otherwise.
-const sync = {status: window.AndroidApp ? "Saved on this phone. Version: " + window.AndroidApp.version() + "." : "Saved in this browser.", col: null, mt: null,
+const sync = {status: AND ? "Saved on this phone · " + AND.version() : "Saved in this browser", col: null, mt: null,
   safe: id => "c_" + id.replace(/~/g, "__").replace(/[^A-Za-z0-9_-]/g, "_"),
   card(id) { if (this.col && S.cards[id]) this.col.doc(this.safe(id)).set(Object.assign({id}, S.cards[id])).catch(() => {}); },
   meta() {
@@ -641,7 +796,7 @@ const sync = {status: window.AndroidApp ? "Saved on this phone. Version: " + win
   }};
 async function startSync() {
   try {
-    if (window.AndroidApp || !window.claude || !window.claude.use) return;
+    if (AND || !window.claude || !window.claude.use) return;
     const db = await window.claude.use("db"); if (!db) return;
     const u = await window.claude.use("user"); if (!u) return;
     const id = await u.id(), col = db.collection("data/users/" + id);
@@ -662,7 +817,7 @@ async function startSync() {
       const nd = JSON.parse(m.nd || "{}"); if (nd.d === S.nd.d) S.nd.n = Math.max(S.nd.n, nd.n || 0); else if (nd.d > S.nd.d) S.nd = nd;
     }
     save();
-    sync.col = col; sync.status = "Synced to your Claude account, so the phone and the laptop share progress.";
+    sync.col = col; sync.status = "Synced to your Claude account";
     for (const k of push) { await col.doc(sync.safe(k)).set(Object.assign({id: k}, S.cards[k])).catch(() => {}); }
     sync.meta();
     if (location.hash !== "#round") render();
@@ -675,6 +830,7 @@ fetch("deck.json").then(r => r.json()).then(d => {
   d.cards.forEach((c, i) => { c.i = i; byId[c.id] = c; const b = d.books[bookIdx[c.b]]; (b.per[c.c] = b.per[c.c] || []).push(c.id); b.count++; });
   if (location.hash === "#round") location.hash = "";
   render();
+  pushDue();
   startSync();
 }).catch(() => { document.getElementById("load").textContent = "The cards did not load. Reload the page to try again."; });
 }
