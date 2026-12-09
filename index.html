@@ -19,7 +19,7 @@
 --bg:light-dark(#f2f4fa,#0b1020);--surf:light-dark(#ffffff,#151b2e);--surf2:light-dark(#e9edf8,#1d2541);--ink:light-dark(#0e1530,#eef1fb);--mut:light-dark(#5b6480,#98a2c3);--line:light-dark(#dfe3ef,#262f50);
 --pri:light-dark(#2f5bea,#5b7cff);--pri2:light-dark(#1d3db8,#2f4fd6);--onpri:#fff;--soft:light-dark(#e6ecff,#1c2650);
 --miss:light-dark(#e5484d,#ff6369);--shaky:light-dark(#d48806,#ffb340);--solid:light-dark(#2f5bea,#6d8bff);--easy:light-dark(#12a150,#2fd479);
---kg:light-dark(#2f5bea,#7d97ff);--kw:light-dark(#0b8f8a,#3cd1c9);--kq:light-dark(#7a45e6,#b18cff);--kf:light-dark(#e2542f,#ff8a65);--kj:light-dark(#c2255c,#f783ac);
+--kg:light-dark(#2f5bea,#7d97ff);--kw:light-dark(#0b8f8a,#3cd1c9);--kq:light-dark(#7a45e6,#b18cff);--kf:light-dark(#e2542f,#ff8a65);--kj:light-dark(#c2255c,#f783ac);--ki:light-dark(#0f8a4f,#4cd38a);
 --code:light-dark(#f3f5fb,#0f1426);--sh:0 1px 2px rgba(14,21,48,.06),0 8px 24px rgba(14,21,48,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -72,7 +72,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fc span{color:var(--mut);font-weight:600}
 /* Cards */
 .kc{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:20px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.k-gist{--c:var(--kg)}.k-word{--c:var(--kw)}.k-quiz,.k-review{--c:var(--kq)}.k-formula{--c:var(--kf)}.k-work{--c:var(--kj)}
+.k-gist{--c:var(--kg)}.k-word{--c:var(--kw)}.k-quiz,.k-review{--c:var(--kq)}.k-formula{--c:var(--kf)}.k-work{--c:var(--kj)}.k-interview{--c:var(--ki)}
 .src{font-size:13px;color:var(--mut);font-weight:600;text-align:right}
 .chead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card{position:relative;background:var(--surf);border-radius:26px;padding:20px;box-shadow:var(--sh);touch-action:pan-y;will-change:transform}
@@ -216,10 +216,10 @@ nav.tabs a.on span.p{background:var(--soft);color:var(--pri)}
 <script>
 {
 const KEY = "rv1";
-const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula", work: "At work"};
-const TYPES = [["work", "At work", "Situations, bugs, code and decisions from the job"], ["q", "Q&A", "Chapter tests and review questions"], ["gist", "Ideas", "The main idea of each section"], ["formula", "Formulas", "Write it, say where it is used"], ["word", "Words", "Definitions"]];
+const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula", work: "At work", interview: "Interview"};
+const TYPES = [["work", "At work", "Situations, bugs, code and decisions from the job"], ["interview", "Interview", "Questions as interviewers ask them, with the follow-up"], ["q", "Q&A", "Chapter tests and review questions"], ["gist", "Ideas", "The main idea of each section"], ["formula", "Formulas", "Write it, say where it is used"], ["word", "Words", "Definitions"]];
 const typeOf = c => c.k === "quiz" || c.k === "review" ? "q" : c.k;
-const FOCUS = [["all", "Mixed"], ["work", "Work"], ["q", "Q&A"], ["gist", "Ideas"], ["formula", "Formulas"], ["word", "Words"]];
+const FOCUS = [["all", "Mixed"], ["work", "Work"], ["interview", "Interview"], ["q", "Q&A"], ["formula", "Formulas"], ["gist", "Ideas"], ["word", "Words"]];
 const LONG = c => c.k === "quiz" || c.k === "review";
 const ALL11 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const GRADES = [["Missed", "g0"], ["Shaky", "g1"], ["Solid", "g2"], ["Easy", "g3"]];
@@ -229,7 +229,8 @@ const FURTHER = {
   formula: ["Which input changes the answer most?", "Say each symbol out loud in plain words."],
   quiz: ["Which step would trip you up in an interview?", "Explain the answer in two sentences."],
   review: ["Which step would trip you up in an interview?", "What one idea does the answer turn on?"],
-  work: ["Where could this bite you in your own projects?", "What would you log or test to catch it early?"]};
+  work: ["Where could this bite you in your own projects?", "What would you log or test to catch it early?"],
+  interview: ["Say your answer out loud in under a minute.", "Give one example from your own projects."]};
 const IC = {
   home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   book: '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/>',
@@ -267,8 +268,8 @@ function gap(a, b) { return Math.round((parseDay(b) - parseDay(a)) / 864e5); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
 function blank() {
-  return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice()}, cards: {}, days: {}, ds: {}, nd: {d: "", n: 0},
-          set: {len: 12, perDay: 25, ret: 0.9, write: false, kinds: {work: 1, q: 1, gist: 1, formula: 1, word: 1}}, focus: "all", hide: {}, t: 0, v: 3};
+  return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice(), chapters: ALL11.slice(0, 9)}, cards: {}, days: {}, ds: {}, nd: {d: "", n: 0},
+          set: {len: 12, perDay: 25, ret: 0.9, write: false, kinds: {work: 1, interview: 1, q: 1, formula: 1, gist: 0, word: 0}}, focus: "all", hide: {}, t: 0, v: 4};
 }
 function load() {
   try {
@@ -299,7 +300,15 @@ function migrate(s) {
   }
   // v3 (2026-12-09): FSRS scheduling.
   if (s.v < 3) { for (const id in s.cards) normCard(s.cards[id]); s.t = Date.now(); }
-  if (s.v < 3) s.v = 3;
+  // v4 (2026-12-09): job and interview first. Foundations to Frontier is in for its job cards;
+  // definitions and section summaries start switched off (Chapters -> Card types turns them back on).
+  if (s.v < 4) {
+    s.sel.chapters = ALL11.slice(0, 9);
+    Object.assign(s.set.kinds, {work: 1, interview: 1, gist: 0, word: 0});
+    if (s.focus === "gist" || s.focus === "word") s.focus = "all";
+    s.t = Date.now();
+  }
+  if (s.v < 4) s.v = 4;
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
   return s;
 }
@@ -382,7 +391,7 @@ function md(src) {
 // ---------- choosing cards ----------
 function where(c) { const b = bookName[c.b] || c.b; return c.s ? b + " " + c.s : b + " · ch " + c.c; }
 function inSel(c) { const s = S.sel[c.b]; return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id] && S.set.kinds[typeOf(c)] !== 0; }
-function inFocus(c) { const f = S.focus || "all"; return f === "all" || typeOf(c) === f; }
+function inFocus(c) { const f = S.focus || "all"; return f === "all" || S.set.kinds[f] === 0 || typeOf(c) === f; }
 function pool(all) { return deck.cards.filter(c => inSel(c) && (all || inFocus(c))); }
 function newLeft() { return Math.max(0, S.set.perDay - (S.nd.d === today() ? S.nd.n : 0)); }
 function plan(all) {
@@ -410,8 +419,11 @@ function buildRound(len) {
   const add = c => { if (LONG(c)) { if (long >= cap) return false; long++; } out.push(c); return true; };
   for (const c of due) { if (out.length >= len) break; add(c); }
   let n = Math.min(newLeft(), len - out.length);
-  const wk = interleave(fresh.filter(c => c.k === "work")), rest = interleave(fresh.filter(c => c.k !== "work")), mixed = [];
-  for (let a = 0, b = 0; a < wk.length || b < rest.length;) { if (a < wk.length) mixed.push(wk[a++]); for (let k = 0; k < 2 && b < rest.length; k++) mixed.push(rest[b++]); }
+  // Job cards first: work and interview cards alternate, with one other card after every two.
+  const wq = interleave(fresh.filter(c => c.k === "work")), iq = interleave(fresh.filter(c => c.k === "interview")), wk = [];
+  for (let a = 0; a < Math.max(wq.length, iq.length); a++) { if (a < wq.length) wk.push(wq[a]); if (a < iq.length) wk.push(iq[a]); }
+  const rest = interleave(fresh.filter(c => c.k !== "work" && c.k !== "interview")), mixed = [];
+  for (let a = 0, b = 0; a < wk.length || b < rest.length;) { for (let k = 0; k < 2 && a < wk.length; k++) mixed.push(wk[a++]); if (b < rest.length) mixed.push(rest[b++]); }
   const fq = mixed.find(LONG);
   if (fq && n > 0 && !long) { add(fq); n--; }
   for (const c of mixed) { if (n <= 0) break; if (c !== fq && add(c)) n--; }
@@ -451,11 +463,12 @@ function grade(g) {
 }
 
 // ---------- views ----------
-function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (c.k === "work" ? " · " + esc(c.t) : "") + (rev ? " · reversed" : "") + "</span>"; }
+function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (c.k === "work" || c.k === "interview" ? " · " + esc(c.t) : "") + (rev ? " · reversed" : "") + "</span>"; }
 function cardBody(it, open) {
   const c = it.c;
   let h = "";
   if (c.k === "work") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">What would you do? Answer before you look.</p>');
+  else if (c.k === "interview") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Answer out loud, as you would in the interview.</p>');
   else if (LONG(c)) h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Work it out on paper first.</p>');
   else if (c.k === "formula") h += '<div class="front">' + inline(c.f) + "</div>" + (open ? "" : '<p class="ask">Write the formula. Where is it used?</p>');
   else if (c.k === "word" && it.rev) h += '<div class="front def">' + inline(c.a) + "</div>" + (open ? "" : '<p class="ask">Which term is this?</p>');
@@ -603,7 +616,7 @@ function viewToday() {
       : '<p class="s" style="margin:0;font-weight:600">' + (fresh.length ? "Spacing is doing its work. Come back tomorrow." : due.length ? "Nothing in this focus. Try Mixed." : "Tick your next finished chapter.") + "</p>";
   }
   h += "</section>";
-  h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
+  h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.filter(f => f[0] === "all" || S.set.kinds[f[0]] !== 0).map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
   if (r.q.length) h += '<h2>Up next</h2><div class="card">' + '<div class="chead">' + chip(r.q[0].c, r.q[0].rev) + '<span class="src">' + esc(where(r.q[0].c)) + "</span></div>" + cardBody(r.q[0], false) + "</div>";
   h += '<div class="tiles"><div class="tile"><b>' + dueAll + '</b><span>due now</span></div><div class="tile"><b>' + newLeft() + '</b><span>new left</span></div><div class="tile"><b>' + done + "</b><span>done today</span></div></div>";
   h += '<h2>Next 7 days</h2><div class="box">' + forecast() + "</div>";
