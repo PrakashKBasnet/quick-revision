@@ -19,7 +19,7 @@
 --bg:light-dark(#f2f4fa,#0b1020);--surf:light-dark(#ffffff,#151b2e);--surf2:light-dark(#e9edf8,#1d2541);--ink:light-dark(#0e1530,#eef1fb);--mut:light-dark(#5b6480,#98a2c3);--line:light-dark(#dfe3ef,#262f50);
 --pri:light-dark(#2f5bea,#5b7cff);--pri2:light-dark(#1d3db8,#2f4fd6);--onpri:#fff;--soft:light-dark(#e6ecff,#1c2650);
 --miss:light-dark(#e5484d,#ff6369);--shaky:light-dark(#d48806,#ffb340);--solid:light-dark(#2f5bea,#6d8bff);--easy:light-dark(#12a150,#2fd479);
---kg:light-dark(#2f5bea,#7d97ff);--kw:light-dark(#0b8f8a,#3cd1c9);--kq:light-dark(#7a45e6,#b18cff);--kf:light-dark(#e2542f,#ff8a65);
+--kg:light-dark(#2f5bea,#7d97ff);--kw:light-dark(#0b8f8a,#3cd1c9);--kq:light-dark(#7a45e6,#b18cff);--kf:light-dark(#e2542f,#ff8a65);--kj:light-dark(#c2255c,#f783ac);
 --code:light-dark(#f3f5fb,#0f1426);--sh:0 1px 2px rgba(14,21,48,.06),0 8px 24px rgba(14,21,48,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -57,7 +57,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ring b small{display:block;font-size:12px;font-weight:600;opacity:.85}
 .band .two .btn{background:rgba(255,255,255,.18);color:#fff}
 .band .two .btn.go{background:#fff;color:var(--pri2)}
-.chips{display:flex;gap:6px;margin:16px 0 4px;overflow-x:auto;scrollbar-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .chip{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:0;background:var(--surf);box-shadow:var(--sh);font-weight:700;font-size:14px;color:var(--mut)}
 .chip.on{background:var(--ink);color:var(--bg)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}
@@ -72,7 +72,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fc span{color:var(--mut);font-weight:600}
 /* Cards */
 .kc{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:20px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.k-gist{--c:var(--kg)}.k-word{--c:var(--kw)}.k-quiz,.k-review{--c:var(--kq)}.k-formula{--c:var(--kf)}
+.k-gist{--c:var(--kg)}.k-word{--c:var(--kw)}.k-quiz,.k-review{--c:var(--kq)}.k-formula{--c:var(--kf)}.k-work{--c:var(--kj)}
 .src{font-size:13px;color:var(--mut);font-weight:600;text-align:right}
 .chead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card{position:relative;background:var(--surf);border-radius:26px;padding:20px;box-shadow:var(--sh);touch-action:pan-y;will-change:transform}
@@ -185,6 +185,25 @@ nav.tabs a{flex:1;max-width:130px;display:flex;flex-direction:column;align-items
 nav.tabs a span.p{display:grid;place-items:center;width:56px;height:30px;border-radius:15px}
 nav.tabs a.on{color:var(--ink)}
 nav.tabs a.on span.p{background:var(--soft);color:var(--pri)}
+/* Custom dropdown: a bottom sheet */
+.pick{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 10px 6px 14px;border-radius:12px;border:0;background:var(--surf2);font-weight:700;font-size:15px;max-width:62%;color:var(--ink)}
+.pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick svg{width:18px;height:18px;color:var(--mut)}
+.pick.wide{width:100%;max-width:100%;justify-content:space-between;min-height:54px;padding:10px 14px 10px 16px;background:var(--surf);box-shadow:var(--sh);border-radius:16px;font-size:16px}
+.pick.wide small{display:block;font-size:12px;color:var(--mut);font-weight:600;text-align:left}
+.pick.wide span{text-align:left}
+.sheetwrap{position:fixed;inset:0;z-index:20}
+.backdrop{position:absolute;inset:0;background:rgba(5,8,20,.5);opacity:0;transition:opacity .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:78vh;background:var(--surf);border-radius:26px 26px 0 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheetwrap.on .backdrop{opacity:1}.sheetwrap.on .sheet{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px;flex:none}
+.sheet h3{font-size:18px;font-weight:800;margin:0 22px 10px;flex:none}
+.opts{overflow-y:auto;padding:0 10px;overscroll-behavior:contain}
+.grp{font-size:12px;font-weight:800;color:var(--mut);margin:12px 12px 4px;text-transform:uppercase;letter-spacing:.04em}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:10px 14px;border:0;border-radius:14px;background:none;text-align:left;font-weight:600;font-size:16px;color:var(--ink)}
+.opt small{display:block;color:var(--mut);font-weight:500;font-size:13px}
+.opt.on{background:var(--soft);color:var(--pri)}
+.opt svg{color:var(--pri)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -197,8 +216,10 @@ nav.tabs a.on span.p{background:var(--soft);color:var(--pri)}
 <script>
 {
 const KEY = "rv1";
-const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula"};
-const FOCUS = [["all", "Mixed"], ["gist", "Ideas"], ["word", "Words"], ["q", "Q&A"], ["formula", "Formulas"]];
+const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula", work: "At work"};
+const TYPES = [["work", "At work", "Situations, bugs, code and decisions from the job"], ["q", "Q&A", "Chapter tests and review questions"], ["gist", "Ideas", "The main idea of each section"], ["formula", "Formulas", "Write it, say where it is used"], ["word", "Words", "Definitions"]];
+const typeOf = c => c.k === "quiz" || c.k === "review" ? "q" : c.k;
+const FOCUS = [["all", "Mixed"], ["work", "Work"], ["q", "Q&A"], ["gist", "Ideas"], ["formula", "Formulas"], ["word", "Words"]];
 const LONG = c => c.k === "quiz" || c.k === "review";
 const ALL11 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const GRADES = [["Missed", "g0"], ["Shaky", "g1"], ["Solid", "g2"], ["Easy", "g3"]];
@@ -207,7 +228,8 @@ const FURTHER = {
   word: ["Use it in one sentence about a real model.", "What is it easily confused with?"],
   formula: ["Which input changes the answer most?", "Say each symbol out loud in plain words."],
   quiz: ["Which step would trip you up in an interview?", "Explain the answer in two sentences."],
-  review: ["Which step would trip you up in an interview?", "What one idea does the answer turn on?"]};
+  review: ["Which step would trip you up in an interview?", "What one idea does the answer turn on?"],
+  work: ["Where could this bite you in your own projects?", "What would you log or test to catch it early?"]};
 const IC = {
   home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   book: '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/>',
@@ -219,6 +241,8 @@ const IC = {
   hide: '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.6 9.6 0 0 1 12 5c5 0 9 4.5 10 7-.5 1.2-1.3 2.4-2.3 3.4M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7 1.9 0 3.6-.6 5.1-1.5"/>',
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
   flame: '<path d="M12 2c1.2 3.3 4.5 5.4 4.5 10a4.5 4.5 0 0 1-9 0c0-2.2 1-3.6 2.2-4.6 0 2 .9 3.3 2.1 3.3 0-3.4-1.2-5.7.2-8.7z"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>'};
 const icon = (n, cls) => '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>";
 const TABS = [["", "Today", "home"], ["skim", "Skim", "book"], ["progress", "Progress", "chart"], ["chapters", "Chapters", "list"]];
@@ -244,7 +268,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;",
 
 function blank() {
   return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice()}, cards: {}, days: {}, ds: {}, nd: {d: "", n: 0},
-          set: {len: 12, perDay: 25, ret: 0.9, write: false}, focus: "all", hide: {}, t: 0, v: 3};
+          set: {len: 12, perDay: 25, ret: 0.9, write: false, kinds: {work: 1, q: 1, gist: 1, formula: 1, word: 1}}, focus: "all", hide: {}, t: 0, v: 3};
 }
 function load() {
   try {
@@ -357,8 +381,8 @@ function md(src) {
 
 // ---------- choosing cards ----------
 function where(c) { const b = bookName[c.b] || c.b; return c.s ? b + " " + c.s : b + " · ch " + c.c; }
-function inSel(c) { const s = S.sel[c.b]; return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id]; }
-function inFocus(c) { const f = S.focus || "all"; return f === "all" || (f === "q" ? LONG(c) : c.k === f); }
+function inSel(c) { const s = S.sel[c.b]; return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id] && S.set.kinds[typeOf(c)] !== 0; }
+function inFocus(c) { const f = S.focus || "all"; return f === "all" || typeOf(c) === f; }
 function pool(all) { return deck.cards.filter(c => inSel(c) && (all || inFocus(c))); }
 function newLeft() { return Math.max(0, S.set.perDay - (S.nd.d === today() ? S.nd.n : 0)); }
 function plan(all) {
@@ -386,7 +410,9 @@ function buildRound(len) {
   const add = c => { if (LONG(c)) { if (long >= cap) return false; long++; } out.push(c); return true; };
   for (const c of due) { if (out.length >= len) break; add(c); }
   let n = Math.min(newLeft(), len - out.length);
-  const mixed = interleave(fresh), fq = mixed.find(LONG);
+  const wk = interleave(fresh.filter(c => c.k === "work")), rest = interleave(fresh.filter(c => c.k !== "work")), mixed = [];
+  for (let a = 0, b = 0; a < wk.length || b < rest.length;) { if (a < wk.length) mixed.push(wk[a++]); for (let k = 0; k < 2 && b < rest.length; k++) mixed.push(rest[b++]); }
+  const fq = mixed.find(LONG);
   if (fq && n > 0 && !long) { add(fq); n--; }
   for (const c of mixed) { if (n <= 0) break; if (c !== fq && add(c)) n--; }
   return {q: shuffle(out).map(item), pos: 0, res: [], missed: [], conf: []};
@@ -425,11 +451,12 @@ function grade(g) {
 }
 
 // ---------- views ----------
-function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (rev ? " · reversed" : "") + "</span>"; }
+function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (c.k === "work" ? " · " + esc(c.t) : "") + (rev ? " · reversed" : "") + "</span>"; }
 function cardBody(it, open) {
   const c = it.c;
   let h = "";
-  if (LONG(c)) h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Work it out on paper first.</p>');
+  if (c.k === "work") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">What would you do? Answer before you look.</p>');
+  else if (LONG(c)) h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Work it out on paper first.</p>');
   else if (c.k === "formula") h += '<div class="front">' + inline(c.f) + "</div>" + (open ? "" : '<p class="ask">Write the formula. Where is it used?</p>');
   else if (c.k === "word" && it.rev) h += '<div class="front def">' + inline(c.a) + "</div>" + (open ? "" : '<p class="ask">Which term is this?</p>');
   else if (c.k === "word") h += '<div class="front">' + inline(c.f) + "</div>" + (open ? "" : '<p class="ask">What does it mean?</p>');
@@ -675,6 +702,38 @@ const SCIENCE = [
    "Dunlosky et al. (2013), Psychological Science in the Public Interest", "The prompt under each answer, and Ask Claude."]
 ].map(x => '<details class="sci"><summary>' + x[0] + "</summary><p>" + x[1] + "</p><p><b>Here:</b> " + x[3] + "</p><cite>" + x[2] + "</cite></details>").join("");
 
+// ---------- custom dropdown ----------
+function pickBtn(id, text, wide, sub) {
+  return '<button class="pick' + (wide ? " wide" : "") + '" id="' + id + '" aria-haspopup="listbox"><span>' + (sub ? "<small>" + esc(sub) + "</small>" : "") + esc(text) + "</span>" + icon("down") + "</button>";
+}
+let sheetOpen = null;
+function closeSheet(fromBack) {
+  if (!sheetOpen) return;
+  const w = sheetOpen; sheetOpen = null;
+  w.classList.remove("on"); setTimeout(() => w.remove(), 230);
+  if (!fromBack && w.dataset.hist) history.back();
+}
+// opts: [value, label, sub, group]; calls onPick(value).
+function openPicker(title, opts, cur, onPick) {
+  closeSheet();
+  const w = document.createElement("div");
+  w.className = "sheetwrap";
+  let grp = null, list = "";
+  opts.forEach((o, i) => {
+    if (o[3] && o[3] !== grp) { grp = o[3]; list += '<div class="grp">' + esc(grp) + "</div>"; }
+    list += '<button class="opt' + (String(o[0]) === String(cur) ? " on" : "") + '" role="option" data-i="' + i + '"><span>' + esc(o[1]) + (o[2] ? "<small>" + esc(o[2]) + "</small>" : "") + "</span>" + (String(o[0]) === String(cur) ? icon("check") : "") + "</button>";
+  });
+  w.innerHTML = '<div class="backdrop"></div><div class="sheet" role="listbox" aria-label="' + esc(title) + '"><div class="grab"></div><h3>' + esc(title) + '</h3><div class="opts">' + list + "</div></div>";
+  document.body.appendChild(w);
+  sheetOpen = w;
+  if (AND) { history.pushState({sheet: 1}, ""); w.dataset.hist = "1"; }
+  requestAnimationFrame(() => { w.classList.add("on"); const on = w.querySelector(".opt.on"); if (on) on.scrollIntoView({block: "center"}); });
+  w.querySelector(".backdrop").onclick = () => closeSheet();
+  w.querySelectorAll(".opt").forEach(b => b.onclick = () => { const v = opts[+b.dataset.i][0]; closeSheet(); setTimeout(() => onPick(v), 60); });
+}
+window.addEventListener("popstate", () => { if (sheetOpen) closeSheet(true); });
+const timeLabel = (h, m) => new Date(2000, 0, 1, h, m).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+
 function viewSkim() {
   const opts = [];
   for (const b of deck.books) for (const [n, t] of b.chapters) if ((S.sel[b.id] || []).indexOf(n) >= 0) opts.push([b.id, n, b.name + " " + n + ": " + t]);
@@ -682,13 +741,14 @@ function viewSkim() {
   const cur = S.skim && opts.find(o => o[0] + "|" + o[1] === S.skim) || opts[0];
   const cs = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && (c.k === "gist" || c.k === "word")), secs = [];
   for (const c of cs) { let s = secs[secs.length - 1]; if (!s || s.t !== c.t) secs.push(s = {t: c.t, s: c.s, gist: "", words: []}); if (c.k === "gist") s.gist = c.a; else s.words.push(c); }
-  let h = '<div class="top"><h1>Skim</h1></div><select id="sk" aria-label="Chapter" style="width:100%;max-width:100%">' +
-    opts.map(o => '<option value="' + esc(o[0] + "|" + o[1]) + '"' + (o === cur ? " selected" : "") + ">" + esc(o[2]) + "</option>").join("") + "</select>";
+  const ct = deck.books[bookIdx[cur[0]]].chapters.find(x => x[0] === cur[1]);
+  let h = '<div class="top"><h1>Skim</h1></div>' + pickBtn("sk", cur[1] + ". " + (ct ? ct[1] : ""), true, bookName[cur[0]]);
   h += '<button class="btn pri wide" id="cq" style="margin:12px 0 16px">Quiz me on this chapter</button>';
   h += secs.map(s => '<div class="box sec"><h3>' + (s.s ? "<span>" + esc(s.s) + "</span>" : "") + esc(s.t) + '</h3><div class="md">' + md(s.gist || "") + "</div>" +
     (s.words.length ? '<div class="w">' + s.words.map(w => "<b>" + inline(w.f) + "</b> " + inline(w.a)).join(" · ") + "</div>" : "") + "</div>").join("");
   app.innerHTML = h;
-  document.getElementById("sk").onchange = e => { S.skim = e.target.value; save(); render(); };
+  document.getElementById("sk").onclick = () => openPicker("Chapter", opts.map(o => { const t = deck.books[bookIdx[o[0]]].chapters.find(x => x[0] === o[1]); return [o[0] + "|" + o[1], o[1] + ". " + (t ? t[1] : ""), "", bookName[o[0]]]; }),
+    cur[0] + "|" + cur[1], v => { S.skim = v; save(); render(); window.scrollTo(0, 0); });
   document.getElementById("cq").onclick = () => { round = chapterRound(cur[0], cur[1]); location.hash = "round"; };
 }
 
@@ -697,14 +757,14 @@ function reminderBox() {
   if (typeof AND.getReminder !== "function") return '<h2>Reminder</h2><div class="box"><p class="note" style="margin:0">Update the app to get daily reminders: it will offer the download when you next open it.</p></div>';
   let r = {};
   try { r = JSON.parse(AND.getReminder()); } catch (e) {}
-  const tm = pad(r.h == null ? 20 : r.h) + ":" + pad(r.m || 0);
   let h = '<h2>Reminder</h2><div class="box"><div class="setrow"><label for="remon">' + icon("bell") + ' Daily reminder</label><span class="sw"><input type="checkbox" id="remon"' + (r.on ? " checked" : "") + '><i></i></span></div>';
-  h += '<div class="setrow"><label for="remt">Time</label><input type="time" id="remt" value="' + tm + '"></div>';
+  h += '<div class="setrow"><label for="remt">Time</label>' + pickBtn("remt", timeLabel(r.h == null ? 20 : r.h, r.m || 0)) + "</div>";
   if (r.on && r.allowed === false) h += '<p class="warn">Notifications are blocked for this app.</p>';
   h += '<p class="note" style="margin:10px 0">Only sent when cards are waiting. On Poco and Xiaomi phones, also turn on <b>Autostart</b> and set <b>Battery saver</b> to <b>No restrictions</b> for Quick Revision, or the phone may block it.</p>';
   h += '<div class="two"><button class="btn" id="remtest">Send a test</button><button class="btn" id="remset">App settings</button></div></div>';
   return h;
 }
+const RET = [[0.85, "85% · lighter", "Fewer reviews, more forgetting"], [0.9, "90% · balanced", "Recommended"], [0.95, "95% · exam", "Many more reviews"]];
 function viewChapters() {
   const hid = Object.keys(S.hide).length;
   let h = '<div class="top"><h1>Chapters</h1></div>', books = '<h2>Finished chapters</h2><div class="box" style="padding-top:4px;padding-bottom:4px">';
@@ -720,14 +780,17 @@ function viewChapters() {
   books += "</div>";
   h += reminderBox().replace("<h2>Reminder</h2>", "");
   h += '<h2>Settings</h2><div class="box" style="padding-top:2px;padding-bottom:2px">';
-  h += '<div class="setrow"><label for="len">Cards per round</label><select id="len">' + [8, 12, 16, 20].map(n => "<option" + (n === S.set.len ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>";
-  h += '<div class="setrow"><label for="pd">New cards a day</label><select id="pd">' + [5, 10, 15, 25, 40, 60].map(n => "<option" + (n === S.set.perDay ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>";
-  h += '<div class="setrow"><label for="ret">Recall target</label><select id="ret">' + [[0.85, "85% · lighter"], [0.9, "90% · balanced"], [0.95, "95% · exam"]]
-    .map(o => '<option value="' + o[0] + '"' + (o[0] === S.set.ret ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select></div>";
+  h += '<div class="setrow"><label for="len">Cards per round</label>' + pickBtn("len", S.set.len + " cards") + "</div>";
+  h += '<div class="setrow"><label for="pd">New cards a day</label>' + pickBtn("pd", S.set.perDay + " a day") + "</div>";
+  h += '<div class="setrow"><label for="ret">Recall target</label>' + pickBtn("ret", RET.find(o => o[0] === S.set.ret)[1]) + "</div>";
   h += '<div class="setrow"><label for="wrt">Write box open</label><span class="sw"><input type="checkbox" id="wrt"' + (S.set.write ? " checked" : "") + "><i></i></span></div>";
   if (hid) h += '<div class="setrow"><label>' + hid + " hidden card" + (hid > 1 ? "s" : "") + '</label><button class="btn" id="unhide" style="min-height:42px">Unhide</button></div>';
-  h += "</div>" + books;
+  h += "</div>";
+  h += '<h2>Card types</h2><div class="box" style="padding-top:2px;padding-bottom:2px">' + TYPES.map(t => '<div class="setrow"><label for="ty-' + t[0] + '">' + t[1] + '<small class="note" style="display:block;font-weight:500">' + t[2] +
+    '</small></label><span class="sw"><input type="checkbox" id="ty-' + t[0] + '" data-ty="' + t[0] + '"' + (S.set.kinds[t[0]] !== 0 ? " checked" : "") + "><i></i></span></div>").join("") + "</div>";
+  h += books;
   app.innerHTML = h;
+  app.querySelectorAll("[data-ty]").forEach(x => x.onchange = () => { S.set.kinds[x.dataset.ty] = x.checked ? 1 : 0; S.t = Date.now(); save(); sync.meta(); });
   app.querySelectorAll("input[data-b]").forEach(x => x.onchange = () => {
     const b = x.dataset.b, c = +x.dataset.c, s = (S.sel[b] || []).filter(v => v !== c);
     if (x.checked) s.push(c);
@@ -735,13 +798,22 @@ function viewChapters() {
     x.closest("details").querySelector("summary span").textContent = s.length + "/" + deck.books[bookIdx[b]].chapters.length;
   });
   const setv = (id, f, prop) => { document.getElementById(id).onchange = e => { f(e.target[prop || "value"]); S.t = Date.now(); save(); sync.meta(); }; };
-  setv("len", v => S.set.len = +v); setv("pd", v => S.set.perDay = +v); setv("ret", v => S.set.ret = +v); setv("wrt", v => S.set.write = v, "checked");
+  setv("wrt", v => S.set.write = v, "checked");
+  const keep = () => { S.t = Date.now(); save(); sync.meta(); render(); };
+  document.getElementById("len").onclick = () => openPicker("Cards per round", [[5, "5 cards", "About two minutes"], [8, "8 cards"], [12, "12 cards", "About five minutes"], [16, "16 cards"], [20, "20 cards", "About ten minutes"]], S.set.len, v => { S.set.len = v; keep(); });
+  document.getElementById("pd").onclick = () => openPicker("New cards a day", [[5, "5 a day", "Gentle"], [10, "10 a day"], [15, "15 a day"], [25, "25 a day", "Default"], [40, "40 a day"], [60, "60 a day", "Heavy: lots of reviews later"]], S.set.perDay, v => { S.set.perDay = v; keep(); });
+  document.getElementById("ret").onclick = () => openPicker("Recall target", RET.map(o => [o[0], o[1], o[2]]), S.set.ret, v => { S.set.ret = v; keep(); });
   const uh = document.getElementById("unhide");
   if (uh) uh.onclick = () => { S.hide = {}; S.t = Date.now(); save(); sync.meta(); render(); };
   const ron = document.getElementById("remon");
   if (ron) {
-    const apply = () => { const [hh, mm] = (document.getElementById("remt").value || "20:00").split(":").map(Number); AND.setReminder(ron.checked, hh, mm); pushDue(); setTimeout(render, 600); };
-    ron.onchange = apply; document.getElementById("remt").onchange = apply;
+    let r = {}; try { r = JSON.parse(AND.getReminder()); } catch (e) {}
+    let hh = r.h == null ? 20 : r.h, mm = r.m || 0;
+    const apply = () => { AND.setReminder(ron.checked, hh, mm); pushDue(); setTimeout(render, 600); };
+    ron.onchange = apply;
+    const times = [];
+    for (let x = 6; x <= 23; x++) for (const y of [0, 30]) times.push([x * 60 + y, timeLabel(x, y), "", x < 12 ? "Morning" : x < 17 ? "Afternoon" : "Evening"]);
+    document.getElementById("remt").onclick = () => openPicker("Reminder time", times, hh * 60 + mm, v => { hh = Math.floor(v / 60); mm = v % 60; ron.checked = true; apply(); });
     document.getElementById("remtest").onclick = () => { pushDue(); toast(AND.testReminder() ? "Sent. Check your notifications." : "Notifications are blocked. Open App settings."); };
     document.getElementById("remset").onclick = () => AND.openSettings();
   }
