@@ -4,133 +4,234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quick Revision</title>
-<meta name="claude:search" content="A phone-first flashcard revision app for an AI and machine learning self-study library. Pick the book chapters you have studied, then run short rounds of cards: section summaries, key terms, formulas, review and chapter test questions, each rated from 0 to 3 and scheduled with spaced repetition. Looks like a stack of index cards set in a research-paper serif, with a skim view and a streak grid.">
+<meta name="claude:search" content="A phone-first spaced-repetition flashcard app for an AI and machine learning self-study library. Tick the chapters you have studied, then run short rounds of recall cards: section summaries, key terms, formulas, review and chapter test questions, scheduled with the FSRS algorithm. It asks for confidence before each answer, brings missed cards back in the same round, and shows a memory map of every chapter. Looks like a stack of index cards set in a research-paper serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool, calm and quick, opened in a spare minute on the phone
+/* VOICE everyday study tool, calm and quick, opened in a spare minute on a Poco X3 Pro (393 x ~800 CSS px)
    IDEA a stack of index cards on the desk, set like the course's research-journal pages
-   PICTURE the live card stack: the next card sits on top, its question readable
+   PICTURE the live card on top of the stack; on Progress, a memory map where each chapter is a vessel filling up
    COLOUR paper and ink from the course app, arXiv link blue leads, journal red marks misses
    TYPE Source Serif 4 for card text, Source Sans 3 for controls
-   LAYOUT one column, thumb buttons at the bottom; on a laptop the same column, centred */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#1a1916);--card:light-dark(#fff,#24221e);--card2:light-dark(#f1eee6,#2c2924);--ink:light-dark(#1c1b19,#ece7db);--mut:light-dark(#6a655c,#a59e90);--line:light-dark(#e3dfd5,#3a362f);--blue:light-dark(#1f4e8c,#9dbbe8);--red:light-dark(#8c2f39,#e3a1a8);--amber:light-dark(#8a5a0b,#e2b866);--green:light-dark(#2f6b3a,#9fd3a6);--code:light-dark(#f5f3ee,#17161a)}
+   LAYOUT one column; everything you press sits in the bottom half for one thumb */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#1a1916);--card:light-dark(#fff,#24221e);--card2:light-dark(#f1eee6,#2c2924);--ink:light-dark(#1c1b19,#ece7db);--mut:light-dark(#6a655c,#a59e90);--line:light-dark(#e3dfd5,#3a362f);--blue:light-dark(#1f4e8c,#9dbbe8);--red:light-dark(#8c2f39,#e3a1a8);--amber:light-dark(#8a5a0b,#e2b866);--green:light-dark(#2f6b3a,#9fd3a6);--code:light-dark(#f5f3ee,#17161a);--onblue:light-dark(#fff,#10151d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-h1{font:600 34px/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:8px 0 4px}
-h2{font:600 21px/1.2 "Source Serif 4",Georgia,serif;margin:28px 0 10px}
-.sub{color:var(--mut);margin:0 0 18px}
+main{max-width:600px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main.inround{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+h1{font:600 30px/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:6px 0 2px}
+h2{font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:26px 0 10px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.btn{min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
-.btn.main{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#10151d);font-size:18px;width:100%}
+a{color:var(--blue)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn{min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.main{background:var(--blue);border-color:var(--blue);color:var(--onblue);font-size:18px}
+.btn.wide{width:100%}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.stack{position:relative;margin:18px 0 22px;padding-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 4px}
+.seg button{min-height:42px;border:0;border-left:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mut);padding:0 2px}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.stack{position:relative;margin:14px 0 16px;padding-top:12px}
 .stack::before,.stack::after{content:"";position:absolute;left:14px;right:14px;top:0;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
-.stack::after{left:7px;right:7px;top:7px;background:var(--card)}
-.card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 18px;box-shadow:0 1px 0 var(--line)}
+.stack::after{left:7px;right:7px;top:6px;background:var(--card)}
+.card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;box-shadow:0 1px 0 var(--line)}
+.card.in{animation:rise .18s ease-out}
+@keyframes rise{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
 .lab{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}
-.lab b{color:var(--red);font-weight:600}
-.front{font:600 25px/1.2 "Source Serif 4",Georgia,serif;margin:14px 0 6px;overflow-wrap:anywhere}
+.lab b{color:var(--red);font-weight:600;white-space:nowrap}
+.lab span{text-align:right}
+.front{font:600 25px/1.2 "Source Serif 4",Georgia,serif;margin:12px 0 6px;overflow-wrap:anywhere}
+.front.def{font-size:21px;font-weight:400}
 .ask{color:var(--mut);font-size:15px;margin:0}
 .md{font:17px/1.6 "Source Serif 4",Georgia,serif}
 .md p{margin:0 0 .7em}.md ul,.md ol{margin:0 0 .7em;padding-left:1.3em}
 .md code{font:.84em "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
-.md pre{background:var(--code);border-left:2px solid var(--line);padding:10px 12px;overflow-x:auto;font-size:14px;margin:0 0 .8em}
+.md pre{background:var(--code);border-left:2px solid var(--line);padding:10px 12px;overflow-x:auto;font-size:13.5px;margin:0 0 .8em}
 .md pre code{background:none;padding:0;overflow-wrap:normal}
 .scroll{overflow-x:auto;margin:0 0 .8em}
 .md table{border-collapse:collapse;font-size:14px}.md td,.md th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
 .q.md{margin-top:12px}
-.ans{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-.big{font:600 clamp(44px,12vw,64px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
+.ans{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.mine{background:var(--card2);border-radius:8px;padding:8px 10px;margin:12px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mine b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+textarea{width:100%;min-height:96px;margin-top:12px;font:16px/1.45 "Source Sans 3",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.further{font-size:15px;color:var(--mut);margin:10px 0 0;font-style:italic}
+.flag{border-left:3px solid var(--red);padding:6px 10px;margin:12px 0 0;font-size:15px;background:color-mix(in srgb,var(--red) 8%,transparent)}
+.links{display:flex;gap:18px;margin:10px 2px 0;font-size:14px}
+.links button{background:none;border:0;padding:8px 0;color:var(--mut);text-decoration:underline;min-height:40px}
+.big{font:600 clamp(42px,12vw,58px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
-.fig{border-top:2px solid var(--ink);padding-top:6px}.fig b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.fig span{font-size:13px;color:var(--mut)}
+.fig{border-top:2px solid var(--ink);padding-top:6px}.fig b{display:block;font-size:23px;font-variant-numeric:tabular-nums;line-height:1.2}.fig span{font-size:13px;color:var(--mut)}
+.fc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin:6px 0 0}
+.fc div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.fc i{display:block;width:100%;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px}
+.fc b{font-weight:600;font-variant-numeric:tabular-nums}
+.fc span{color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:300px}
 .grid i{aspect-ratio:1;border-radius:3px;background:var(--card2);border:1px solid var(--line)}
 .grid i.l1{background:color-mix(in srgb,var(--blue) 35%,var(--card))}.grid i.l2{background:color-mix(in srgb,var(--blue) 65%,var(--card))}.grid i.l3{background:var(--blue)}
 .grid i.today{outline:2px solid var(--red);outline-offset:1px}
-.rate{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-.rate .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.rate .in.one{grid-template-columns:1fr}
-.g{min-height:58px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;display:grid;place-items:center;line-height:1.1;padding:6px 2px}
+.map{margin:0 0 16px}
+.map h3{font:600 16px "Source Sans 3",sans-serif;margin:0 0 6px;display:flex;justify-content:space-between}
+.map h3 span{font-weight:400;color:var(--mut);font-size:14px}
+.cells{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.cell{position:relative;height:46px;border:1px solid var(--line);border-radius:5px;background:var(--card);overflow:hidden;padding:0;display:block}
+.cell i{position:absolute;left:0;right:0;bottom:0;display:block}
+.cell b{position:relative;font-size:13px;font-weight:600;display:block;text-align:center;line-height:44px;mix-blend-mode:normal}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:4px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.rate{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.rate .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rate .in.two2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rate .hint{max-width:600px;margin:0 auto 8px;font-size:13px;color:var(--mut);text-align:center}
+.g{min-height:62px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;display:grid;place-items:center;line-height:1.1;padding:6px 2px}
 .g small{font-weight:400;font-size:13px;color:var(--mut)}
 .g0{color:var(--red)}.g1{color:var(--amber)}.g2{color:var(--blue)}.g3{color:var(--green)}
-.bar{height:4px;background:var(--card2);border-radius:2px;margin:6px 0 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.rv{min-height:62px;font-size:17px}
+.rv.sure{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.bar{height:5px;background:var(--card2);border-radius:3px;margin:6px 0 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;max-width:200px;text-align:center;padding:12px 4px 14px;color:var(--mut);text-decoration:none;font-weight:600;min-height:48px}
+nav.tabs a{flex:1;max-width:150px;text-align:center;padding:14px 2px 16px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;min-height:52px}
 nav.tabs a.on{color:var(--blue);box-shadow:inset 0 2px 0 var(--blue)}
-details.book{border-top:1px solid var(--line);padding:4px 0}
-details.book summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 18px "Source Serif 4",Georgia,serif;cursor:pointer;list-style:none}
-details.book summary::-webkit-details-marker{display:none}
-details.book summary span{font:400 14px "Source Sans 3",sans-serif;color:var(--mut);white-space:nowrap}
+details.book,details.sci{border-top:1px solid var(--line);padding:4px 0}
+details summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
+details.book summary{font:600 18px "Source Serif 4",Georgia,serif}
+details summary::-webkit-details-marker{display:none}
+details summary span{font:400 14px "Source Sans 3",sans-serif;color:var(--mut);white-space:nowrap}
+details.sci summary{font-weight:600}
+details.sci p{margin:0 0 10px;font-size:15px}
+details.sci cite{color:var(--mut);font-style:normal;font-size:14px;display:block}
 label.ch{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0}
 label.ch input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 label.ch small{color:var(--mut);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;margin:0 0 8px}
+.set label{font-size:15px}
 select{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
 .skim{border-top:1px solid var(--line);padding:14px 0}
 .skim h3{font:600 18px/1.25 "Source Serif 4",Georgia,serif;margin:0 0 4px}
 .skim .w{font-size:15px;color:var(--mut);margin-top:6px}.skim .w b{color:var(--ink)}
 .note{font-size:14px;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
-.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:600;color:var(--mut)}
-.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.bk{margin:0 0 14px}
-.empty{padding:22px;border:1px dashed var(--line);border-radius:12px;text-align:center}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.stat b{font-variant-numeric:tabular-nums;font-size:18px}
+.stat .note{grid-column:1/-1}
+.list{margin:0;padding:0;list-style:none}
+.list li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.list li span{display:block;color:var(--mut);font-size:13px}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main id="app"><h1>Quick revision</h1><p class="sub" id="load">Loading your cards…</p></main>
-<nav class="tabs" id="tabs"><a href="#" data-v="">Today</a><a href="#skim" data-v="skim">Skim</a><a href="#chapters" data-v="chapters">My chapters</a></nav>
+<nav class="tabs" id="tabs"><a href="#" data-v="">Today</a><a href="#skim" data-v="skim">Skim</a><a href="#progress" data-v="progress">Progress</a><a href="#chapters" data-v="chapters">Chapters</a></nav>
 <div class="toast" id="toast"></div>
 <script>
 {
 const KEY = "rv1";
 const KIND = {gist: "Gist", word: "Word", quiz: "Chapter test", review: "Review question", formula: "Formula"};
-const FOCUS = [["all", "Mixed"], ["gist", "Ideas"], ["word", "Words"], ["q", "Questions"], ["formula", "Formulas"]];
+const FOCUS = [["all", "Mixed"], ["gist", "Ideas"], ["word", "Words"], ["q", "Q&A"], ["formula", "Formulas"]];
 const LONG = c => c.k === "quiz" || c.k === "review";
 const ALL11 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const GRADES = [["Missed", "g0"], ["Shaky", "g1"], ["Solid", "g2"], ["Easy", "g3"]];
+const FURTHER = {
+  gist: ["Why is this true? Say the reason, not just the fact.", "Where does this show up in a model you've used?", "What would go wrong if you ignored it?"],
+  word: ["Use it in one sentence about a real model.", "What is it easily confused with, and how do they differ?"],
+  formula: ["Which input changes the answer most? Try doubling it.", "Say each symbol out loud in plain words."],
+  quiz: ["Which step would you be most likely to get wrong in an interview?", "Could you explain the answer to someone in two sentences?"],
+  review: ["Which step would you be most likely to get wrong in an interview?", "What is the one idea the answer turns on?"]};
+
+// FSRS-5 with its published default parameters (open-spaced-repetition, "The Algorithm").
+const W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
+const DECAY = -0.5, FACTOR = 19 / 81;
+
 let deck = null, byId = {}, bookName = {}, bookIdx = {};
-let S = load();
 let round = null;
 const app = document.getElementById("app");
-
-function blank() {
-  return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice()}, cards: {}, days: {}, nd: {d: "", n: 0},
-          set: {len: 12, perDay: 25}, focus: "all", t: 0, v: 2};
-}
-function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) return migrate(Object.assign(blank(), s, {v: s.v || 1})); } catch (e) {}
-  return blank();
-}
-// v2 (2026-12-09): Python and Mathematics are finished, so every chapter of both is in.
-function migrate(s) {
-  if (s.v >= 2) return s;
-  if (JSON.stringify(s.sel.chapters) === "[1]") delete s.sel.chapters;
-  for (const b of ["book-python", "book-math"]) s.sel[b] = ALL11.slice();
-  if (s.set.perDay === 15) s.set.perDay = 25;
-  s.v = 2; s.t = Date.now();
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
-  return s;
-}
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const today = () => ymd(new Date());
-function addDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
+function parseDay(k) { const p = k.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function shiftDay(k, n) { const d = parseDay(k); d.setDate(d.getDate() + n); return ymd(d); }
+function addDays(n) { return shiftDay(today(), n); }
+function gap(a, b) { return Math.round((parseDay(b) - parseDay(a)) / 864e5); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
+function blank() {
+  return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice()}, cards: {}, days: {}, ds: {}, nd: {d: "", n: 0},
+          set: {len: 12, perDay: 25, ret: 0.9, write: false}, focus: "all", hide: {}, t: 0, v: 3};
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.cards) { const b = blank(); return migrate(Object.assign(b, s, {v: s.v || 1, set: Object.assign(b.set, s.set)})); }
+  } catch (e) {
+    // Never lose progress to a bug: keep the saved copy aside before starting fresh.
+    try { const raw = localStorage.getItem(KEY); if (raw) localStorage.setItem(KEY + "-kept-" + Date.now(), raw); } catch (e2) {}
+  }
+  return blank();
+}
+// Older saved cards ({iv, due, g}) become FSRS memory states ({s, d, last}).
+function normCard(c) {
+  if (c.s == null) {
+    const iv = c.iv || 1;
+    c.s = Math.max(0.5, iv); c.d = [8, 7, 5, 3][c.g] || 5;
+    c.last = c.due ? shiftDay(c.due, -iv) : today(); c.l = c.g === 0 ? 1 : 0; c.n = c.n || 1;
+    delete c.iv;
+  }
+  return c;
+}
+function migrate(s) {
+  // v2 (2026-12-09): Python and Mathematics are finished, so every chapter of both is in.
+  if (s.v < 2) {
+    if (JSON.stringify(s.sel.chapters) === "[1]") delete s.sel.chapters;
+    for (const b of ["book-python", "book-math"]) s.sel[b] = ALL11.slice();
+    if (s.set.perDay === 15) s.set.perDay = 25;
+  }
+  // v3 (2026-12-09): FSRS scheduling.
+  if (s.v < 3) { for (const id in s.cards) normCard(s.cards[id]); s.t = Date.now(); }
+  if (s.v < 3) s.v = 3;
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  return s;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let S = load();
+
+// ---------- FSRS ----------
+const clampD = d => Math.min(10, Math.max(1, d));
+const D0 = G => clampD(W[4] - Math.exp(W[5] * (G - 1)) + 1);
+const recall = (t, s) => Math.pow(1 + FACTOR * t / s, DECAY);
+const ivl = s => Math.min(365, Math.max(1, Math.round(s / FACTOR * (Math.pow(S.set.ret, 1 / DECAY) - 1))));
+function nowR(st) { return st ? recall(Math.max(0, gap(st.last, today())), st.s) : 0; }
+function schedule(st, g) {
+  const G = g + 1, t = today();
+  if (!st) { const s = W[G - 1]; return {s, d: D0(G), due: addDays(ivl(s)), last: t, n: 1, l: 0, g, t: Date.now()}; }
+  const el = Math.max(0, gap(st.last, t));
+  let s;
+  if (el === 0) s = st.s * Math.exp(W[17] * (G - 3 + W[18]));
+  else {
+    const r = recall(el, st.s);
+    if (G === 1) s = Math.min(st.s, W[11] * Math.pow(st.d, -W[12]) * (Math.pow(st.s + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r)));
+    else s = st.s * (Math.exp(W[8]) * (11 - st.d) * Math.pow(st.s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * (G === 2 ? W[15] : 1) * (G === 4 ? W[16] : 1) + 1);
+  }
+  s = Math.max(0.1, s);
+  const d = clampD(W[7] * D0(4) + (1 - W[7]) * (st.d - W[6] * (G - 3) * (10 - st.d) / 9));
+  return {s, d, due: addDays(ivl(s)), last: t, n: (st.n || 0) + 1, l: (st.l || 0) + (G === 1 && el > 0 ? 1 : 0), g, t: Date.now()};
+}
+const ivText = d => d <= 1 ? "tomorrow" : d < 31 ? d + " days" : d < 365 ? Math.round(d / 30) + " mo" : "1 yr";
+
+// ---------- text ----------
 function inline(s) {
-  return s.split(/(`[^`\n]+`)/).map(p => {
+  return String(s).split(/(`[^`\n]+`)/).map(p => {
     if (p.length > 1 && p[0] === "`" && p.endsWith("`")) return "<code>" + esc(p.slice(1, -1)) + "</code>";
     return esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[\s(])\*(\S(?:[^*\n]*?\S)?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>")
@@ -174,65 +275,258 @@ function md(src) {
   return out.join("");
 }
 
-function where(c) {
-  const b = bookName[c.b] || c.b;
-  return c.s ? b + " " + c.s : b + ", chapter " + c.c;
-}
-function inSel(c) { const s = S.sel[c.b]; return !!s && s.indexOf(c.c) >= 0; }
+// ---------- choosing cards ----------
+function where(c) { const b = bookName[c.b] || c.b; return c.s ? b + " " + c.s : b + ", chapter " + c.c; }
+function inSel(c) { const s = S.sel[c.b]; return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id]; }
 function inFocus(c) { const f = S.focus || "all"; return f === "all" || (f === "q" ? LONG(c) : c.k === f); }
 function pool(all) { return deck.cards.filter(c => inSel(c) && (all || inFocus(c))); }
 function newLeft() { return Math.max(0, S.set.perDay - (S.nd.d === today() ? S.nd.n : 0)); }
-function plan() {
-  const t = today(), p = pool();
-  const due = p.filter(c => S.cards[c.id] && S.cards[c.id].due <= t).sort((a, b) => S.cards[a.id].due < S.cards[b.id].due ? -1 : 1);
-  const fresh = p.filter(c => !S.cards[c.id]).sort((a, b) =>
-    bookIdx[a.b] - bookIdx[b.b] || a.c - b.c || LONG(a) - LONG(b) || a.i - b.i);
-  return {due, fresh, total: p.length};
+function plan(all) {
+  const t = today(), p = pool(all);
+  const due = p.filter(c => S.cards[c.id] && S.cards[c.id].due <= t).sort((a, b) => nowR(S.cards[a.id]) - nowR(S.cards[b.id]));
+  const fresh = p.filter(c => !S.cards[c.id]).sort((a, b) => bookIdx[a.b] - bookIdx[b.b] || a.c - b.c || LONG(a) - LONG(b) || a.i - b.i);
+  return {due, fresh};
 }
-function buildRound() {
-  const {due, fresh} = plan(), len = S.set.len, out = [];
-  let quiz = 0;
-  const cap = S.focus === "q" ? 99 : 3;
-  const add = c => { if (LONG(c)) { if (quiz >= cap) return; quiz++; } out.push(c); };
+// New cards alternate between books (interleaving), each book in reading order.
+function interleave(fresh) {
+  const by = {}, order = [];
+  for (const c of fresh) { if (!by[c.b]) { by[c.b] = []; order.push(c.b); } by[c.b].push(c); }
+  const out = [];
+  for (let k = 0; out.length < fresh.length; k++) for (const b of order) if (by[b][k]) out.push(by[b][k]);
+  return out;
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function item(c) {
+  const st = S.cards[c.id];
+  return {c, rev: c.k === "word" && st && st.n >= 2 && Math.random() < 0.5, conf: null, typed: "", shown: false, tries: 0, write: S.set.write};
+}
+function buildRound(len) {
+  const {due, fresh} = plan(), out = [], cap = S.focus === "q" ? 99 : 3;
+  let long = 0;
+  const add = c => { if (LONG(c)) { if (long >= cap) return false; long++; } out.push(c); return true; };
   for (const c of due) { if (out.length >= len) break; add(c); }
   let n = Math.min(newLeft(), len - out.length);
-  // One new long question per round, so they don't wait behind every gist and word card.
-  const fq = fresh.find(LONG);
-  if (fq && n > 0 && !quiz) { add(fq); n--; }
-  for (const c of fresh) { if (n <= 0) break; if (c === fq) continue; const before = out.length; add(c); if (out.length > before) n--; }
-  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
-  return {q: out, pos: 0, shown: false, res: [], again: {}};
+  const mixed = interleave(fresh), fq = mixed.find(LONG);
+  if (fq && n > 0 && !long) { add(fq); n--; }
+  for (const c of mixed) { if (n <= 0) break; if (c !== fq && add(c)) n--; }
+  return {q: shuffle(out).map(item), pos: 0, res: [], missed: [], conf: []};
 }
-function nextIv(st, g) {
-  if (g === 0) return 1;
-  if (!st || !st.iv) return [1, 1, 2, 4][g];
-  return Math.max(1, Math.round(st.iv * [0, 1.2, 2.5, 3.5][g]));
+function chapterRound(b, ch) {
+  const cs = deck.cards.filter(c => c.b === b && c.c === ch && !S.hide[c.id]);
+  const seen = cs.filter(c => S.cards[c.id]).sort((x, y) => nowR(S.cards[x.id]) - nowR(S.cards[y.id]));
+  const out = seen.concat(cs.filter(c => !S.cards[c.id])).slice(0, S.set.len);
+  return {q: shuffle(out).map(item), pos: 0, res: [], missed: [], conf: [], chapter: true};
 }
-const ivText = d => d <= 1 ? "tomorrow" : d < 30 ? d + " days" : Math.round(d / 30) + " mo";
 
+// ---------- grading ----------
+function logDay(isReview, g, conf) {
+  const t = today(), d = S.ds[t] || (S.ds[t] = [0, 0, 0, 0, 0, 0]);
+  if (isReview) { d[0]++; if (g >= 2) d[1]++; }
+  if (conf === "sure") { d[2]++; if (g >= 2) d[3]++; }
+  if (conf === "unsure") { d[4]++; if (g >= 2) d[5]++; }
+}
 function grade(g) {
-  const c = round.q[round.pos], st = S.cards[c.id], iv = nextIv(st, g), t = today();
+  const it = round.q[round.pos], c = it.c, st = S.cards[c.id], t = today();
   if (!st) { if (S.nd.d !== t) S.nd = {d: t, n: 0}; S.nd.n++; }
-  S.cards[c.id] = {iv, due: addDays(iv), n: (st ? st.n : 0) + 1, g, t: Date.now()};
+  if (it.tries === 0) logDay(!!st && st.last !== t, g, it.conf);
+  S.cards[c.id] = schedule(st, g);
   S.days[t] = (S.days[t] || 0) + 1;
-  round.res.push(g);
-  if (g === 0 && (round.again[c.id] || 0) < 2) { round.again[c.id] = (round.again[c.id] || 0) + 1; round.q.push(c); }
-  round.pos++; round.shown = false;
+  if (it.tries === 0) { round.res.push(g); if (it.conf) round.conf.push([it.conf, g]); }
+  // Successive relearning: a miss comes back later in this round until you get it (at most 3 tries).
+  if (g === 0 && it.tries < 2) {
+    const again = Object.assign(item(c), {tries: it.tries + 1, rev: it.rev, write: it.write});
+    round.q.splice(Math.min(round.q.length, round.pos + (it.conf === "sure" ? 3 : 4)), 0, again);
+  }
+  if (g === 0 && it.tries === 0) round.missed.push(c);
+  round.pos++;
   save(); sync.card(c.id); sync.meta();
   render();
   window.scrollTo(0, 0);
 }
 
-function cardFace(c, open) {
-  let h = '<div class="lab"><b>' + KIND[c.k] + "</b><span>" + esc(where(c)) + "</span></div>";
+// ---------- views ----------
+function cardFace(it, open) {
+  const c = it.c, st = S.cards[c.id];
+  let h = '<div class="lab"><b>' + KIND[c.k] + (it.rev ? ", reversed" : "") + "</b><span>" + esc(where(c)) + "</span></div>";
   if (LONG(c)) h += '<div class="q md">' + md(c.f) + '</div><p class="ask">Work it out on paper first, then check.</p>';
   else if (c.k === "formula") h += '<div class="front">' + inline(c.f) + '</div><p class="ask">Write the formula, then say where it is used.</p>';
+  else if (c.k === "word" && it.rev) h += '<div class="front def">' + inline(c.a) + '</div><p class="ask">Which term is this? From ' + esc(c.t) + ".</p>";
   else if (c.k === "word") h += '<div class="front">' + inline(c.f) + '</div><p class="ask">What does it mean? From ' + esc(c.t) + ".</p>";
   else h += '<div class="front">' + inline(c.t) + '</div><p class="ask">Say the main idea in a sentence or two.</p>';
-  if (open) h += '<div class="ans md">' + md(c.a) + "</div>";
+  if (!open && it.write) h += '<textarea id="typed" placeholder="Write your answer before you look" aria-label="Your answer">' + esc(it.typed) + "</textarea>";
+  if (open) {
+    if (it.typed.trim()) h += '<div class="mine"><b>You wrote</b>' + esc(it.typed) + "</div>";
+    h += '<div class="ans md">' + (c.k === "word" && it.rev ? "<p><strong>" + inline(c.f) + "</strong></p>" : "") + md(c.a) + "</div>";
+    if (it.tries) h += '<p class="flag">Second look at a card you missed a few cards ago.</p>';
+    const f = FURTHER[c.k]; h += '<p class="further">Go further: ' + f[c.i % f.length] + "</p>";
+  }
   return h;
 }
 
+function viewRound() {
+  if (!round) { location.hash = ""; return; }
+  if (round.pos >= round.q.length) return viewDone();
+  const it = round.q[round.pos], st = S.cards[it.c.id];
+  document.getElementById("tabs").style.display = "none";
+  app.classList.add("inround");
+  let h = '<div class="row" style="justify-content:space-between"><a href="#" class="note">End round</a><span class="note">' + (round.pos + 1) + " of " + round.q.length +
+    '</span></div><div class="bar"><i style="width:' + (100 * round.pos / round.q.length) + '%"></i></div>';
+  h += '<div class="stack"><div class="card in">' + cardFace(it, it.shown) + "</div></div>";
+  h += '<div class="links">' + (it.shown ? "" : '<button id="wr">' + (it.write ? "Hide the writing box" : "Write it down") + "</button>") +
+    '<button id="ask">Ask Claude</button><button id="hide">Hide card</button></div>';
+  if (it.shown) {
+    const sure = it.conf === "sure";
+    h += '<div class="rate">' + (sure ? '<p class="hint">You felt sure. If you missed it, say so: confident misses are the ones that stick once fixed.</p>' : "") +
+      '<div class="in">' + GRADES.map((g, i) => {
+        const next = schedule(st, i), d = gap(today(), next.due);
+        return '<button class="g ' + g[1] + '" data-g="' + i + '">' + i + " · " + g[0] + "<small>" + (i === 0 ? "see again" : ivText(d)) + "</small></button>";
+      }).join("") + "</div></div>";
+  } else {
+    h += '<div class="rate"><p class="hint">Answer in your head first, then say how sure you are.</p><div class="in two2"><button class="btn rv" data-c="unsure">Not sure</button><button class="btn rv sure" data-c="sure">I know it</button></div></div>';
+  }
+  app.innerHTML = h;
+  const ta = document.getElementById("typed");
+  if (ta) ta.oninput = () => { it.typed = ta.value; };
+  const wr = document.getElementById("wr");
+  if (wr) wr.onclick = () => { it.write = !it.write; render(); if (it.write) { const t = document.getElementById("typed"); if (t) t.focus(); } };
+  document.getElementById("ask").onclick = () => copyText(askPrompt([it.c], true), "Copied. Paste it into Claude.");
+  document.getElementById("hide").onclick = () => {
+    S.hide[it.c.id] = 1; S.t = Date.now(); save(); sync.meta();
+    round.q = round.q.filter((x, k) => k < round.pos || x.c.id !== it.c.id);
+    toast("Hidden. Bring it back from Chapters."); render();
+  };
+  app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { it.conf = b.dataset.c; it.shown = true; render(); window.scrollTo(0, 0); });
+  app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
+}
+
+function viewDone() {
+  app.classList.remove("inround");
+  document.getElementById("tabs").style.display = "";
+  const n = [0, 0, 0, 0]; round.res.forEach(g => n[g]++);
+  const sureWrong = round.conf.filter(x => x[0] === "sure" && x[1] <= 1).length;
+  const tm = addDays(1), dueTm = pool(true).filter(c => S.cards[c.id] && S.cards[c.id].due <= tm).length;
+  let h = "<h1>Round done</h1><p class=sub>" + round.res.length + " cards. " + (dueTm === 1 ? "1 card is" : dueTm + " cards are") + " due by tomorrow.</p>";
+  h += '<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr))">' + GRADES.map((g, i) => '<div class="fig"><b class="' + g[1] + '">' + n[i] + "</b><span>" + g[0] + "</span></div>").join("") + "</div>";
+  if (sureWrong) h += '<p class="flag">' + sureWrong + " card" + (sureWrong > 1 ? "s" : "") + " you felt sure about but missed. Those are worth a second look in the book.</p>";
+  if (round.missed.length) {
+    h += "<h2>Reread these sections</h2><ul class=list>" + round.missed.map(c => "<li>" + (c.k === "gist" ? inline(c.t) : c.k === "word" ? inline(c.f) : esc(KIND[c.k])) +
+      "<span>" + esc(where(c)) + (c.s && c.k !== "gist" ? ", " + esc(c.t) : "") + "</span></li>").join("") + "</ul>";
+    h += '<button class="btn wide" id="askm" style="margin-top:10px">Ask Claude about the missed cards</button>';
+  }
+  h += '<div class="two" style="margin-top:22px"><button class="btn main" id="again">Another round</button><a class="btn" href="#" style="display:grid;place-items:center;text-decoration:none;color:var(--ink)">Done</a></div>';
+  app.innerHTML = h;
+  document.getElementById("again").onclick = () => { round = buildRound(S.set.len); render(); };
+  const am = document.getElementById("askm");
+  if (am) am.onclick = () => copyText(askPrompt(round.missed, false), "Copied. Paste it into Claude.");
+}
+
+function forecast() {
+  const p = pool(true), days = [];
+  for (let k = 0; k < 7; k++) {
+    const d = addDays(k), n = p.filter(c => { const st = S.cards[c.id]; return st && (k === 0 ? st.due <= d : st.due === d); }).length;
+    days.push([k === 0 ? "Today" : parseDay(d).toLocaleDateString(undefined, {weekday: "short"}), n]);
+  }
+  const max = Math.max(1, ...days.map(x => x[1]));
+  return '<div class="fc">' + days.map(x => "<div><b>" + x[1] + '</b><i style="height:' + Math.round(70 * x[1] / max) + '%"></i><span>' + x[0] + "</span></div>").join("") + "</div>";
+}
+function streak() {
+  let n = 0; const d = new Date();
+  if (!S.days[ymd(d)]) d.setDate(d.getDate() - 1);
+  while (S.days[ymd(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+function viewToday() {
+  const {due, fresh} = plan(), r = buildRound(S.set.len);
+  const chs = Object.values(S.sel).reduce((a, s) => a + s.length, 0), newN = r.q.filter(x => !S.cards[x.c.id]).length;
+  let h = "<h1>Today</h1><p class=sub>" + parseDay(today()).toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "long"}) + "</p>";
+  h += '<div class="seg" role="group" aria-label="Focus">' + FOCUS.map(f => '<button class="' + ((S.focus || "all") === f[0] ? "on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
+  if (!chs) h += '<div class="empty"><p>Tick the chapters you have studied, and their cards come here.</p><a class="btn main wide" style="display:block;text-decoration:none;line-height:28px" href="#chapters">Choose my chapters</a></div>';
+  else if (r.q.length) {
+    h += '<div class="stack"><div class="card">' + cardFace(r.q[0], false).replace(/<textarea[\s\S]*?<\/textarea>/, "") + "</div></div>";
+    h += '<div class="row" style="align-items:baseline;margin-bottom:12px"><span class="big">' + r.q.length + "</span><span>cards · " + (r.q.length - newN) + " due, " + newN + " new</span></div>";
+    h += '<div class="two"><button class="btn main" id="go">Start round</button><button class="btn" id="quick">Quick 5</button></div>';
+  } else h += '<div class="empty"><p>' + (fresh.length ? "Nothing due, and you've had today's " + S.set.perDay + " new cards. Spacing is doing its work: come back tomorrow." :
+    due.length ? "Nothing left in this focus. Switch to Mixed." : "Every card from your chapters is learned and none are due. Tick the next chapter you've finished.") + "</p></div>";
+  h += '<div class="figs"><div class="fig"><b>' + due.length + "</b><span>due now</span></div><div class=fig><b>" + newLeft() + "</b><span>new left today</span></div><div class=fig><b>" + streak() + "</b><span>day streak</span></div></div>";
+  h += "<h2>Coming up</h2>" + forecast();
+  h += '<p class="note" style="margin-top:22px">' + sync.status + "</p>";
+  app.innerHTML = h;
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.focus = b.dataset.f; save(); render(); });
+  const go = document.getElementById("go");
+  if (go) go.onclick = () => { round = r; location.hash = "round"; };
+  const qk = document.getElementById("quick");
+  if (qk) qk.onclick = () => { round = buildRound(5); location.hash = "round"; };
+}
+
+function chapterStats(b, n) {
+  const ids = (b.per[n] || []).filter(id => !S.hide[id]), seen = ids.filter(id => S.cards[id]);
+  const r = seen.length ? seen.reduce((a, id) => a + nowR(S.cards[id]), 0) / seen.length : 0;
+  return {total: ids.length, seen: seen.length, r};
+}
+function rColor(r) {
+  if (r >= 0.9) return "var(--green)";
+  if (r >= 0.8) return "var(--blue)";
+  if (r >= 0.7) return "var(--amber)";
+  return "var(--red)";
+}
+function viewProgress() {
+  let h = '<h1>Progress</h1><p class="sub">Each box is a chapter. It fills as you meet its cards; the colour is how much you would remember right now.</p>';
+  for (const b of deck.books) {
+    const sel = S.sel[b.id] || [];
+    if (!sel.length) continue;
+    let seen = 0, total = 0;
+    const cells = b.chapters.map(([n, t]) => {
+      const on = sel.indexOf(n) >= 0, s = chapterStats(b, n);
+      if (on) { seen += s.seen; total += s.total; }
+      const fill = s.total ? Math.round(100 * s.seen / s.total) : 0;
+      return '<button class="cell" data-sk="' + b.id + "|" + n + '" aria-label="' + esc(b.name + " chapter " + n + ": " + t + ", " + s.seen + " of " + s.total + " cards met" + (s.seen ? ", about " + Math.round(100 * s.r) + "% remembered" : "")) +
+        '"' + (on ? "" : ' style="opacity:.35"') + '><i style="height:' + fill + "%;background:" + (s.seen ? "color-mix(in srgb," + rColor(s.r) + " 55%,transparent)" : "transparent") + '"></i><b>' + n + "</b></button>";
+    }).join("");
+    h += '<div class="map"><h3>' + esc(b.name) + "<span>" + seen + " of " + total + " cards met</span></h3><div class=cells>" + cells + "</div></div>";
+  }
+  h += '<div class="legend"><span><i style="background:var(--green)"></i>90%+ remembered</span><span><i style="background:var(--blue)"></i>80–90%</span><span><i style="background:var(--amber)"></i>70–80%</span><span><i style="background:var(--red)"></i>under 70%</span></div>';
+  const tot = [0, 0, 0, 0, 0, 0];
+  for (let k = 0; k < 30; k++) { const d = S.ds[addDays(-k)]; if (d) d.forEach((v, j) => tot[j] += v); }
+  const pc = (a, b) => b >= 5 ? Math.round(100 * a / b) + "%" : "–";
+  h += "<h2>How well it's sticking</h2>";
+  h += '<div class="stat"><span>Recall on review cards, last 30 days</span><b>' + pc(tot[1], tot[0]) + '</b><span class="note">Target ' + Math.round(100 * S.set.ret) + "%. " +
+    (tot[0] < 20 ? "Needs about 20 reviews to mean much." : tot[1] / tot[0] < S.set.ret - 0.07 ? "Below target: try smaller rounds more often, or lower new cards a day." : "On track.") + "</span></div>";
+  h += '<div class="stat"><span>When you said "I know it", you were right</span><b>' + pc(tot[3], tot[2]) + '</b><span class="note">' +
+    (tot[2] < 15 ? "This is your calibration. It needs a few more rounds." : tot[3] / tot[2] < 0.8 ? "You're often sure and wrong. Pause a beat before you tap I know it." : "Your confidence is a good guide.") + "</span></div>";
+  h += '<div class="stat"><span>When you said "Not sure", you were right</span><b>' + pc(tot[5], tot[4]) + '</b><span class="note">' +
+    (tot[4] >= 15 && tot[5] / tot[4] > 0.7 ? "You know more than you think." : "Being unsure and checking is exactly how this should feel.") + "</span></div>";
+  h += "<h2>Last four weeks</h2>" + heat();
+  const trouble = deck.cards.filter(c => { const st = S.cards[c.id]; return st && !S.hide[c.id] && (st.l >= 3 || (st.g <= 1 && st.d >= 7)); })
+    .sort((a, b) => (S.cards[b.id].l || 0) - (S.cards[a.id].l || 0)).slice(0, 30);
+  h += "<h2>Trouble cards</h2>";
+  h += trouble.length ? '<p class="note">Cards you keep missing. Flashcards alone won\'t fix these: reread the section, or ask Claude for a different explanation.</p><ul class=list>' +
+    trouble.map(c => "<li>" + (c.k === "gist" ? inline(c.t) : c.k === "word" ? inline(c.f) : esc(KIND[c.k]) + ": " + inline(c.f.slice(0, 90))) + "<span>" + esc(where(c)) + ", missed " + (S.cards[c.id].l || 0) + " times</span></li>").join("") +
+    '</ul><button class="btn wide" id="askt" style="margin-top:10px">Ask Claude about these</button>' : '<p class="note">Cards you keep missing gather here.</p>';
+  h += "<h2>Backup</h2><p class=note>Your progress lives on this phone. Copy a backup now and then and keep it in a note or send it to yourself. Uninstalling the app deletes progress.</p>" +
+    '<div class="two"><button class="btn" id="bk">Copy backup</button><button class="btn" id="rs">Restore…</button></div><div id="rsbox"></div>';
+  h += "<h2>Why it works</h2>" + SCIENCE;
+  app.innerHTML = h;
+  app.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { S.skim = b.dataset.sk; save(); location.hash = "skim"; });
+  const at = document.getElementById("askt");
+  if (at) at.onclick = () => copyText(askPrompt(trouble, false), "Copied. Paste it into Claude.");
+  document.getElementById("bk").onclick = () => copyText("QUICK-REVISION-BACKUP " + JSON.stringify(S), "Backup copied. Paste it somewhere safe.");
+  document.getElementById("rs").onclick = () => {
+    const box = document.getElementById("rsbox");
+    box.innerHTML = '<textarea id="rst" placeholder="Paste a backup here" aria-label="Backup to restore"></textarea><button class="btn main wide" id="rsgo" style="margin-top:8px">Restore and combine</button>';
+    document.getElementById("rsgo").onclick = () => {
+      try {
+        const raw = document.getElementById("rst").value.trim().replace(/^QUICK-REVISION-BACKUP\s*/, ""), b = JSON.parse(raw);
+        let k = 0;
+        for (const id in b.cards) { const r = normCard(b.cards[id]), l = S.cards[id]; if (!l || (r.t || 0) > (l.t || 0)) { S.cards[id] = r; k++; } }
+        for (const d in b.days || {}) S.days[d] = Math.max(S.days[d] || 0, b.days[d]);
+        for (const d in b.ds || {}) if (!S.ds[d]) S.ds[d] = b.ds[d];
+        if (b.sel) for (const x in b.sel) S.sel[x] = Array.from(new Set((S.sel[x] || []).concat(b.sel[x]))).sort((p, q) => p - q);
+        S.t = Date.now(); save(); sync.meta(); toast("Restored " + k + " cards."); render();
+      } catch (e) { toast("That isn't a Quick Revision backup."); }
+    };
+  };
+}
 function heat() {
   const cells = [], start = new Date(); start.setDate(start.getDate() - 27 - ((start.getDay() + 6) % 7));
   const t = today();
@@ -242,107 +536,59 @@ function heat() {
   }
   return '<div class="grid">' + cells.join("") + "</div>";
 }
-function streak() {
-  let n = 0; const d = new Date();
-  if (!S.days[ymd(d)]) d.setDate(d.getDate() - 1);
-  while (S.days[ymd(d)]) { n++; d.setDate(d.getDate() - 1); }
-  return n;
-}
-function weak() { return deck.cards.filter(c => S.cards[c.id] && S.cards[c.id].g <= 1); }
 
-function viewToday() {
-  const {due, fresh} = plan(), r = buildRound(), every = pool(true), seen = every.filter(c => S.cards[c.id]).length, total = every.length;
-  const chs = Object.values(S.sel).reduce((a, s) => a + s.length, 0), w = weak();
-  let h = "<h1>Quick revision</h1><p class=sub>" + (r.q.length ? "A round takes about five minutes." : "Nothing waiting right now.") + "</p>";
-  h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
-  if (!chs) h += '<div class="empty"><p>Tick the chapters you have studied, and their cards come here.</p><a class="btn main" style="display:block;text-decoration:none;text-align:center;line-height:28px" href="#chapters">Choose my chapters</a></div>';
-  else if (r.q.length) {
-    h += '<div class="stack"><div class="card">' + cardFace(r.q[0], false) + "</div></div>";
-    h += '<div class="row" style="align-items:baseline;margin-bottom:12px"><span class="big">' + r.q.length + "</span><span>cards in this round · " +
-      Math.min(due.length, r.q.length) + " due, " + Math.max(0, r.q.length - Math.min(due.length, r.q.length)) + " new</span></div>";
-    h += '<button class="btn main" id="go">Start a round</button>';
-  } else h += '<div class="empty"><p>' + (fresh.length ? "You've had today's " + S.set.perDay + " new cards. Come back tomorrow, or raise the limit in My chapters."
-    : "Every card from your chapters is learned and none are due. Tick the next chapter you've studied.") + "</p></div>";
-  h += '<div class="figs"><div class="fig"><b>' + streak() + "</b><span>day streak</span></div><div class=fig><b>" + seen + " / " + total +
-    "</b><span>cards learned</span></div><div class=fig><b>" + due.length + "</b><span>due today</span></div></div>";
-  h += "<h2>Your books</h2>" + deck.books.filter(b => (S.sel[b.id] || []).length).map(b => {
-    const ids = [].concat(...S.sel[b.id].map(n => b.per[n] || [])), got = ids.filter(id => S.cards[id]).length, pct = ids.length ? Math.round(100 * got / ids.length) : 0;
-    return '<div class="bk"><div class="row" style="justify-content:space-between"><span>' + esc(b.name) + '</span><span class="note">' + got + " of " + ids.length + " cards seen</span></div>" +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
-  }).join("");
-  h += "<h2>Last four weeks</h2>" + heat();
-  h += "<h2>Shaky cards</h2>";
-  h += w.length ? "<p>" + w.length + " card" + (w.length > 1 ? "s" : "") + " you last rated Missed or Shaky. Copy them and paste into Claude to get them explained from your books.</p><button class=btn id=copy>Copy shaky cards for Claude</button>"
-    : '<p class="note">Cards you rate Missed or Shaky gather here.</p>';
-  h += '<p class="note" style="margin-top:28px" id="syncline">' + sync.status + "</p>";
-  app.innerHTML = h;
-  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.focus = b.dataset.f; save(); render(); });
-  const go = document.getElementById("go");
-  if (go) go.onclick = () => { round = r; location.hash = "round"; };
-  const cp = document.getElementById("copy");
-  if (cp) cp.onclick = () => {
-    const txt = "I'm revising with my Quick Revision cards. These are the ones I rated Missed or Shaky. For each, explain it from my books in the story style, then give me one short check question. Grade my answers 0-3.\n\n" +
-      w.slice(0, 40).map(c => "- [" + KIND[c.k] + ", " + where(c) + "] " + (c.k === "gist" ? c.t : c.f.slice(0, 300))).join("\n");
-    if (window.AndroidApp) { window.AndroidApp.copy(txt); toast("Copied. Paste it into Claude."); return; }
-    navigator.clipboard.writeText(txt).then(() => toast("Copied. Paste it into Claude."), () => toast("Copy was blocked here."));
-  };
-}
-
-function viewRound() {
-  if (!round) round = buildRound();
-  if (round.pos >= round.q.length) return viewDone();
-  const c = round.q[round.pos], st = S.cards[c.id];
-  let h = '<div class="row" style="justify-content:space-between"><a href="#" class="note">End round</a><span class="note">' + (round.pos + 1) + " of " + round.q.length +
-    '</span></div><div class="bar"><i style="width:' + (100 * round.pos / round.q.length) + '%"></i></div>';
-  h += '<div class="stack"><div class="card">' + cardFace(c, round.shown) + "</div></div>";
-  h += '<div class="rate"><div class="in' + (round.shown ? "" : " one") + '">' + (round.shown
-    ? GRADES.map((g, i) => '<button class="g ' + g[1] + '" data-g="' + i + '">' + i + " · " + g[0] + "<small>" + (i ? ivText(nextIv(st, i)) : "again soon") + "</small></button>").join("")
-    : '<button class="btn main" id="show">Show answer</button>') + "</div></div>";
-  app.innerHTML = h;
-  document.getElementById("tabs").style.display = "none";
-  const sh = document.getElementById("show");
-  if (sh) sh.onclick = () => { round.shown = true; render(); };
-  app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
-}
-function viewDone() {
-  const n = [0, 0, 0, 0]; round.res.forEach(g => n[g]++);
-  const tm = addDays(1), dueTm = pool().filter(c => S.cards[c.id] && S.cards[c.id].due <= tm).length;
-  let h = "<h1>Round done</h1><p class=sub>" + round.res.length + " answers. " + dueTm + " cards come back tomorrow.</p>";
-  h += '<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr))">' + GRADES.map((g, i) => '<div class="fig"><b class="' + g[1] + '">' + n[i] + "</b><span>" + g[0] + "</span></div>").join("") + "</div>";
-  h += '<div class="row"><button class="btn main" id="again" style="flex:1">Another round</button></div><p style="text-align:center"><a href="#">Back to today</a></p>';
-  app.innerHTML = h;
-  document.getElementById("again").onclick = () => { round = buildRound(); render(); };
-  document.getElementById("tabs").style.display = "";
-}
+const SCIENCE = [
+  ["Recall, don't reread", "Pulling an answer out of memory strengthens it far more than reading it again. Students who practised recall remembered much more a week later than students who reread, even though rereading felt better.",
+   "Roediger & Karpicke (2006), Psychological Science; Karpicke & Blunt (2011), Science", "Every card asks first and shows second. Skim is there for a quick refresher, but rounds do the real work."],
+  ["Space it out", "The same practice spread over days beats one long session, and the best gap grows as the memory gets stronger.",
+   "Cepeda et al. (2006), Psychological Bulletin; Cepeda et al. (2008), Psychological Science", "FSRS-5 estimates how stable each memory is and brings a card back just before you'd likely forget it, aiming for the recall target you set."],
+  ["Make the answer yourself", "Producing an answer, even a wrong one, leaves a stronger trace than recognising the right one.",
+   "Slamecka & Graf (1978), Journal of Experimental Psychology: Human Learning and Memory", "The optional writing box, and reversed word cards where you produce the term."],
+  ["Check your confidence", "Errors made with high confidence are corrected especially well once you see the answer, because the surprise grabs attention.",
+   "Butterfield & Metcalfe (2001), Journal of Experimental Psychology: Learning, Memory, and Cognition", "You say how sure you are before the answer appears, confident misses come back sooner, and Progress shows how trustworthy your confidence is."],
+  ["Relearn until it sticks", "Recalling each item correctly once per session, across several sessions, gives durable memory for modest time.",
+   "Rawson & Dunlosky (2011), Journal of Experimental Psychology: General", "A missed card returns a few cards later in the same round until you get it."],
+  ["Mix it up", "Mixing topics feels harder than practising one at a time but builds the skill of telling which idea applies.",
+   "Rohrer & Taylor (2007), Instructional Science; Kornell & Bjork (2008), Psychological Science", "New cards alternate between your books, and rounds mix chapters and card types."],
+  ["Ask why", "Explaining why a fact is true, or how it connects to what you know, helps it last.",
+   "Dunlosky et al. (2013), Psychological Science in the Public Interest", "The Go further prompt after each answer, and Ask Claude for a fresh explanation."]
+].map(x => '<details class="sci"><summary>' + x[0] + '<span>+</span></summary><p>' + x[1] + "</p><p><b>In this app:</b> " + x[3] + "</p><cite>" + x[2] + "</cite></details>").join("");
 
 function viewSkim() {
   const opts = [];
   for (const b of deck.books) for (const [n, t] of b.chapters) if ((S.sel[b.id] || []).indexOf(n) >= 0) opts.push([b.id, n, b.name + " " + n + ": " + t]);
-  if (!opts.length) { app.innerHTML = '<h1>Skim</h1><div class="empty">Tick a chapter in <a href="#chapters">My chapters</a> to skim it here.</div>'; return; }
-  let cur = S.skim && opts.find(o => o[0] + "|" + o[1] === S.skim) || opts[opts.length - 1];
+  if (!opts.length) { app.innerHTML = '<h1>Skim</h1><div class="empty">Tick a chapter in <a href="#chapters">Chapters</a> to skim it here.</div>'; return; }
+  const cur = S.skim && opts.find(o => o[0] + "|" + o[1] === S.skim) || opts[0];
   const cs = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && (c.k === "gist" || c.k === "word")), secs = [];
   for (const c of cs) { let s = secs[secs.length - 1]; if (!s || s.t !== c.t) secs.push(s = {t: c.t, s: c.s, gist: "", words: []}); if (c.k === "gist") s.gist = c.a; else s.words.push(c); }
-  let h = '<h1>Skim</h1><p class="sub">Every "In short" box and key word of one chapter, for a two-minute reread.</p><label class="note" for="sk">Chapter</label><br><select id="sk">' +
+  let h = '<h1>Skim</h1><p class="sub">A quick reread of one chapter. Reading feels like learning but fades fast, so finish with the quiz.</p><select id="sk" aria-label="Chapter" style="width:100%">' +
     opts.map(o => '<option value="' + esc(o[0] + "|" + o[1]) + '"' + (o === cur ? " selected" : "") + ">" + esc(o[2]) + "</option>").join("") + "</select>";
+  h += '<button class="btn main wide" id="cq" style="margin-top:12px">Quiz me on this chapter</button>';
   h += secs.map(s => '<div class="skim"><h3>' + esc((s.s ? s.s + " " : "") + s.t) + '</h3><div class="md">' + md(s.gist || "") + "</div>" +
     (s.words.length ? '<div class="w">' + s.words.map(w => "<b>" + inline(w.f) + "</b>: " + inline(w.a)).join(" · ") + "</div>" : "") + "</div>").join("");
   app.innerHTML = h;
   document.getElementById("sk").onchange = e => { S.skim = e.target.value; save(); render(); };
+  document.getElementById("cq").onclick = () => { round = chapterRound(cur[0], cur[1]); location.hash = "round"; };
 }
 
 function viewChapters() {
-  let h = '<h1>My chapters</h1><p class="sub">Tick what you have studied. Only those chapters send cards to your rounds.</p>';
-  h += '<div class="row" style="margin-bottom:14px"><label class="note" for="len">Round</label><select id="len">' + [8, 12, 20].map(n => "<option" + (n === S.set.len ? " selected" : "") + ">" + n + "</option>").join("") +
-    '</select><label class="note" for="pd">New cards a day</label><select id="pd">' + [5, 10, 15, 25, 40, 60].map(n => "<option" + (n === S.set.perDay ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>";
+  const hid = Object.keys(S.hide).length;
+  let h = '<h1>Chapters</h1><p class="sub">Tick what you have finished. Only ticked chapters send cards to your rounds.</p>';
+  h += '<div class="set"><label for="len">Cards in a round</label><select id="len">' + [8, 12, 16, 20].map(n => "<option" + (n === S.set.len ? " selected" : "") + ">" + n + "</option>").join("") + "</select>";
+  h += '<label for="pd">New cards a day</label><select id="pd">' + [5, 10, 15, 25, 40, 60].map(n => "<option" + (n === S.set.perDay ? " selected" : "") + ">" + n + "</option>").join("") + "</select>";
+  h += '<label for="ret">How much to remember</label><select id="ret">' + [[0.85, "85%, fewer reviews"], [0.9, "90%, balanced"], [0.95, "95%, exam mode"]]
+    .map(o => '<option value="' + o[0] + '"' + (o[0] === S.set.ret ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select>";
+  h += '<label for="wrt">Writing box open by default</label><select id="wrt"><option value="0">Off</option><option value="1"' + (S.set.write ? " selected" : "") + ">On</option></select></div>";
   for (const b of deck.books) {
     if (!b.count) continue;
     const s = S.sel[b.id] || [];
     h += '<details class="book"' + (s.length ? " open" : "") + "><summary>" + esc(b.name) + "<span>" + s.length + " of " + b.chapters.length + " ticked</span></summary>";
     h += b.chapters.map(([n, t]) => {
-      const cs = b.per[n] || [], got = cs.filter(id => S.cards[id]).length;
-      return '<label class="ch"><input type="checkbox" data-b="' + b.id + '" data-c="' + n + '"' + (s.indexOf(n) >= 0 ? " checked" : "") + "><span>" + n + ". " + esc(t) + "</span><small>" + got + "/" + cs.length + "</small></label>";
+      const st = chapterStats(b, n);
+      return '<label class="ch"><input type="checkbox" data-b="' + b.id + '" data-c="' + n + '"' + (s.indexOf(n) >= 0 ? " checked" : "") + "><span>" + n + ". " + esc(t) + "</span><small>" + st.seen + "/" + st.total + "</small></label>";
     }).join("") + "</details>";
   }
+  if (hid) h += '<p class="note" style="margin-top:18px">' + hid + ' hidden card' + (hid > 1 ? "s" : "") + '. <button class="btn" id="unhide" style="margin-left:8px">Unhide all</button></p>';
   app.innerHTML = h;
   app.querySelectorAll("input[data-b]").forEach(x => x.onchange = () => {
     const b = x.dataset.b, c = +x.dataset.c, s = (S.sel[b] || []).filter(v => v !== c);
@@ -350,53 +596,76 @@ function viewChapters() {
     S.sel[b] = s.sort((p, q) => p - q); S.t = Date.now(); save(); sync.meta();
     x.closest("details").querySelector("summary span").textContent = s.length + " of " + deck.books[bookIdx[b]].chapters.length + " ticked";
   });
-  document.getElementById("len").onchange = e => { S.set.len = +e.target.value; S.t = Date.now(); save(); sync.meta(); };
-  document.getElementById("pd").onchange = e => { S.set.perDay = +e.target.value; S.t = Date.now(); save(); sync.meta(); };
+  const setv = (id, f) => { document.getElementById(id).onchange = e => { f(e.target.value); S.t = Date.now(); save(); sync.meta(); }; };
+  setv("len", v => S.set.len = +v); setv("pd", v => S.set.perDay = +v); setv("ret", v => S.set.ret = +v); setv("wrt", v => S.set.write = v === "1");
+  const uh = document.getElementById("unhide");
+  if (uh) uh.onclick = () => { S.hide = {}; S.t = Date.now(); save(); sync.meta(); render(); };
 }
+
+// ---------- helpers ----------
+function askPrompt(cards, one) {
+  const list = cards.slice(0, 30).map(c => "- [" + KIND[c.k] + ", " + where(c) + (c.s ? " " + c.t : "") + "] " + (c.k === "gist" ? c.t : c.f.slice(0, 400)) +
+    (one ? "\n  The card's answer: " + c.a.slice(0, 1200) : "")).join("\n");
+  return (one ? "I'm revising this card and want to understand it properly, not just memorise it."
+              : "I'm revising with my Quick Revision cards. These are cards I keep missing.") +
+    " For each: explain it from my books in the story style (the problem, where it's used, the idea with a tiny worked example), then ask me one short check question and grade my answer 0-3.\n\n" + list;
+}
+function copyText(txt, ok) {
+  if (window.AndroidApp) { window.AndroidApp.copy(txt); toast(ok); return; }
+  navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast("Copy was blocked here."));
+}
+let tt;
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2400); }
 
 function render() {
   if (!deck) return;
   const v = location.hash.replace("#", "");
-  document.getElementById("tabs").style.display = "";
+  if (v !== "round") { app.classList.remove("inround"); document.getElementById("tabs").style.display = ""; round = round && round.pos < round.q.length && v === "round" ? round : null; }
   document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
-  if (v === "round") viewRound(); else { if (v !== "round") round = null; v === "skim" ? viewSkim() : v === "chapters" ? viewChapters() : viewToday(); }
+  if (v === "round") viewRound();
+  else if (v === "skim") viewSkim();
+  else if (v === "progress") viewProgress();
+  else if (v === "chapters") viewChapters();
+  else viewToday();
 }
-let tt;
-function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
-// Sync through the person's Claude account when the page runs on claude.ai; this browser's storage otherwise.
+// Sync through the person's Claude account when the page runs on claude.ai; this device's storage otherwise.
 const sync = {status: window.AndroidApp ? "Saved on this phone. Version: " + window.AndroidApp.version() + "." : "Saved in this browser.", col: null, mt: null,
   safe: id => "c_" + id.replace(/~/g, "__").replace(/[^A-Za-z0-9_-]/g, "_"),
   card(id) { if (this.col && S.cards[id]) this.col.doc(this.safe(id)).set(Object.assign({id}, S.cards[id])).catch(() => {}); },
   meta() {
     if (!this.col) return; clearTimeout(this.mt);
-    this.mt = setTimeout(() => this.col.doc("meta").set({sel: JSON.stringify(S.sel), set: JSON.stringify(S.set), days: JSON.stringify(S.days), nd: JSON.stringify(S.nd), t: S.t}).catch(() => {}), 1500);
+    this.mt = setTimeout(() => this.col.doc("meta").set({sel: JSON.stringify(S.sel), set: JSON.stringify(S.set), days: JSON.stringify(S.days), ds: JSON.stringify(S.ds),
+      hide: JSON.stringify(S.hide), nd: JSON.stringify(S.nd), t: S.t}).catch(() => {}), 1500);
   }};
 async function startSync() {
   try {
-    if (!window.claude || !window.claude.use) return;
+    if (window.AndroidApp || !window.claude || !window.claude.use) return;
     const db = await window.claude.use("db"); if (!db) return;
     const u = await window.claude.use("user"); if (!u) return;
     const id = await u.id(), col = db.collection("data/users/" + id);
     const snap = await Promise.race([col.get(), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 10000))]);
     if (snap.metadata && snap.metadata.fromCache) return;
-    const push = [];
     const remote = {};
     snap.docs.forEach(d => { const v = d.data(); if (d.id === "meta") remote.meta = v; else if (v.id) remote[v.id] = v; });
-    for (const k in remote) if (k !== "meta") { const r = remote[k], l = S.cards[k]; if (!l || r.t > l.t) S.cards[k] = {iv: r.iv, due: r.due, n: r.n, g: r.g, t: r.t}; }
-    for (const k in S.cards) if (!remote[k] || remote[k].t < S.cards[k].t) push.push(k);
+    for (const k in remote) if (k !== "meta") {
+      const r = Object.assign({}, remote[k]), l = S.cards[k]; delete r.id;
+      if (!l || (r.t || 0) > (l.t || 0)) S.cards[k] = normCard(r);
+    }
+    const push = Object.keys(S.cards).filter(k => !remote[k] || (remote[k].t || 0) < S.cards[k].t || remote[k].s == null);
     if (remote.meta) {
-      const m = remote.meta, rd = JSON.parse(m.days || "{}");
+      const m = remote.meta, rd = JSON.parse(m.days || "{}"), rds = JSON.parse(m.ds || "{}");
       for (const d in rd) S.days[d] = Math.max(S.days[d] || 0, rd[d]);
-      if ((m.t || 0) > S.t) { S.sel = JSON.parse(m.sel); S.set = JSON.parse(m.set); S.t = m.t; }
+      for (const d in rds) if (!S.ds[d] || rds[d][0] + rds[d][2] + rds[d][4] > S.ds[d][0] + S.ds[d][2] + S.ds[d][4]) S.ds[d] = rds[d];
+      if ((m.t || 0) > S.t) { S.sel = JSON.parse(m.sel); S.set = Object.assign(S.set, JSON.parse(m.set)); S.hide = JSON.parse(m.hide || "{}"); S.t = m.t; }
       const nd = JSON.parse(m.nd || "{}"); if (nd.d === S.nd.d) S.nd.n = Math.max(S.nd.n, nd.n || 0); else if (nd.d > S.nd.d) S.nd = nd;
     }
     save();
     sync.col = col; sync.status = "Synced to your Claude account, so the phone and the laptop share progress.";
     for (const k of push) { await col.doc(sync.safe(k)).set(Object.assign({id: k}, S.cards[k])).catch(() => {}); }
     sync.meta();
-    if (location.hash !== "#round") render(); else { const s = document.getElementById("syncline"); if (s) s.textContent = sync.status; }
+    if (location.hash !== "#round") render();
   } catch (e) {}
 }
 
