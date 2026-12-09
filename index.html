@@ -234,7 +234,7 @@ textarea.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
 {
 const KEY = "rv1";
 const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula", work: "At work", interview: "Interview", notation: "Notation"};
-const TYPES = [["work", "At work", "Situations, bugs, code and decisions from the job"], ["interview", "Interview", "Questions as interviewers ask them, with the follow-up"], ["notation", "Notation", "Read paper maths: one symbol or line at a time"], ["q", "Desk Q&A", "Long chapter tests and review questions. Off in rounds; use the Desk focus when you have paper"], ["gist", "Ideas", "The main idea of each section"], ["formula", "Formulas", "Write it, say where it is used"], ["word", "Words", "Definitions"]];
+const TYPES = [["work", "At work", "Situations, bugs, code, decisions, estimates, experiments, papers, implementations"], ["interview", "Interview", "Questions as interviewers ask them, with the follow-up"], ["notation", "Notation", "Read paper maths: one symbol or line at a time"], ["q", "Desk Q&A", "Long chapter tests and review questions. Off in rounds; use the Desk focus when you have paper"], ["gist", "Ideas", "The main idea of each section"], ["formula", "Formulas", "Write it, say where it is used"], ["word", "Words", "Definitions"]];
 const typeOf = c => c.k === "quiz" || c.k === "review" ? "q" : c.k;
 const FOCUS = [["all", "Mixed"], ["work", "Work"], ["interview", "Interview"], ["notation", "Notation"], ["formula", "Formulas"], ["q", "Desk"], ["gist", "Ideas"], ["word", "Words"]];
 const LONG = c => c.k === "quiz" || c.k === "review";
@@ -246,7 +246,7 @@ const FURTHER = {
   formula: ["Which input changes the answer most?", "Say each symbol out loud in plain words."],
   quiz: ["Which step would trip you up in an interview?", "Explain the answer in two sentences."],
   review: ["Which step would trip you up in an interview?", "What one idea does the answer turn on?"],
-  work: ["Where could this bite you in your own projects?", "What would you log or test to catch it early?"],
+  work: ["Where could this bite you in your own projects?", "What would you log or test to catch it early?", "How would you explain this to a teammate in two sentences?"],
   interview: ["Say your answer out loud in under a minute.", "Give one example from your own projects."],
   notation: ["Say the line out loud in words.", "Where have you seen this symbol in a paper or a docstring?"]};
 const IC = {
@@ -446,7 +446,7 @@ function interleave(fresh) {
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function item(c) {
   const st = S.cards[c.id];
-  const code = c.k === "work" && c.t === "Code";
+  const code = c.k === "work" && (c.t === "Code" || c.t === "Implement");
   return {c, rev: c.k === "word" && st && st.n >= 2 && Math.random() < 0.5, conf: null, typed: "", shown: false, tries: 0, write: S.set.write || code, code, t0: 0, fu: 0};
 }
 function buildRound(len) {
@@ -525,7 +525,7 @@ function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (
 function cardBody(it, open) {
   const c = it.c;
   let h = "";
-  if (c.k === "work") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">What would you do? Answer before you look.</p>');
+  if (c.k === "work") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">' + (ASKW[c.t] || "What would you do? Answer before you look.") + "</p>");
   else if (c.k === "interview") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Answer out loud, as you would in the interview.</p>');
   else if (LONG(c)) h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Work it out on paper first.</p>');
   else if (c.k === "notation") h += '<div class="q md nq">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">' + (ASKN[c.t] || "Read it.") + "</p>");
@@ -544,6 +544,8 @@ function splitFollow(a) {
   if (arrow < 0) return null;
   return {main: a.slice(0, k).trim(), q: rest.slice(0, arrow).trim().replace(/^"|"$/g, ""), ans: rest.slice(arrow + 1).trim()};
 }
+const ASKW = {Estimate: "Estimate it in your head or on paper first.", Experiment: "Design it before you look: what would you compare, and what result would change your mind?",
+  Paper: "Answer as you would in a paper discussion.", Implement: "Talk it through, or type the key steps: inputs, shapes, edge cases, how you'd test it."};
 const ASKN = {"Read it": "Say it out loud in words.", "To code": "Write it in NumPy or PyTorch.", "Symbols": "What does each symbol mean? Shapes too.",
   "Work it": "Work it through with the numbers.", "To maths": "Write this code as maths notation.", "Spot it": "What's wrong with this notation?", "Decode": "What does it compute, and where is it used?"};
 function cardFace(it, open) {
