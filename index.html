@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quick Revision</title>
-<meta name="claude:search" content="A phone-first flashcard revision app for an AI and machine learning self-study library. Pick the book chapters you have studied, then run short rounds of cards: section summaries, key terms and chapter test questions, each rated from 0 to 3 and scheduled with spaced repetition. Looks like a stack of index cards set in a research-paper serif, with a skim view and a streak grid.">
+<meta name="claude:search" content="A phone-first flashcard revision app for an AI and machine learning self-study library. Pick the book chapters you have studied, then run short rounds of cards: section summaries, key terms, formulas, review and chapter test questions, each rated from 0 to 3 and scheduled with spaced repetition. Looks like a stack of index cards set in a research-paper serif, with a skim view and a streak grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -76,6 +76,10 @@ select{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 10px;bor
 .skim h3{font:600 18px/1.25 "Source Serif 4",Georgia,serif;margin:0 0 4px}
 .skim .w{font-size:15px;color:var(--mut);margin-top:6px}.skim .w b{color:var(--ink)}
 .note{font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:600;color:var(--mut)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bk{margin:0 0 14px}
 .empty{padding:22px;border:1px dashed var(--line);border-radius:12px;text-align:center}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
@@ -89,7 +93,10 @@ select{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 10px;bor
 <script>
 {
 const KEY = "rv1";
-const KIND = {gist: "Gist", word: "Word", quiz: "Chapter test"};
+const KIND = {gist: "Gist", word: "Word", quiz: "Chapter test", review: "Review question", formula: "Formula"};
+const FOCUS = [["all", "Mixed"], ["gist", "Ideas"], ["word", "Words"], ["q", "Questions"], ["formula", "Formulas"]];
+const LONG = c => c.k === "quiz" || c.k === "review";
+const ALL11 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const GRADES = [["Missed", "g0"], ["Shaky", "g1"], ["Solid", "g2"], ["Easy", "g3"]];
 let deck = null, byId = {}, bookName = {}, bookIdx = {};
 let S = load();
@@ -97,12 +104,22 @@ let round = null;
 const app = document.getElementById("app");
 
 function blank() {
-  return {sel: {"book-python": [1], "book-math": [1], "chapters": [1]}, cards: {}, days: {}, nd: {d: "", n: 0},
-          set: {len: 12, perDay: 15}, t: 0};
+  return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice()}, cards: {}, days: {}, nd: {d: "", n: 0},
+          set: {len: 12, perDay: 25}, focus: "all", t: 0, v: 2};
 }
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) return Object.assign(blank(), s); } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) return migrate(Object.assign(blank(), s, {v: s.v || 1})); } catch (e) {}
   return blank();
+}
+// v2 (2026-12-09): Python and Mathematics are finished, so every chapter of both is in.
+function migrate(s) {
+  if (s.v >= 2) return s;
+  if (JSON.stringify(s.sel.chapters) === "[1]") delete s.sel.chapters;
+  for (const b of ["book-python", "book-math"]) s.sel[b] = ALL11.slice();
+  if (s.set.perDay === 15) s.set.perDay = 25;
+  s.v = 2; s.t = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  return s;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -159,26 +176,28 @@ function md(src) {
 
 function where(c) {
   const b = bookName[c.b] || c.b;
-  return c.k === "quiz" ? b + ", chapter " + c.c : b + " " + (c.s || "ch " + c.c);
+  return c.s ? b + " " + c.s : b + ", chapter " + c.c;
 }
 function inSel(c) { const s = S.sel[c.b]; return !!s && s.indexOf(c.c) >= 0; }
-function pool() { return deck.cards.filter(inSel); }
+function inFocus(c) { const f = S.focus || "all"; return f === "all" || (f === "q" ? LONG(c) : c.k === f); }
+function pool(all) { return deck.cards.filter(c => inSel(c) && (all || inFocus(c))); }
 function newLeft() { return Math.max(0, S.set.perDay - (S.nd.d === today() ? S.nd.n : 0)); }
 function plan() {
   const t = today(), p = pool();
   const due = p.filter(c => S.cards[c.id] && S.cards[c.id].due <= t).sort((a, b) => S.cards[a.id].due < S.cards[b.id].due ? -1 : 1);
   const fresh = p.filter(c => !S.cards[c.id]).sort((a, b) =>
-    bookIdx[a.b] - bookIdx[b.b] || a.c - b.c || (a.k === "quiz") - (b.k === "quiz") || a.i - b.i);
+    bookIdx[a.b] - bookIdx[b.b] || a.c - b.c || LONG(a) - LONG(b) || a.i - b.i);
   return {due, fresh, total: p.length};
 }
 function buildRound() {
   const {due, fresh} = plan(), len = S.set.len, out = [];
   let quiz = 0;
-  const add = c => { if (c.k === "quiz") { if (quiz >= 3) return; quiz++; } out.push(c); };
+  const cap = S.focus === "q" ? 99 : 3;
+  const add = c => { if (LONG(c)) { if (quiz >= cap) return; quiz++; } out.push(c); };
   for (const c of due) { if (out.length >= len) break; add(c); }
   let n = Math.min(newLeft(), len - out.length);
-  // One new chapter-test question per round, so they don't wait behind every gist and word card.
-  const fq = fresh.find(c => c.k === "quiz");
+  // One new long question per round, so they don't wait behind every gist and word card.
+  const fq = fresh.find(LONG);
   if (fq && n > 0 && !quiz) { add(fq); n--; }
   for (const c of fresh) { if (n <= 0) break; if (c === fq) continue; const before = out.length; add(c); if (out.length > before) n--; }
   for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
@@ -206,7 +225,8 @@ function grade(g) {
 
 function cardFace(c, open) {
   let h = '<div class="lab"><b>' + KIND[c.k] + "</b><span>" + esc(where(c)) + "</span></div>";
-  if (c.k === "quiz") h += '<div class="q md">' + md(c.f) + '</div><p class="ask">Work it out on paper first, then check.</p>';
+  if (LONG(c)) h += '<div class="q md">' + md(c.f) + '</div><p class="ask">Work it out on paper first, then check.</p>';
+  else if (c.k === "formula") h += '<div class="front">' + inline(c.f) + '</div><p class="ask">Write the formula, then say where it is used.</p>';
   else if (c.k === "word") h += '<div class="front">' + inline(c.f) + '</div><p class="ask">What does it mean? From ' + esc(c.t) + ".</p>";
   else h += '<div class="front">' + inline(c.t) + '</div><p class="ask">Say the main idea in a sentence or two.</p>';
   if (open) h += '<div class="ans md">' + md(c.a) + "</div>";
@@ -231,9 +251,10 @@ function streak() {
 function weak() { return deck.cards.filter(c => S.cards[c.id] && S.cards[c.id].g <= 1); }
 
 function viewToday() {
-  const {due, fresh, total} = plan(), r = buildRound(), seen = pool().filter(c => S.cards[c.id]).length;
+  const {due, fresh} = plan(), r = buildRound(), every = pool(true), seen = every.filter(c => S.cards[c.id]).length, total = every.length;
   const chs = Object.values(S.sel).reduce((a, s) => a + s.length, 0), w = weak();
   let h = "<h1>Quick revision</h1><p class=sub>" + (r.q.length ? "A round takes about five minutes." : "Nothing waiting right now.") + "</p>";
+  h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
   if (!chs) h += '<div class="empty"><p>Tick the chapters you have studied, and their cards come here.</p><a class="btn main" style="display:block;text-decoration:none;text-align:center;line-height:28px" href="#chapters">Choose my chapters</a></div>';
   else if (r.q.length) {
     h += '<div class="stack"><div class="card">' + cardFace(r.q[0], false) + "</div></div>";
@@ -244,12 +265,18 @@ function viewToday() {
     : "Every card from your chapters is learned and none are due. Tick the next chapter you've studied.") + "</p></div>";
   h += '<div class="figs"><div class="fig"><b>' + streak() + "</b><span>day streak</span></div><div class=fig><b>" + seen + " / " + total +
     "</b><span>cards learned</span></div><div class=fig><b>" + due.length + "</b><span>due today</span></div></div>";
+  h += "<h2>Your books</h2>" + deck.books.filter(b => (S.sel[b.id] || []).length).map(b => {
+    const ids = [].concat(...S.sel[b.id].map(n => b.per[n] || [])), got = ids.filter(id => S.cards[id]).length, pct = ids.length ? Math.round(100 * got / ids.length) : 0;
+    return '<div class="bk"><div class="row" style="justify-content:space-between"><span>' + esc(b.name) + '</span><span class="note">' + got + " of " + ids.length + " cards seen</span></div>" +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+  }).join("");
   h += "<h2>Last four weeks</h2>" + heat();
   h += "<h2>Shaky cards</h2>";
   h += w.length ? "<p>" + w.length + " card" + (w.length > 1 ? "s" : "") + " you last rated Missed or Shaky. Copy them and paste into Claude to get them explained from your books.</p><button class=btn id=copy>Copy shaky cards for Claude</button>"
     : '<p class="note">Cards you rate Missed or Shaky gather here.</p>';
   h += '<p class="note" style="margin-top:28px" id="syncline">' + sync.status + "</p>";
   app.innerHTML = h;
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.focus = b.dataset.f; save(); render(); });
   const go = document.getElementById("go");
   if (go) go.onclick = () => { round = r; location.hash = "round"; };
   const cp = document.getElementById("copy");
@@ -293,7 +320,7 @@ function viewSkim() {
   for (const b of deck.books) for (const [n, t] of b.chapters) if ((S.sel[b.id] || []).indexOf(n) >= 0) opts.push([b.id, n, b.name + " " + n + ": " + t]);
   if (!opts.length) { app.innerHTML = '<h1>Skim</h1><div class="empty">Tick a chapter in <a href="#chapters">My chapters</a> to skim it here.</div>'; return; }
   let cur = S.skim && opts.find(o => o[0] + "|" + o[1] === S.skim) || opts[opts.length - 1];
-  const cs = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && c.k !== "quiz"), secs = [];
+  const cs = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && (c.k === "gist" || c.k === "word")), secs = [];
   for (const c of cs) { let s = secs[secs.length - 1]; if (!s || s.t !== c.t) secs.push(s = {t: c.t, s: c.s, gist: "", words: []}); if (c.k === "gist") s.gist = c.a; else s.words.push(c); }
   let h = '<h1>Skim</h1><p class="sub">Every "In short" box and key word of one chapter, for a two-minute reread.</p><label class="note" for="sk">Chapter</label><br><select id="sk">' +
     opts.map(o => '<option value="' + esc(o[0] + "|" + o[1]) + '"' + (o === cur ? " selected" : "") + ">" + esc(o[2]) + "</option>").join("") + "</select>";
@@ -306,7 +333,7 @@ function viewSkim() {
 function viewChapters() {
   let h = '<h1>My chapters</h1><p class="sub">Tick what you have studied. Only those chapters send cards to your rounds.</p>';
   h += '<div class="row" style="margin-bottom:14px"><label class="note" for="len">Round</label><select id="len">' + [8, 12, 20].map(n => "<option" + (n === S.set.len ? " selected" : "") + ">" + n + "</option>").join("") +
-    '</select><label class="note" for="pd">New cards a day</label><select id="pd">' + [5, 10, 15, 25, 40].map(n => "<option" + (n === S.set.perDay ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>";
+    '</select><label class="note" for="pd">New cards a day</label><select id="pd">' + [5, 10, 15, 25, 40, 60].map(n => "<option" + (n === S.set.perDay ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>";
   for (const b of deck.books) {
     if (!b.count) continue;
     const s = S.sel[b.id] || [];
