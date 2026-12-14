@@ -104,9 +104,12 @@ textarea:focus{border-color:var(--pri);outline:0}
 .further svg{width:18px;height:18px;margin-top:2px;color:var(--pri)}
 .flag{border-radius:14px;padding:10px 12px;margin:14px 0 0;font-size:15px;font-weight:600;color:var(--miss);background:color-mix(in srgb,var(--miss) 12%,transparent)}
 .tint{position:absolute;inset:0;border-radius:26px;pointer-events:none;opacity:0;transition:opacity .1s}
-.acts{display:flex;justify-content:center;gap:28px;margin:12px 0 0}
-.acts button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;min-width:56px;min-height:48px;padding:4px}
+.sbadge{position:absolute;top:18px;left:50%;transform:translateX(-50%) scale(.92);padding:7px 16px;border-radius:99px;font-size:15px;font-weight:800;letter-spacing:.04em;color:#fff;opacity:0;pointer-events:none;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.acts button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;min-width:52px;min-height:48px;padding:4px 6px}
 .acts button.on{color:var(--pri)}
+.acts button.star.on{color:var(--shaky)}
+.acts button.star.on svg{fill:currentColor}
 .rbar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 0 14px}
 .x{width:44px;height:44px;border-radius:14px;border:0;background:var(--surf);box-shadow:var(--sh);display:grid;place-items:center;color:var(--ink);text-decoration:none}
 .prog{height:10px;background:var(--surf2);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--pri);border-radius:6px;transition:width .25s}
@@ -223,6 +226,40 @@ textarea.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
 .nq{font-size:17px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1}
+/* Resumable round, starred drill, search browser, chapter quick-sheet & syntax highlight */
+.resume{margin:14px 0 0;background:var(--surf);border:2px solid var(--pri);border-radius:20px;padding:14px 16px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.resume b{display:block;font-size:16px}
+.resume span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.resume .racts{display:flex;gap:8px;flex:none}
+.resume .btn{min-height:42px;padding:8px 14px;font-size:14px;border-radius:12px}
+.starb{margin:10px 0 0;justify-content:center;gap:8px;background:var(--surf);box-shadow:var(--sh);color:var(--ink)}
+.starb svg{width:18px;height:18px;color:var(--shaky);fill:currentColor}.starb span{background:var(--shaky);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surf2);padding:4px;border-radius:16px;margin-bottom:14px}
+.seg button{min-height:42px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:15px;color:var(--mut)}
+.seg button.on{background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
+.sbar{position:relative;margin-bottom:10px}
+.sbar input{width:100%;min-height:48px;padding:10px 40px 10px 42px;border-radius:16px;border:2px solid var(--line);background:var(--surf);color:var(--ink);font:600 16px Figtree,sans-serif}
+.sbar input:focus{border-color:var(--pri);outline:0}
+.sbar .si{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.sbar .sclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--mut);display:grid;place-items:center}
+.smeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:14px;color:var(--mut);font-weight:600}
+.smeta .btn{min-height:38px;padding:6px 14px;font-size:14px;border-radius:12px}
+.slist{display:grid;gap:10px}
+.sitem{width:100%;text-align:left;background:var(--surf);border:0;border-radius:18px;padding:14px 16px;box-shadow:var(--sh);display:grid;gap:6px}
+.sitem:active{transform:scale(.99)}
+.sitem .st{font-size:16px;font-weight:700;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.sitem .sstar{color:var(--shaky);font-size:14px;margin-left:4px}
+.sprev{padding:4px 18px 8px;overflow-y:auto;overscroll-behavior:contain}
+.sprev .acts2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sprev .acts2 .btn{min-height:44px;padding:8px 6px;font-size:14px;border-radius:12px}
+.bkacts{display:flex;gap:8px;padding:4px 0 6px}
+.bkacts button{border:0;background:var(--surf2);color:var(--mut);font-size:12px;font-weight:700;padding:5px 12px;border-radius:10px}
+.chsheet{padding:4px 18px 8px}
+.chsheet .chstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.chsheet .chstats div{background:var(--surf2);border-radius:14px;padding:10px 8px;text-align:center}
+.chsheet .chstats b{display:block;font-size:20px;font-weight:800}
+.chsheet .chstats span{font-size:12px;color:var(--mut);font-weight:600}
+.tk-k{color:light-dark(#9a2f7e,#d896ff);font-weight:600}.tk-s{color:light-dark(#196b43,#7ee787)}.tk-c{color:var(--mut);font-style:italic}.tk-n{color:light-dark(#b45309,#f2b46d)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -233,6 +270,7 @@ textarea.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
 <script>
 {
 const KEY = "rv1";
+const ROUND_KEY = "rv1-round";
 const KIND = {gist: "Idea", word: "Word", quiz: "Chapter test", review: "Review", formula: "Formula", work: "At work", interview: "Interview", notation: "Notation"};
 const TYPES = [["work", "At work", "Situations, bugs, code, decisions, estimates, experiments, papers, implementations"], ["interview", "Interview", "Questions as interviewers ask them, with the follow-up"], ["notation", "Notation", "Read paper maths: one symbol or line at a time"], ["q", "Desk Q&A", "Long chapter tests and review questions. Off in rounds; use the Desk focus when you have paper"], ["gist", "Ideas", "The main idea of each section"], ["formula", "Formulas", "Write it, say where it is used"], ["word", "Words", "Definitions"]];
 const typeOf = c => c.k === "quiz" || c.k === "review" ? "q" : c.k;
@@ -265,7 +303,11 @@ const IC = {
   next: '<path d="M9 6l6 6-6 6"/>',
   down: '<path d="M6 9l6 6 6-6"/>',
   check: '<path d="M5 12l5 5L20 7"/>',
-  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>'};
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>',
+  star: '<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'};
 const icon = (n, cls) => '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>";
 const TABS = [["", "Today", "home"], ["skim", "Skim", "book"], ["progress", "Progress", "chart"], ["chapters", "Chapters", "list"]];
 document.getElementById("tabs").innerHTML = TABS.map(t => '<a href="#' + t[0] + '" data-v="' + t[0] + '"><span class="p">' + icon(t[2]) + "</span>" + t[1] + "</a>").join("");
@@ -290,12 +332,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;",
 
 function blank() {
   return {sel: {"book-python": ALL11.slice(), "book-math": ALL11.slice(), chapters: ALL11.slice(0, 9), "book-numerical": ALL11.slice()}, cards: {}, days: {}, ds: {}, nd: {d: "", n: 0},
-          set: {len: 12, perDay: 15, ret: 0.9, write: false, kinds: {work: 1, interview: 1, notation: 1, formula: 1, q: 0, gist: 0, word: 0}, timer: 0}, focus: "all", hide: {}, t: 0, v: 6};
+          set: {len: 12, perDay: 15, ret: 0.9, write: false, kinds: {work: 1, interview: 1, notation: 1, formula: 1, q: 0, gist: 0, word: 0}, timer: 0, theme: "system", haptic: true},
+          focus: "all", hide: {}, star: {}, bury: {}, t: 0, v: 6};
 }
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.cards) { const b = blank(); return migrate(Object.assign(b, s, {v: s.v || 1, set: Object.assign(b.set, s.set)})); }
+    if (s && s.cards) {
+      const b = blank();
+      return migrate(Object.assign(b, s, {v: s.v || 1, set: Object.assign(b.set, s.set), star: s.star || {}, bury: s.bury || {}}));
+    }
   } catch (e) {
     // Never lose progress to a bug: keep the saved copy aside before starting fresh.
     try { const raw = localStorage.getItem(KEY); if (raw) localStorage.setItem(KEY + "-kept-" + Date.now(), raw); } catch (e2) {}
@@ -348,6 +394,53 @@ function save() {
   clearTimeout(pushT); pushT = setTimeout(pushDue, 400);
 }
 let S = load();
+function applyTheme() {
+  const t = S.set.theme;
+  if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+}
+applyTheme();
+function haptic(kind) {
+  if (S.set.haptic === false) return;
+  try {
+    if (AND && typeof AND.haptic === "function") { AND.haptic(kind || 0); return; }
+    if (navigator.vibrate) navigator.vibrate(kind === 2 ? [14, 28, 14] : 10);
+  } catch (e) {}
+}
+function isBuried(id) { return !!(S.bury && S.bury[id] === today()); }
+function buriedTodayCount() {
+  const t = today(); let n = 0;
+  for (const id in S.bury || {}) if (S.bury[id] === t) n++;
+  return n;
+}
+function saveRound() {
+  try {
+    if (!round || !round.q || round.pos >= round.q.length) { localStorage.removeItem(ROUND_KEY); return; }
+    const snap = {
+      d: today(), pos: round.pos, res: round.res, conf: round.conf,
+      missed: round.missed.map(c => c.id),
+      label: round.label || (round.weak ? "Weak drill" : round.star ? "Starred drill" : round.chapter ? "Chapter quiz" : "Study round"),
+      weak: !!round.weak, chapter: !!round.chapter, star: !!round.star,
+      q: round.q.map(x => ({id: x.c.id, rev: x.rev, conf: x.conf, typed: x.typed, shown: x.shown, tries: x.tries, write: x.write, code: x.code, fu: x.fu}))
+    };
+    localStorage.setItem(ROUND_KEY, JSON.stringify(snap));
+  } catch (e) {}
+}
+function clearRound() { try { localStorage.removeItem(ROUND_KEY); } catch (e) {} }
+function loadSavedRound() {
+  try {
+    const snap = JSON.parse(localStorage.getItem(ROUND_KEY));
+    if (!snap || snap.d !== today() || !Array.isArray(snap.q) || snap.pos >= snap.q.length) return null;
+    const q = [];
+    for (const x of snap.q) {
+      const c = byId[x.id]; if (!c) continue;
+      q.push({c, rev: !!x.rev, conf: x.conf || null, typed: x.typed || "", shown: !!x.shown, tries: x.tries || 0, write: !!x.write, code: !!x.code, t0: 0, fu: x.fu || 0});
+    }
+    if (snap.pos >= q.length) return null;
+    return {q, pos: snap.pos, res: snap.res || [], missed: (snap.missed || []).map(id => byId[id]).filter(Boolean), conf: snap.conf || [],
+            weak: !!snap.weak, chapter: !!snap.chapter, star: !!snap.star, label: snap.label || "Study round"};
+  } catch (e) { return null; }
+}
 
 // ---------- FSRS ----------
 const clampD = d => Math.min(10, Math.max(1, d));
@@ -384,6 +477,20 @@ function inline(s) {
       .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
   }).join(""));
 }
+const CODE_KW = new Set(["import","from","as","def","class","return","if","elif","else","for","in","while","with","try","except","raise","and","or","not","is","lambda","None","True","False","const","let","var","function","await","async"]);
+function hlCode(src) {
+  const s = String(src || ""), rx = /(#[^\n]*|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+  let out = "", last = 0, m;
+  while ((m = rx.exec(s)) !== null) {
+    if (m.index > last) out += esc(s.slice(last, m.index));
+    if (m[1]) out += '<span class="tk-c">' + esc(m[1]) + "</span>";
+    else if (m[2]) out += '<span class="tk-s">' + esc(m[2]) + "</span>";
+    else if (m[3]) out += '<span class="tk-n">' + esc(m[3]) + "</span>";
+    else if (m[4]) out += CODE_KW.has(m[4]) ? '<span class="tk-k">' + esc(m[4]) + "</span>" : esc(m[4]);
+    last = rx.lastIndex;
+  }
+  return out + esc(s.slice(last));
+}
 function md(src) {
   const L = String(src).split("\n"), out = [];
   let i = 0;
@@ -393,7 +500,7 @@ function md(src) {
     if (/^\s*```/.test(l)) {
       const b = []; i++;
       while (i < L.length && !/^\s*```/.test(L[i])) b.push(L[i++]);
-      i++; out.push("<pre><code>" + esc(b.join("\n")) + "</code></pre>"); continue;
+      i++; out.push("<pre><code>" + hlCode(b.join("\n")) + "</code></pre>"); continue;
     }
     if (!l.trim()) { i++; continue; }
     const dm = /^\s*@@D(\d+)@@\s*$/.exec(l);
@@ -425,7 +532,7 @@ function md(src) {
 
 // ---------- choosing cards ----------
 function where(c) { const b = bookName[c.b] || c.b; return c.s ? b + " " + c.s : b + " · ch " + c.c; }
-function inSel(c) { const s = S.sel[c.b], ty = typeOf(c); return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id] && (S.set.kinds[ty] !== 0 || S.focus === ty); }
+function inSel(c) { const s = S.sel[c.b], ty = typeOf(c); return !!s && s.indexOf(c.c) >= 0 && !S.hide[c.id] && !isBuried(c.id) && (S.set.kinds[ty] !== 0 || S.focus === ty); }
 function inFocus(c) { const f = S.focus || "all"; return f === "all" || typeOf(c) === f; }
 function pool(all) { return deck.cards.filter(c => inSel(c) && (all || inFocus(c))); }
 function newLeft() { return Math.max(0, S.set.perDay - (S.nd.d === today() ? S.nd.n : 0)); }
@@ -474,12 +581,17 @@ function weakCards() {
   return pool(true).filter(c => (c.k === "work" || c.k === "interview" || c.k === "notation") && S.cards[c.id] && (S.cards[c.id].g <= 1 || S.cards[c.id].d >= 8))
     .sort((x, y) => nowR(S.cards[x.id]) - nowR(S.cards[y.id]));
 }
-function weakRound() { return {q: shuffle(weakCards().slice(0, S.set.len)).map(item), pos: 0, res: [], missed: [], conf: [], weak: true}; }
+function weakRound() { return {q: shuffle(weakCards().slice(0, S.set.len)).map(item), pos: 0, res: [], missed: [], conf: [], weak: true, label: "Weak drill"}; }
+function starredCards() {
+  return deck.cards.filter(c => S.star && S.star[c.id] && !S.hide[c.id] && !isBuried(c.id));
+}
+function starredRound() { return {q: shuffle(starredCards().slice(0, S.set.len)).map(item), pos: 0, res: [], missed: [], conf: [], star: true, label: "Starred drill"}; }
+function customRound(cards, label) { return {q: shuffle(cards.slice(0, Math.max(S.set.len, 20))).map(item), pos: 0, res: [], missed: [], conf: [], label: label || "Custom drill"}; }
 function chapterRound(b, ch) {
-  const cs = deck.cards.filter(c => c.b === b && c.c === ch && !S.hide[c.id]);
+  const cs = deck.cards.filter(c => c.b === b && c.c === ch && !S.hide[c.id] && !isBuried(c.id));
   const seen = cs.filter(c => S.cards[c.id]).sort((x, y) => nowR(S.cards[x.id]) - nowR(S.cards[y.id]));
   const out = seen.concat(cs.filter(c => !S.cards[c.id])).slice(0, S.set.len);
-  return {q: shuffle(out).map(item), pos: 0, res: [], missed: [], conf: [], chapter: true};
+  return {q: shuffle(out).map(item), pos: 0, res: [], missed: [], conf: [], chapter: true, label: (bookName[b] || b) + " ch " + ch};
 }
 
 // ---------- grading ----------
@@ -505,7 +617,8 @@ function grade(g) {
   }
   if (g === 0 && it.tries === 0) round.missed.push(c);
   round.pos++;
-  save(); sync.card(c.id); sync.meta();
+  haptic(g === 0 ? 2 : 1);
+  save(); saveRound(); sync.card(c.id); sync.meta();
   render();
   window.scrollTo(0, 0);
 }
@@ -517,7 +630,23 @@ function undoGrade() {
   if (u.day == null) delete S.days[u.t]; else S.days[u.t] = u.day;
   if (u.ds) S.ds[u.t] = u.ds; else delete S.ds[u.t];
   Object.assign(round, {pos: u.pos, q: u.q, res: u.res, missed: u.missed, conf: u.conf, undo: null});
-  save(); sync.card(u.id); sync.meta(); render(); toast("Grade undone");
+  haptic(0);
+  save(); saveRound(); sync.card(u.id); sync.meta(); render(); toast("Grade undone");
+}
+function toggleStar(id) {
+  if (!S.star) S.star = {};
+  if (S.star[id]) { delete S.star[id]; toast("Removed star"); }
+  else { S.star[id] = 1; toast("Starred for quick drill"); }
+  S.t = Date.now(); haptic(0); save(); sync.meta();
+}
+function buryCurrent() {
+  if (!round || round.pos >= round.q.length) return;
+  const it = round.q[round.pos];
+  if (!S.bury) S.bury = {};
+  S.bury[it.c.id] = today();
+  round.q = round.q.filter((x, k) => k < round.pos || x.c.id !== it.c.id);
+  S.t = Date.now(); haptic(0); save(); saveRound();
+  toast("Skipped until tomorrow"); render();
 }
 
 // ---------- views ----------
@@ -572,17 +701,23 @@ function cardFace(it, open) {
 }
 
 function viewRound() {
+  if (!round) { round = loadSavedRound(); }
   if (!round) { location.hash = ""; return; }
   if (round.pos >= round.q.length) return viewDone();
-  const it = round.q[round.pos], st = S.cards[it.c.id];
+  saveRound();
+  const it = round.q[round.pos], st = S.cards[it.c.id], starred = !!(S.star && S.star[it.c.id]);
   document.getElementById("tabs").style.display = "none";
   app.classList.add("inround");
-  let h = '<div class="rbar"><a href="#" class="x" aria-label="End round">' + icon("x") + '</a><div class="prog"><i style="width:' + (100 * round.pos / round.q.length) +
+  let h = '<div class="rbar"><a href="#" class="x" aria-label="Pause round">' + icon("x") + '</a><div class="prog"><i style="width:' + (100 * round.pos / round.q.length) +
     '%"></i></div><span class="cnt">' + (round.pos + 1) + "/" + round.q.length + "</span></div>";
-  h += '<div class="card in' + (it.shown ? "" : " fresh") + '" id="card"><div class="tint" id="tint"></div>' + cardFace(it, it.shown) + "</div>";
+  h += '<div class="card in' + (it.shown ? "" : " fresh") + '" id="card"><div class="tint" id="tint"></div><div class="sbadge" id="sbadge"></div>' + cardFace(it, it.shown) + "</div>";
   const needFu = it.shown && !it.fu && it.c.k === "interview" && splitFollow(it.c.a);
-  h += '<div class="acts">' + (round.undo && round.undo.pos === round.pos - 1 ? '<button id="undo">' + icon("undo") + "Undo</button>" : "") + (it.shown ? "" : '<button id="wr" class="' + (it.write ? "on" : "") + '">' + icon("pen") + "Write</button>") +
-    '<button id="ask">' + icon("chat") + 'Ask Claude</button><button id="hide">' + icon("hide") + "Hide</button></div>";
+  h += '<div class="acts">' +
+    (round.undo && round.undo.pos === round.pos - 1 ? '<button id="undo">' + icon("undo") + "Undo</button>" : "") +
+    '<button id="star" class="star' + (starred ? " on" : "") + '">' + icon("star") + (starred ? "Starred" : "Star") + "</button>" +
+    '<button id="later">' + icon("clock") + "Later</button>" +
+    (it.shown ? "" : '<button id="wr" class="' + (it.write ? "on" : "") + '">' + icon("pen") + "Write</button>") +
+    '<button id="ask">' + icon("chat") + 'Ask</button><button id="hide">' + icon("hide") + "Hide</button></div>";
   if (needFu) {
     h += '<div class="dock"><div class="in one"><button class="btn pri" id="fu">Show the follow-up answer</button></div></div>';
   } else if (it.shown) {
@@ -598,24 +733,27 @@ function viewRound() {
   const ta = document.getElementById("typed");
   if (ta) ta.oninput = () => { it.typed = ta.value; };
   const wr = document.getElementById("wr");
-  if (wr) wr.onclick = () => { it.write = !it.write; render(); if (it.write) { const t = document.getElementById("typed"); if (t) t.focus(); } };
+  if (wr) wr.onclick = () => { it.write = !it.write; saveRound(); render(); if (it.write) { const t = document.getElementById("typed"); if (t) t.focus(); } };
+  document.getElementById("star").onclick = () => { toggleStar(it.c.id); render(); };
+  document.getElementById("later").onclick = buryCurrent;
   document.getElementById("ask").onclick = () => copyText(askPrompt([it.c], true), "Copied. Paste it into Claude.");
   document.getElementById("hide").onclick = () => {
     S.hide[it.c.id] = 1; S.t = Date.now(); save(); sync.meta();
     round.q = round.q.filter((x, k) => k < round.pos || x.c.id !== it.c.id);
-    toast("Card hidden. Undo it in Chapters."); render();
+    saveRound();
+    toast("Card hidden. Unhide in Search → Hidden."); render();
   };
-  app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { it.conf = b.dataset.c; it.shown = true; render(); window.scrollTo(0, 0); });
+  app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { it.conf = b.dataset.c; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); });
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
   const fb = document.getElementById("fu");
-  if (fb) fb.onclick = () => { it.fu = 1; render(); };
+  if (fb) fb.onclick = () => { it.fu = 1; haptic(0); saveRound(); render(); };
   const ub = document.getElementById("undo");
   if (ub) ub.onclick = undoGrade;
   if (it.shown && !needFu) swipe(document.getElementById("card"));
 }
 // Swipe the revealed card: right = Solid, left = Missed.
 function swipe(el) {
-  const tint = document.getElementById("tint");
+  const tint = document.getElementById("tint"), badge = document.getElementById("sbadge");
   let x0 = 0, y0 = 0, dx = 0, on = false, horiz = null;
   el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; if (e.target.closest(".scroll, pre, .mx, textarea, .fu")) return; on = true; horiz = null; x0 = e.clientX; y0 = e.clientY; dx = 0; });
   el.addEventListener("pointermove", e => {
@@ -625,15 +763,22 @@ function swipe(el) {
     if (!horiz) return;
     el.style.transition = "none";
     el.style.transform = "translateX(" + dx + "px) rotate(" + dx / 25 + "deg)";
+    const p = Math.min(1, Math.abs(dx) / 100);
     tint.style.background = dx > 0 ? "color-mix(in srgb,var(--solid) 22%,transparent)" : "color-mix(in srgb,var(--miss) 22%,transparent)";
-    tint.style.opacity = Math.min(1, Math.abs(dx) / 110);
+    tint.style.opacity = p;
+    if (badge) {
+      badge.textContent = dx > 0 ? "SOLID →" : "← MISSED";
+      badge.style.background = dx > 0 ? "var(--solid)" : "var(--miss)";
+      badge.style.opacity = Math.max(0, (p - 0.18) / 0.82);
+      badge.style.transform = "translateX(-50%) scale(" + (0.9 + 0.14 * p) + ")";
+    }
   });
   const end = () => {
     if (!on) return; on = false;
     if (horiz && Math.abs(dx) > 100) {
       el.style.transition = "transform .18s ease-in"; el.style.transform = "translateX(" + (dx > 0 ? 600 : -600) + "px) rotate(" + (dx > 0 ? 18 : -18) + "deg)";
       setTimeout(() => grade(dx > 0 ? 2 : 0), 160);
-    } else { el.style.transition = "transform .2s"; el.style.transform = ""; tint.style.opacity = 0; }
+    } else { el.style.transition = "transform .2s"; el.style.transform = ""; tint.style.opacity = 0; if (badge) badge.style.opacity = 0; }
   };
   el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
 }
@@ -645,6 +790,7 @@ function donut(parts, total, label) {
   return '<div class="donut"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="' + R + '" fill="none" stroke="var(--surf2)" stroke-width="18"/>' + segs + "</svg><b><span>" + label + "</span></b></div>";
 }
 function viewDone() {
+  clearRound();
   app.classList.remove("inround");
   document.getElementById("tabs").style.display = "";
   const n = [0, 0, 0, 0]; round.res.forEach(g => n[g]++);
@@ -703,19 +849,34 @@ function viewToday() {
       : '<p class="s" style="margin:0;font-weight:600">' + (fresh.length ? "Spacing is doing its work. Come back tomorrow." : due.length ? "Nothing in this focus. Try Mixed." : "Tick your next finished chapter.") + "</p>";
   }
   h += "</section>";
+  const savedR = loadSavedRound();
+  if (savedR) {
+    const left = savedR.q.length - savedR.pos;
+    h += '<div class="resume"><div><b>' + esc(savedR.label || "Paused round") + "</b><span>" + left + " of " + savedR.q.length + ' left</span></div><div class="racts"><button class="btn" id="rdrop">Drop</button><button class="btn pri" id="rres">Resume</button></div></div>';
+  }
   h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.filter(f => f[0] === "all" || f[0] === "q" || S.set.kinds[f[0]] !== 0).map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
-  const weak = weakCards().length;
+  const weak = weakCards().length, stars = starredCards().length, buriedN = buriedTodayCount();
   if (weak) h += '<button class="btn wide weakb" id="weak">' + icon("bolt") + " Drill weak cards <span>" + weak + "</span></button>";
+  if (stars) h += '<button class="btn wide starb" id="starbtn">' + icon("star") + " Drill starred cards <span>" + stars + "</span></button>";
   if (r.q.length) h += '<h2>Up next</h2><div class="card peek" id="peek" role="button" tabindex="0" aria-label="Answer this card">' + '<div class="chead">' + chip(r.q[0].c, r.q[0].rev) + '<span class="src">' + esc(where(r.q[0].c)) + "</span></div>" + cardBody(r.q[0], false) + '<div class="peekgo">Tap to answer ' + icon("next") + "</div></div>";
   h += '<div class="tiles"><div class="tile"><b>' + dueAll + '</b><span>due now</span></div><div class="tile"><b>' + newLeft() + '</b><span>new left</span></div><div class="tile"><b>' + done + "</b><span>done today</span></div></div>";
+  if (buriedN) h += '<p class="note" style="margin:12px 0 0;text-align:center">' + buriedN + " skipped until tomorrow · <a href=\"#\" id=\"unbury\">Bring back</a></p>";
   h += '<h2>Next 7 days</h2><div class="box">' + forecast() + "</div>";
   h += '<p class="note" style="margin-top:18px;text-align:center">' + sync.status + "</p>";
   app.innerHTML = h;
   app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.focus = b.dataset.f; save(); render(); });
+  const rres = document.getElementById("rres");
+  if (rres) rres.onclick = () => { round = savedR; location.hash = "round"; };
+  const rdrop = document.getElementById("rdrop");
+  if (rdrop) rdrop.onclick = () => { clearRound(); render(); toast("Paused round cleared"); };
   const go = document.getElementById("go");
   if (go) go.onclick = () => { round = r; location.hash = "round"; };
   const wb = document.getElementById("weak");
   if (wb) wb.onclick = () => { round = weakRound(); location.hash = "round"; };
+  const sb = document.getElementById("starbtn");
+  if (sb) sb.onclick = () => { round = starredRound(); location.hash = "round"; };
+  const ub = document.getElementById("unbury");
+  if (ub) ub.onclick = e => { e.preventDefault(); S.bury = {}; save(); render(); toast("Skipped cards brought back"); };
   const pk = document.getElementById("peek");
   if (pk) pk.onclick = pk.onkeydown = e => { if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; round = r; location.hash = "round"; };
   const qk = document.getElementById("quick");
@@ -728,6 +889,51 @@ function chapterStats(b, n) {
   return {total: ids.length, seen: seen.length, r};
 }
 function rColor(r) { return r >= 0.9 ? "var(--easy)" : r >= 0.8 ? "var(--solid)" : r >= 0.7 ? "var(--shaky)" : "var(--miss)"; }
+function applyRestore(raw) {
+  try {
+    const b = JSON.parse(String(raw || "").trim().replace(/^QUICK-REVISION-BACKUP\s*/, ""));
+    let k = 0;
+    for (const id in b.cards || {}) { const r = normCard(b.cards[id]), l = S.cards[id]; if (!l || (r.t || 0) > (l.t || 0)) { S.cards[id] = r; k++; } }
+    for (const d in b.days || {}) S.days[d] = Math.max(S.days[d] || 0, b.days[d]);
+    for (const d in b.ds || {}) if (!S.ds[d]) S.ds[d] = b.ds[d];
+    if (b.sel) for (const x in b.sel) S.sel[x] = Array.from(new Set((S.sel[x] || []).concat(b.sel[x]))).sort((p, q) => p - q);
+    if (b.star) S.star = Object.assign(S.star || {}, b.star);
+    S.t = Date.now(); save(); sync.meta(); toast("Restored " + k + " cards."); render();
+  } catch (e) { toast("That isn't a Quick Revision backup."); }
+}
+window.onBackupLoaded = raw => applyRestore(raw);
+
+function openSheet(title, bodyHtml, onReady) {
+  closeSheet();
+  const w = document.createElement("div");
+  w.className = "sheetwrap";
+  w.innerHTML = '<div class="backdrop"></div><div class="sheet" role="dialog" aria-label="' + esc(title) + '"><div class="grab"></div><h3>' + esc(title) + "</h3>" + bodyHtml + "</div>";
+  document.body.appendChild(w);
+  sheetOpen = w;
+  if (AND) { history.pushState({sheet: 1}, ""); w.dataset.hist = "1"; }
+  requestAnimationFrame(() => w.classList.add("on"));
+  w.querySelector(".backdrop").onclick = () => closeSheet();
+  if (onReady) onReady(w);
+  fitMath();
+}
+
+function openChapterSheet(bid, ch) {
+  const b = deck.books[bookIdx[bid]]; if (!b) return;
+  const ct = b.chapters.find(x => x[0] === ch);
+  const st = chapterStats(b, ch);
+  const t = today();
+  const due = (b.per[ch] || []).filter(id => !S.hide[id] && S.cards[id] && S.cards[id].due <= t).length;
+  const body = '<div class="chsheet"><p class="note" style="margin:0">' + esc(b.name) + '</p>' +
+    '<div class="chstats"><div><b>' + st.seen + "/" + st.total + "</b><span>Met</span></div>" +
+    '<div><b>' + (st.seen ? Math.round(100 * st.r) + "%" : "–") + "</b><span>Recall</span></div>" +
+    '<div><b>' + due + "</b><span>Due now</span></div></div>" +
+    '<div class="two"><button class="btn pri" id="chquiz">Quiz chapter</button><button class="btn" id="chskim">Skim chapter</button></div></div>';
+  openSheet(ch + ". " + (ct ? ct[1] : "Chapter " + ch), body, w => {
+    w.querySelector("#chquiz").onclick = () => { closeSheet(); round = chapterRound(bid, ch); location.hash = "round"; };
+    w.querySelector("#chskim").onclick = () => { closeSheet(); S.skim = bid + "|" + ch; skimTab = "skim"; save(); location.hash = "skim"; };
+  });
+}
+
 function viewProgress() {
   let h = '<div class="top"><h1>Progress</h1></div>';
   for (const b of deck.books) {
@@ -758,27 +964,37 @@ function viewProgress() {
     h += '<h2>Trouble cards</h2><div class="box"><ul class=list>' + trouble.map(c => "<li>" + (c.k === "gist" ? inline(c.t) : c.k === "word" ? inline(c.f) : esc(KIND[c.k]) + ": " + inline(c.f.slice(0, 80))) +
       "<span>" + esc(where(c)) + " · missed " + (S.cards[c.id].l || 0) + "×</span></li>").join("") + '</ul></div><button class="btn wide" id="askt" style="margin-top:12px">' + icon("chat") + "Ask Claude about these</button>";
   }
-  h += '<h2>Backup</h2><div class="box"><p class="note" style="margin:0 0 12px">Progress lives on this phone only. Copy a backup now and then.</p><div class="two"><button class="btn" id="bk">Copy backup</button><button class="btn" id="rs">Restore</button></div><div id="rsbox"></div></div>';
+  h += '<h2>Backup</h2><div class="box"><p class="note" style="margin:0 0 12px">Progress lives on this device only. Save a JSON backup file to Downloads or Drive now and then.</p>' +
+    '<div class="two" style="margin-bottom:10px"><button class="btn pri" id="bkf">Save .json</button><button class="btn" id="rsfile">Restore .json</button></div>' +
+    '<div class="two"><button class="btn" id="bk">Copy text</button><button class="btn" id="rs">Paste text</button></div>' +
+    '<input type="file" id="rsf" accept="application/json,.json" hidden><div id="rsbox"></div></div>';
   h += '<h2>Why it works</h2><div class="box" style="padding-top:4px;padding-bottom:4px">' + SCIENCE + "</div>";
   app.innerHTML = h;
-  app.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { S.skim = b.dataset.sk; save(); location.hash = "skim"; });
+  app.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => { const p = b.dataset.sk.split("|"); openChapterSheet(p[0], +p[1]); });
   const at = document.getElementById("askt");
   if (at) at.onclick = () => copyText(askPrompt(trouble, false), "Copied. Paste it into Claude.");
+  document.getElementById("bkf").onclick = () => {
+    const name = "quick-revision-backup-" + today() + ".json";
+    const json = JSON.stringify(S, null, 2);
+    if (AND && typeof AND.exportBackup === "function") { AND.exportBackup(name, json); return; }
+    const blob = new Blob([json], {type: "application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("Backup file downloaded.");
+  };
+  document.getElementById("rsfile").onclick = () => {
+    if (AND && typeof AND.importBackup === "function") { AND.importBackup(); return; }
+    document.getElementById("rsf").click();
+  };
+  document.getElementById("rsf").onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader(); rd.onload = () => applyRestore(rd.result); rd.readAsText(f);
+  };
   document.getElementById("bk").onclick = () => copyText("QUICK-REVISION-BACKUP " + JSON.stringify(S), "Backup copied. Keep it somewhere safe.");
   document.getElementById("rs").onclick = () => {
     const box = document.getElementById("rsbox");
     box.innerHTML = '<textarea id="rst" placeholder="Paste a backup here" aria-label="Backup to restore"></textarea><button class="btn pri wide" id="rsgo" style="margin-top:10px">Restore and combine</button>';
-    document.getElementById("rsgo").onclick = () => {
-      try {
-        const raw = document.getElementById("rst").value.trim().replace(/^QUICK-REVISION-BACKUP\s*/, ""), b = JSON.parse(raw);
-        let k = 0;
-        for (const id in b.cards) { const r = normCard(b.cards[id]), l = S.cards[id]; if (!l || (r.t || 0) > (l.t || 0)) { S.cards[id] = r; k++; } }
-        for (const d in b.days || {}) S.days[d] = Math.max(S.days[d] || 0, b.days[d]);
-        for (const d in b.ds || {}) if (!S.ds[d]) S.ds[d] = b.ds[d];
-        if (b.sel) for (const x in b.sel) S.sel[x] = Array.from(new Set((S.sel[x] || []).concat(b.sel[x]))).sort((p, q) => p - q);
-        S.t = Date.now(); save(); sync.meta(); toast("Restored " + k + " cards."); render();
-      } catch (e) { toast("That isn't a Quick Revision backup."); }
-    };
+    document.getElementById("rsgo").onclick = () => applyRestore(document.getElementById("rst").value);
   };
 }
 function heat() {
@@ -840,19 +1056,107 @@ function openPicker(title, opts, cur, onPick) {
 window.addEventListener("popstate", () => { if (sheetOpen) closeSheet(true); });
 const timeLabel = (h, m) => new Date(2000, 0, 1, h, m).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
 
+let skimTab = "skim"; // "skim" | "search"
+let searchQ = "", searchFlt = "all", searchT = 0;
+const SEARCH_FILTERS = [["all", "All"], ["star", "Starred"], ["hide", "Hidden"], ["work", "Work"], ["interview", "Interview"], ["formula", "Formulas"], ["notation", "Notation"]];
+
+function cardPreviewTitle(c) {
+  if (c.k === "gist") return c.t || "";
+  if (c.k === "word") return c.f || "";
+  return plainMath(c.x || c.f || c.t || "").replace(/\s+/g, " ").trim().slice(0, 110);
+}
+function filterCards() {
+  const q = searchQ.trim().toLowerCase();
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+  const out = [];
+  for (const c of deck.cards) {
+    if (searchFlt === "star" && !(S.star && S.star[c.id])) continue;
+    else if (searchFlt === "hide" && !S.hide[c.id]) continue;
+    else if (searchFlt !== "all" && searchFlt !== "star" && searchFlt !== "hide" && typeOf(c) !== searchFlt) continue;
+    if (terms.length) {
+      const hay = (c._h || (c._h = ((bookName[c.b] || "") + " " + (c.s || "") + " " + (c.t || "") + " " + plainMath(c.f || "") + " " + plainMath(c.a || "")).toLowerCase()));
+      let ok = true;
+      for (const tm of terms) { if (hay.indexOf(tm) < 0) { ok = false; break; } }
+      if (!ok) continue;
+    }
+    out.push(c);
+  }
+  return out;
+}
+function openCardSheet(c) {
+  const starred = !!(S.star && S.star[c.id]), hidden = !!S.hide[c.id];
+  const body = '<div class="sprev"><div class="chead" style="margin-bottom:10px">' + chip(c, false) + '<span class="src">' + esc(where(c)) + "</span></div>" +
+    cardBody(item(c), true) + '<div class="ans md">' + md(c.a || "") + "</div>" +
+    '<div class="acts2">' +
+    '<button class="btn" id="csstar">' + (starred ? "★ Starred" : "☆ Star") + "</button>" +
+    '<button class="btn" id="cshide">' + (hidden ? "Unhide" : "Hide") + "</button>" +
+    '<button class="btn pri" id="csask">Ask Claude</button></div></div>';
+  openSheet(KIND[c.k] || "Card", body, w => {
+    w.querySelector("#csstar").onclick = () => { toggleStar(c.id); closeSheet(); render(); };
+    w.querySelector("#cshide").onclick = () => {
+      if (S.hide[c.id]) { delete S.hide[c.id]; toast("Card restored"); }
+      else { S.hide[c.id] = 1; toast("Card hidden"); }
+      S.t = Date.now(); save(); sync.meta(); closeSheet(); render();
+    };
+    w.querySelector("#csask").onclick = () => copyText(askPrompt([c], true), "Copied. Paste it into Claude.");
+  });
+}
+
+function renderSearchBody() {
+  const listEl = document.getElementById("sres"), metaEl = document.getElementById("smeta");
+  if (!listEl || !metaEl) return;
+  const matches = filterCards();
+  const shown = matches.slice(0, 60);
+  metaEl.innerHTML = '<span>' + matches.length + " card" + (matches.length === 1 ? "" : "s") + (matches.length > 60 ? " (showing 60)" : "") + "</span>" +
+    (matches.length && searchFlt !== "hide" ? '<button class="btn pri" id="sdrill">Drill ' + Math.min(matches.length, Math.max(S.set.len, 20)) + "</button>" : "");
+  listEl.innerHTML = shown.length
+    ? shown.map(c => '<button class="sitem" data-cid="' + esc(c.id) + '"><div class="chead">' + chip(c, false) + '<span class="src">' + esc(where(c)) + (S.star && S.star[c.id] ? '<span class="sstar">★</span>' : "") + '</span></div><div class="st">' + esc(cardPreviewTitle(c)) + "</div></button>").join("")
+    : '<div class="box empty"><b>No matching cards</b><span class="note">Try another keyword or filter.</span></div>';
+  const sd = document.getElementById("sdrill");
+  if (sd) sd.onclick = () => { round = customRound(matches.filter(c => !S.hide[c.id]), searchQ.trim() ? 'Search: "' + searchQ.trim() + '"' : "Filtered drill"); location.hash = "round"; };
+  listEl.querySelectorAll("[data-cid]").forEach(b => b.onclick = () => { const c = byId[b.dataset.cid]; if (c) openCardSheet(c); });
+}
+
 function viewSkim() {
+  const seg = '<div class="seg" role="tablist"><button type="button" class="' + (skimTab === "skim" ? "on" : "") + '" data-st="skim">Chapter Skim</button><button type="button" class="' + (skimTab === "search" ? "on" : "") + '" data-st="search">Search (' + deck.cards.length + ")</button></div>";
+  if (skimTab === "search") {
+    const starN = Object.keys(S.star || {}).length, hideN = Object.keys(S.hide || {}).length;
+    let h = '<div class="top"><h1>Search</h1></div>' + seg;
+    h += '<div class="sbar"><span class="si">' + icon("search") + '</span><input type="search" id="sq" value="' + esc(searchQ) + '" placeholder="Search formulas, terms, code, bugs…" aria-label="Search all cards">' +
+      (searchQ ? '<button class="sclr" id="sclr" aria-label="Clear search">' + icon("x") + "</button>" : "") + "</div>";
+    h += '<div class="chips" style="margin-top:4px">' + SEARCH_FILTERS.map(([k, lab]) => {
+      const cnt = k === "star" && starN ? " (" + starN + ")" : k === "hide" && hideN ? " (" + hideN + ")" : "";
+      return '<button class="chip' + (searchFlt === k ? " on" : "") + '" data-sf="' + k + '">' + lab + cnt + "</button>";
+    }).join("") + "</div>";
+    h += '<div class="smeta" id="smeta"></div><div class="slist" id="sres"></div>';
+    app.innerHTML = h;
+    app.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { skimTab = b.dataset.st; render(); });
+    app.querySelectorAll("[data-sf]").forEach(b => b.onclick = () => { searchFlt = b.dataset.sf; render(); });
+    const sq = document.getElementById("sq");
+    if (sq) sq.oninput = () => { searchQ = sq.value; clearTimeout(searchT); searchT = setTimeout(renderSearchBody, 110); };
+    const sclr = document.getElementById("sclr");
+    if (sclr) sclr.onclick = () => { searchQ = ""; render(); };
+    renderSearchBody();
+    return;
+  }
+
   const opts = [];
   for (const b of deck.books) for (const [n, t] of b.chapters) if ((S.sel[b.id] || []).indexOf(n) >= 0) opts.push([b.id, n, b.name + " " + n + ": " + t]);
-  if (!opts.length) { app.innerHTML = '<div class="top"><h1>Skim</h1></div><div class="box empty"><b>Nothing to skim yet</b><a href="#chapters">Choose your chapters</a></div>'; return; }
+  if (!opts.length) {
+    app.innerHTML = '<div class="top"><h1>Skim</h1></div>' + seg + '<div class="box empty"><b>Nothing to skim yet</b><a href="#chapters">Choose your chapters</a></div>';
+    app.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { skimTab = b.dataset.st; render(); });
+    return;
+  }
   const cur = S.skim && opts.find(o => o[0] + "|" + o[1] === S.skim) || opts[0];
   const cs = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && (c.k === "gist" || c.k === "word")), secs = [];
   for (const c of cs) { let s = secs[secs.length - 1]; if (!s || s.t !== c.t) secs.push(s = {t: c.t, s: c.s, gist: "", words: []}); if (c.k === "gist") s.gist = c.a; else s.words.push(c); }
   const ct = deck.books[bookIdx[cur[0]]].chapters.find(x => x[0] === cur[1]);
-  let h = '<div class="top"><h1>Skim</h1></div>' + pickBtn("sk", cur[1] + ". " + (ct ? ct[1] : ""), true, bookName[cur[0]]);
+  let h = '<div class="top"><h1>Skim</h1></div>' + seg + pickBtn("sk", cur[1] + ". " + (ct ? ct[1] : ""), true, bookName[cur[0]]);
   h += '<button class="btn pri wide" id="cq" style="margin:12px 0 16px">Quiz me on this chapter</button>';
   h += secs.map(s => '<div class="box sec"><h3>' + (s.s ? "<span>" + esc(s.s) + "</span>" : "") + esc(s.t) + '</h3><div class="md">' + md(s.gist || "") + "</div>" +
     (s.words.length ? '<div class="w">' + s.words.map(w => "<b>" + inline(w.f) + "</b> " + inline(w.a)).join(" · ") + "</div>" : "") + "</div>").join("");
   app.innerHTML = h;
+  app.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { skimTab = b.dataset.st; render(); });
   document.getElementById("sk").onclick = () => openPicker("Chapter", opts.map(o => { const t = deck.books[bookIdx[o[0]]].chapters.find(x => x[0] === o[1]); return [o[0] + "|" + o[1], o[1] + ". " + (t ? t[1] : ""), "", bookName[o[0]]]; }),
     cur[0] + "|" + cur[1], v => { S.skim = v; save(); render(); window.scrollTo(0, 0); });
   document.getElementById("cq").onclick = () => { round = chapterRound(cur[0], cur[1]); location.hash = "round"; };
@@ -860,42 +1164,54 @@ function viewSkim() {
 
 function reminderBox() {
   if (!AND) return "";
-  if (typeof AND.getReminder !== "function") return '<h2>Reminder</h2><div class="box"><p class="note" style="margin:0">Update the app to get daily reminders: it will offer the download when you next open it.</p></div>';
-  let r = {};
-  try { r = JSON.parse(AND.getReminder()); } catch (e) {}
-  let h = '<h2>Reminder</h2><div class="box"><div class="setrow"><label for="remon">' + icon("bell") + ' Daily reminder</label><span class="sw"><input type="checkbox" id="remon"' + (r.on ? " checked" : "") + '><i></i></span></div>';
-  h += '<div class="setrow"><label for="remt">Time</label>' + pickBtn("remt", timeLabel(r.h == null ? 20 : r.h, r.m || 0)) + "</div>";
-  if (r.on && r.allowed === false) h += '<p class="warn">Notifications are blocked for this app.</p>';
-  h += '<p class="note" style="margin:10px 0">Only sent when cards are waiting. On Poco and Xiaomi phones, also turn on <b>Autostart</b> and set <b>Battery saver</b> to <b>No restrictions</b> for Quick Revision, or the phone may block it.</p>';
-  h += '<div class="two"><button class="btn" id="remtest">Send a test</button><button class="btn" id="remset">App settings</button></div></div>';
+  let h = "";
+  if (typeof AND.getReminder !== "function") h += '<h2>Reminder</h2><div class="box"><p class="note" style="margin:0">Update the app to get daily reminders: it will offer the download when you next open it.</p></div>';
+  else {
+    let r = {};
+    try { r = JSON.parse(AND.getReminder()); } catch (e) {}
+    h += '<h2>Reminder</h2><div class="box"><div class="setrow"><label for="remon">' + icon("bell") + ' Daily reminder</label><span class="sw"><input type="checkbox" id="remon"' + (r.on ? " checked" : "") + '><i></i></span></div>';
+    h += '<div class="setrow"><label for="remt">Time</label>' + pickBtn("remt", timeLabel(r.h == null ? 20 : r.h, r.m || 0)) + "</div>";
+    if (r.on && r.allowed === false) h += '<p class="warn">Notifications are blocked for this app.</p>';
+    h += '<p class="note" style="margin:10px 0">Only sent when cards are waiting. On Poco and Xiaomi phones, also turn on <b>Autostart</b> and set <b>Battery saver</b> to <b>No restrictions</b> for Quick Revision, or the phone may block it.</p>';
+    h += '<div class="two"><button class="btn" id="remtest">Send a test</button><button class="btn" id="remset">App settings</button></div></div>';
+  }
+  if (typeof AND.checkUpdatesNow === "function") {
+    h += '<h2>App &amp; card updates</h2><div class="box"><p class="note" style="margin:0 0 12px">' + esc(AND.version()) + ' · checks GitHub automatically on open, or pull now.</p><button class="btn wide" id="chkupd">' + icon("refresh") + "Check for updates now</button></div>";
+  }
   return h;
 }
 const RET = [[0.85, "85% · lighter", "Fewer reviews, more forgetting"], [0.9, "90% · balanced", "Recommended"], [0.95, "95% · exam", "Many more reviews"]];
+const THEMES = [["system", "System"], ["light", "Light"], ["dark", "Dark"]];
 function viewChapters() {
   const hid = Object.keys(S.hide).length;
-  let h = '<div class="top"><h1>Chapters</h1></div>', books = '<h2>Finished chapters</h2><div class="box" style="padding-top:4px;padding-bottom:4px">';
+  let h = '<div class="top"><h1>Chapters</h1></div>';
+  let books = '<h2 style="margin-top:8px">Finished chapters</h2><div class="box" style="padding-top:4px;padding-bottom:4px">';
   for (const b of deck.books) {
     if (!b.count) continue;
     const s = S.sel[b.id] || [];
     books += '<details class="book"><summary>' + esc(b.name) + "<span>" + s.length + "/" + b.chapters.length + "</span></summary>";
+    books += '<div class="bkacts"><button type="button" data-ball="' + b.id + '">Select all</button><button type="button" data-bnone="' + b.id + '">Select none</button></div>';
     books += b.chapters.map(([n, t]) => {
       const st = chapterStats(b, n);
       return '<label class="ch"><input type="checkbox" data-b="' + b.id + '" data-c="' + n + '"' + (s.indexOf(n) >= 0 ? " checked" : "") + "><span>" + n + ". " + esc(t) + "</span><small>" + st.seen + "/" + st.total + "</small></label>";
     }).join("") + "</details>";
   }
   books += "</div>";
-  h += reminderBox().replace("<h2>Reminder</h2>", "");
+  h += books;
   h += '<h2>Settings</h2><div class="box" style="padding-top:2px;padding-bottom:2px">';
+  const curTheme = THEMES.find(o => o[0] === (S.set.theme || "system")) || THEMES[0];
+  h += '<div class="setrow"><label for="thm">Appearance</label>' + pickBtn("thm", curTheme[1]) + "</div>";
   h += '<div class="setrow"><label for="len">Cards per round</label>' + pickBtn("len", S.set.len + " cards") + "</div>";
   h += '<div class="setrow"><label for="pd">New cards a day</label>' + pickBtn("pd", S.set.perDay + " a day") + "</div>";
   h += '<div class="setrow"><label for="ret">Recall target</label>' + pickBtn("ret", RET.find(o => o[0] === S.set.ret)[1]) + "</div>";
   h += '<div class="setrow"><label for="tmr">Answer timer<small class="note" style="display:block;font-weight:500">Interview and notation cards</small></label>' + pickBtn("tmr", S.set.timer ? S.set.timer + " seconds" : "Off") + "</div>";
   h += '<div class="setrow"><label for="wrt">Write box open</label><span class="sw"><input type="checkbox" id="wrt"' + (S.set.write ? " checked" : "") + "><i></i></span></div>";
-  if (hid) h += '<div class="setrow"><label>' + hid + " hidden card" + (hid > 1 ? "s" : "") + '</label><button class="btn" id="unhide" style="min-height:42px">Unhide</button></div>';
+  h += '<div class="setrow"><label for="hap">Haptic feedback</label><span class="sw"><input type="checkbox" id="hap"' + (S.set.haptic !== false ? " checked" : "") + "><i></i></span></div>";
+  if (hid) h += '<div class="setrow"><label>' + hid + " hidden card" + (hid > 1 ? "s" : "") + '</label><div style="display:flex;gap:6px"><button class="btn" id="brwhid" style="min-height:40px;padding:6px 12px;font-size:14px">Browse</button><button class="btn" id="unhide" style="min-height:40px;padding:6px 12px;font-size:14px">Unhide all</button></div></div>';
   h += "</div>";
   h += '<h2>Card types</h2><div class="box" style="padding-top:2px;padding-bottom:2px">' + TYPES.map(t => '<div class="setrow"><label for="ty-' + t[0] + '">' + t[1] + '<small class="note" style="display:block;font-weight:500">' + t[2] +
     '</small></label><span class="sw"><input type="checkbox" id="ty-' + t[0] + '" data-ty="' + t[0] + '"' + (S.set.kinds[t[0]] !== 0 ? " checked" : "") + "><i></i></span></div>").join("") + "</div>";
-  h += books;
+  h += reminderBox();
   app.innerHTML = h;
   app.querySelectorAll("[data-ty]").forEach(x => x.onchange = () => { S.set.kinds[x.dataset.ty] = x.checked ? 1 : 0; S.t = Date.now(); save(); sync.meta(); });
   app.querySelectorAll("input[data-b]").forEach(x => x.onchange = () => {
@@ -904,13 +1220,31 @@ function viewChapters() {
     S.sel[b] = s.sort((p, q) => p - q); S.t = Date.now(); save(); sync.meta();
     x.closest("details").querySelector("summary span").textContent = s.length + "/" + deck.books[bookIdx[b]].chapters.length;
   });
+  app.querySelectorAll("[data-ball]").forEach(btn => btn.onclick = () => {
+    const bid = btn.dataset.ball, b = deck.books[bookIdx[bid]]; if (!b) return;
+    S.sel[bid] = b.chapters.map(x => x[0]); S.t = Date.now(); save(); sync.meta();
+    const det = btn.closest("details");
+    det.querySelectorAll("input[data-b]").forEach(i => { i.checked = true; });
+    det.querySelector("summary span").textContent = b.chapters.length + "/" + b.chapters.length;
+  });
+  app.querySelectorAll("[data-bnone]").forEach(btn => btn.onclick = () => {
+    const bid = btn.dataset.bnone, b = deck.books[bookIdx[bid]]; if (!b) return;
+    S.sel[bid] = []; S.t = Date.now(); save(); sync.meta();
+    const det = btn.closest("details");
+    det.querySelectorAll("input[data-b]").forEach(i => { i.checked = false; });
+    det.querySelector("summary span").textContent = "0/" + b.chapters.length;
+  });
   const setv = (id, f, prop) => { document.getElementById(id).onchange = e => { f(e.target[prop || "value"]); S.t = Date.now(); save(); sync.meta(); }; };
   setv("wrt", v => S.set.write = v, "checked");
+  setv("hap", v => S.set.haptic = v, "checked");
   const keep = () => { S.t = Date.now(); save(); sync.meta(); render(); };
+  document.getElementById("thm").onclick = () => openPicker("Appearance", THEMES.map(o => [o[0], o[1]]), S.set.theme || "system", v => { S.set.theme = v; applyTheme(); keep(); });
   document.getElementById("len").onclick = () => openPicker("Cards per round", [[5, "5 cards", "About two minutes"], [8, "8 cards"], [12, "12 cards", "About five minutes"], [16, "16 cards"], [20, "20 cards", "About ten minutes"]], S.set.len, v => { S.set.len = v; keep(); });
   document.getElementById("pd").onclick = () => openPicker("New cards a day", [[5, "5 a day", "Gentle"], [10, "10 a day"], [15, "15 a day"], [25, "25 a day", "Default"], [40, "40 a day"], [60, "60 a day", "Heavy: lots of reviews later"]], S.set.perDay, v => { S.set.perDay = v; keep(); });
   document.getElementById("tmr").onclick = () => openPicker("Answer timer", [[0, "Off"], [60, "60 seconds", "A crisp interview answer"], [90, "90 seconds", "Room for an example"]], S.set.timer || 0, v => { S.set.timer = v; keep(); });
   document.getElementById("ret").onclick = () => openPicker("Recall target", RET.map(o => [o[0], o[1], o[2]]), S.set.ret, v => { S.set.ret = v; keep(); });
+  const bh = document.getElementById("brwhid");
+  if (bh) bh.onclick = () => { skimTab = "search"; searchFlt = "hide"; searchQ = ""; location.hash = "skim"; };
   const uh = document.getElementById("unhide");
   if (uh) uh.onclick = () => { S.hide = {}; S.t = Date.now(); save(); sync.meta(); render(); };
   const ron = document.getElementById("remon");
@@ -925,6 +1259,8 @@ function viewChapters() {
     document.getElementById("remtest").onclick = () => { pushDue(); toast(AND.testReminder() ? "Sent. Check your notifications." : "Notifications are blocked. Open App settings."); };
     document.getElementById("remset").onclick = () => AND.openSettings();
   }
+  const chk = document.getElementById("chkupd");
+  if (chk) chk.onclick = () => AND.checkUpdatesNow();
 }
 window.onReminderChange = () => { if (location.hash === "#chapters") render(); };
 
@@ -975,6 +1311,24 @@ function fitMath() {
 if (document.fonts) document.fonts.ready.then(() => fitMath());
 window.addEventListener("resize", () => fitMath());
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+window.addEventListener("keydown", e => {
+  if (sheetOpen) { if (e.key === "Escape") closeSheet(); return; }
+  if (location.hash !== "#round" || !round || round.pos >= round.q.length) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const it = round.q[round.pos];
+  const needFu = it.shown && !it.fu && it.c.k === "interview" && splitFollow(it.c.a);
+  const k = e.key.toLowerCase();
+  if ((e.key === " " || e.key === "Enter") && !it.shown) { e.preventDefault(); it.conf = "sure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); }
+  else if (k === "u" && !it.shown) { e.preventDefault(); it.conf = "unsure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); }
+  else if ((e.key === " " || e.key === "Enter") && needFu) { e.preventDefault(); it.fu = 1; haptic(0); saveRound(); render(); }
+  else if (it.shown && !needFu && (k === "1" || k === "2" || k === "3" || k === "4")) { e.preventDefault(); grade(+k - 1); }
+  else if (k === "z" && round.undo && round.undo.pos === round.pos - 1) { e.preventDefault(); undoGrade(); }
+  else if (k === "s") { e.preventDefault(); toggleStar(it.c.id); render(); }
+  else if (k === "b") { e.preventDefault(); buryCurrent(); }
+  else if (k === "w" && !it.shown) { e.preventDefault(); it.write = !it.write; saveRound(); render(); if (it.write) { const t = document.getElementById("typed"); if (t) t.focus(); } }
+});
 
 // Sync through the person's Claude account when the page runs on claude.ai; this device's storage otherwise.
 const sync = {status: AND ? "Saved on this phone · " + AND.version() : "Saved in this browser", col: null, mt: null,
@@ -983,7 +1337,7 @@ const sync = {status: AND ? "Saved on this phone · " + AND.version() : "Saved i
   meta() {
     if (!this.col) return; clearTimeout(this.mt);
     this.mt = setTimeout(() => this.col.doc("meta").set({sel: JSON.stringify(S.sel), set: JSON.stringify(S.set), days: JSON.stringify(S.days), ds: JSON.stringify(S.ds),
-      hide: JSON.stringify(S.hide), nd: JSON.stringify(S.nd), t: S.t}).catch(() => {}), 1500);
+      hide: JSON.stringify(S.hide), star: JSON.stringify(S.star || {}), nd: JSON.stringify(S.nd), t: S.t}).catch(() => {}), 1500);
   }};
 async function startSync() {
   try {
@@ -1004,7 +1358,7 @@ async function startSync() {
       const m = remote.meta, rd = JSON.parse(m.days || "{}"), rds = JSON.parse(m.ds || "{}");
       for (const d in rd) S.days[d] = Math.max(S.days[d] || 0, rd[d]);
       for (const d in rds) if (!S.ds[d] || rds[d][0] + rds[d][2] + rds[d][4] > S.ds[d][0] + S.ds[d][2] + S.ds[d][4]) S.ds[d] = rds[d];
-      if ((m.t || 0) > S.t) { S.sel = JSON.parse(m.sel); S.set = Object.assign(S.set, JSON.parse(m.set)); S.hide = JSON.parse(m.hide || "{}"); S.t = m.t; }
+      if ((m.t || 0) > S.t) { S.sel = JSON.parse(m.sel); S.set = Object.assign(S.set, JSON.parse(m.set)); S.hide = JSON.parse(m.hide || "{}"); if (m.star) S.star = JSON.parse(m.star); S.t = m.t; applyTheme(); }
       const nd = JSON.parse(m.nd || "{}"); if (nd.d === S.nd.d) S.nd.n = Math.max(S.nd.n, nd.n || 0); else if (nd.d > S.nd.d) S.nd = nd;
     }
     save();
