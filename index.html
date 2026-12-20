@@ -832,14 +832,22 @@ function nodeCards(nodeId) {
   return deck.cards.filter(c => isGap(c) && c.nd === nodeId && !S.hide[c.id]).sort((a, b) => a.i - b.i);
 }
 function nodeProgress(nodeId) {
-  const cs = nodeCards(nodeId);
+  const cs = nodeCards(nodeId), t = today();
   const closed = cs.filter(isGraduated).length;
-  const started = cs.filter(c => !!S.cards[c.id]).length;
-  const due = cs.filter(c => { const st = S.cards[c.id]; return !st || st.due <= today() || !isGraduated(c); }).length;
-  return {total: cs.length, closed, started, due, done: cs.length > 0 && closed === cs.length};
+  const r1Done = cs.filter(c => gapHits(c.id) >= 1).length;
+  const steps = cs.reduce((a, c) => a + Math.min(2, gapHits(c.id)), 0);
+  const maxSteps = cs.length * 2;
+  const dueR2 = cs.filter(c => { const st = S.cards[c.id]; return st && gapHits(c.id) === 1 && st.due <= t; }).length;
+  const needR1 = cs.filter(c => gapHits(c.id) === 0).length;
+  return {total: cs.length, closed, r1Done, steps, maxSteps, dueR2, needR1, done: cs.length > 0 && closed === cs.length};
 }
 function nextSprintNode() {
   const nodes = (deck.sprint && deck.sprint.nodes) || [];
+  // 1. Any node with due Rung-2 Blank-Cell checks today comes first
+  for (const nd of nodes) if (nodeProgress(nd.id).dueR2 > 0) return nd;
+  // 2. Otherwise the first node with unfinished Rung-1 exercises
+  for (const nd of nodes) if (nodeProgress(nd.id).needR1 > 0) return nd;
+  // 3. Otherwise any ungraduated node
   for (const nd of nodes) if (!nodeProgress(nd.id).done) return nd;
   return nodes[0] || null;
 }
@@ -1497,12 +1505,13 @@ function ring(done, goal) {
     "<small>of " + goal + " today</small></span></b></div>";
 }
 
-function nodeRing(closed, total, done) {
-  const R = 19, C = 2 * Math.PI * R, f = total ? Math.min(1, closed / total) : 0;
-  const col = done ? "var(--easy)" : closed > 0 ? "var(--pri)" : "var(--mut)";
+function nodeRing(p) {
+  const R = 19, C = 2 * Math.PI * R, f = p.maxSteps ? Math.min(1, p.steps / p.maxSteps) : 0;
+  const pct = p.maxSteps ? Math.round(100 * p.steps / p.maxSteps) : 0;
+  const col = p.done ? "var(--easy)" : p.steps > 0 ? "var(--pri)" : "var(--mut)";
   return '<div class="nring"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="var(--surf2)" stroke-width="5"/>' +
     '<circle cx="23" cy="23" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (C * f) + " " + C + '"/></svg>' +
-    "<b>" + (done ? icon("check") : closed + "/" + total) + "</b></div>";
+    "<b>" + (p.done ? icon("check") : pct + "%") + "</b></div>";
 }
 function nodeMechanics(nodeId) {
   const cs = nodeCards(nodeId), tags = [];
@@ -1516,7 +1525,9 @@ function nodeMechanics(nodeId) {
 function viewToday() {
   const sp = deck.sprint || {title: "Ready for micrograd & D2L", subtitle: "One-thumb interactive training", nodes: []};
   const allGaps = allGapCards(), closedAll = allGaps.filter(isGraduated).length;
-  const pct = allGaps.length ? Math.round(100 * closedAll / allGaps.length) : 0;
+  const earnedSteps = allGaps.reduce((a, c) => a + Math.min(2, gapHits(c.id)), 0);
+  const maxSteps = allGaps.length * 2;
+  const pct = maxSteps ? Math.round(100 * earnedSteps / maxSteps) : 0;
   const nextNd = nextSprintNode();
   const nextProg = nextNd ? nodeProgress(nextNd.id) : null;
   const dueAll = plan(true).due.length;
@@ -1527,9 +1538,9 @@ function viewToday() {
     '</span><span class="streak">' + icon("flame") + streak() + "</span></div>";
   h += '<div class="sp-hero"><div><span class="sp-kicker">' + icon("bolt") + 'Sprint 1</span><h1 class="sp-title">' + esc(sp.title) + '</h1><p class="sp-sub">' + esc(sp.subtitle) + "</p></div>" + ring(done, dailyGoal) + "</div>";
   h += '<div class="sp-bar"><i style="width:' + pct + '%"></i></div>';
-  h += '<div class="sp-stat"><span>' + closedAll + " of " + allGaps.length + " skills mastered</span><span>" + pct + "%</span></div>";
+  h += '<div class="sp-stat"><span>' + earnedSteps + " / " + maxSteps + " rungs · " + closedAll + " of " + allGaps.length + " mastered</span><span>" + pct + "%</span></div>";
   const ctaLabel = nextNd && !nextProg.done
-    ? "Continue · " + nextNd.num + ". " + nextNd.title
+    ? (nextProg.dueR2 > 0 ? "Rung 2 Check · " : "Continue · ") + nextNd.num + ". " + nextNd.title
     : "Review Sprint (" + allGaps.length + " skills)";
   h += '<button class="btn go wide" id="spgo">' + icon("bolt") + esc(ctaLabel) + "</button></section>";
 
@@ -1544,11 +1555,15 @@ function viewToday() {
     const p = nodeProgress(nd.id);
     const isCur = nextNd && nextNd.id === nd.id && !p.done;
     const tags = nodeMechanics(nd.id);
+    const pill = isCur ? '<span class="npill">' + (p.dueR2 > 0 ? "Rung 2" : "Next") + "</span>"
+      : p.done ? '<span class="npill">Done</span>'
+      : p.r1Done === p.total ? '<span class="npill" style="background:var(--soft);color:var(--pri)">R1 ✓</span>'
+      : '<span class="nchev">' + icon("next") + "</span>";
     h += '<button type="button" class="node' + (isCur ? " cur" : p.done ? " done" : "") + '" data-nd="' + esc(nd.id) + '">' +
-      nodeRing(p.closed, p.total, p.done) +
+      nodeRing(p) +
       '<div class="ninfo"><b>' + nd.num + ". " + esc(nd.title) + "</b><span>" + esc(nd.sub) + "</span>" +
       '<div class="ntags">' + tags.map(t => "<i>" + esc(t) + "</i>").join("") + "</div></div>" +
-      (isCur ? '<span class="npill">Next</span>' : p.done ? '<span class="npill">Done</span>' : '<span class="nchev">' + icon("next") + "</span>") +
+      pill +
       "</button>";
   }
   h += "</div>";
