@@ -236,8 +236,8 @@ textarea.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
 .resume .btn{min-height:42px;padding:8px 14px;font-size:14px;border-radius:12px}
 .starb{margin:10px 0 0;justify-content:center;gap:8px;background:var(--surf);box-shadow:var(--sh);color:var(--ink)}
 .starb svg{width:18px;height:18px;color:var(--shaky);fill:currentColor}.starb span{background:var(--shaky);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surf2);padding:4px;border-radius:16px;margin-bottom:14px}
-.seg button{min-height:42px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:14px;color:var(--mut);padding:0 4px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--surf2);padding:4px;border-radius:16px;margin-bottom:14px}
+.seg button{min-height:40px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:13px;color:var(--mut);padding:0 2px}
 .seg button.on{background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
 /* Rich Skim: chapter intro, math-steps derivations, worked examples */
 .chintro{margin-bottom:12px}
@@ -363,6 +363,74 @@ textarea.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
 .r2chk ul{margin:6px 0 0;padding-left:0;list-style:none}
 .r2chk li{display:flex;gap:7px;align-items:flex-start;margin:4px 0}
 .r2chk .ri-ok{color:var(--easy);font-weight:800}.r2chk .ri-bad{color:var(--miss);font-weight:800}.r2chk .ri-miss{color:var(--shaky);font-weight:800}
+/* Sprint Path Home + Tap-the-Bug + Parsons Code Assembly + Auto-FSRS */
+.sband{margin:0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:max(18px,env(safe-area-inset-top)) 20px 22px;background:radial-gradient(120% 120% at 90% 0%,light-dark(#4e78ff,#3b5ef5) 0%,var(--pri) 42%,var(--pri2) 100%);color:#fff;border-radius:0 0 30px 30px;box-shadow:0 10px 28px rgba(29,61,184,.22)}
+.sp-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px;margin:10px 0 6px}
+.sp-title{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0}
+.sp-sub{font-size:14px;opacity:.88;margin:5px 0 0;line-height:1.35}
+.sp-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:10px 0 14px}
+.sp-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:10px 0 6px}
+.sp-bar i{display:block;height:100%;border-radius:99px;background:#fff;transition:width .35s}
+.sp-stat{display:flex;justify-content:space-between;font-size:13px;font-weight:700;opacity:.92;margin-bottom:14px}
+.sband .btn.go{background:#fff;color:var(--pri2);font-size:16.5px;min-height:54px;border-radius:18px;box-shadow:0 6px 18px rgba(10,20,60,.18)}
+.path{position:relative;display:grid;gap:12px;margin:14px 0 0}
+.path::before{content:"";position:absolute;left:37px;top:28px;bottom:28px;width:3px;background:var(--line);border-radius:3px;z-index:0}
+.node{position:relative;z-index:1;width:100%;text-align:left;background:var(--surf);border:2px solid transparent;border-radius:22px;padding:14px 14px;box-shadow:var(--sh);display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:13px;transition:transform .12s,border-color .15s}
+.node:active{transform:scale(.985)}
+.node.cur{border-color:var(--pri);box-shadow:0 4px 20px color-mix(in srgb,var(--pri) 16%,transparent)}
+.node.done{border-color:color-mix(in srgb,var(--easy) 35%,transparent)}
+.nring{position:relative;width:46px;height:46px;flex:none}
+.nring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.nring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink)}
+.node.done .nring b{color:var(--easy)}
+.node.cur .nring b{color:var(--pri)}
+.ninfo b{display:block;font-size:16px;font-weight:800;line-height:1.25;color:var(--ink)}
+.ninfo span{display:block;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.35}
+.ntags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.ntags i{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;background:var(--surf2);color:var(--mut)}
+.node.cur .ntags i{background:var(--soft);color:var(--pri)}
+.npill{font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--pri);color:#fff;white-space:nowrap}
+.node.done .npill{background:color-mix(in srgb,var(--easy) 14%,transparent);color:var(--easy)}
+.nchev{color:var(--mut)}
+.fsrs-strip{margin:18px 0 0;background:var(--surf);border-radius:20px;padding:14px 16px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fsrs-strip b{display:block;font-size:15px}
+.fsrs-strip span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.fsrs-strip .btn{min-height:42px;padding:8px 14px;font-size:14px;border-radius:13px;flex:none}
+/* Tap-the-Bug */
+.bugbox{margin-top:12px;background:var(--code);border-radius:16px;padding:8px;border:1.5px solid var(--line);display:grid;gap:4px}
+.bline{width:100%;text-align:left;border:1.5px solid transparent;border-radius:11px;background:transparent;padding:7px 9px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:baseline;font:500 13px/1.45 "JetBrains Mono",ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word;transition:background .12s,border-color .12s}
+.bline:not(:disabled):active{transform:scale(.99);background:var(--soft)}
+.bline .ln{color:var(--mut);font-size:11.5px;font-weight:700;text-align:right;user-select:none}
+.bline.wrong{background:color-mix(in srgb,var(--miss) 13%,transparent);border-color:var(--miss)}
+.bline.found{background:color-mix(in srgb,var(--easy) 15%,transparent);border-color:var(--easy);font-weight:700}
+.bline.blank{padding:2px 9px;pointer-events:none;opacity:.4}
+.bopts{display:grid;gap:8px;margin-top:12px}
+.bq{font-size:15px;font-weight:700;margin:12px 0 2px;color:var(--ink)}
+.bopt{width:100%;text-align:left;background:var(--surf2);border:2px solid transparent;border-radius:15px;padding:12px 14px;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.bopt:active{transform:scale(.99)}
+.bopt.ok{border-color:var(--easy);background:color-mix(in srgb,var(--easy) 14%,var(--surf))}
+.bopt.bad{border-color:var(--miss);background:color-mix(in srgb,var(--miss) 12%,var(--surf))}
+/* Parsons Code Assembly */
+.pzone{margin-top:12px;background:var(--code);border:2px dashed var(--line);border-radius:16px;padding:10px;min-height:84px;display:grid;gap:6px}
+.pzone.has{border-style:solid;border-color:color-mix(in srgb,var(--pri) 35%,var(--line))}
+.pempty{text-align:center;color:var(--mut);font-size:13.5px;font-weight:600;padding:18px 8px}
+.pline{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:11px;background:var(--surf);padding:8px 10px;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:baseline;font:600 12.8px/1.45 "JetBrains Mono",ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.pline .ln{color:var(--mut);font-size:11.5px;font-weight:800}
+.pline .px{color:var(--mut);font-size:13px;font-weight:800}
+.pline.ok{border-color:var(--easy);background:color-mix(in srgb,var(--easy) 14%,var(--surf))}
+.pline.bad{border-color:var(--miss);background:color-mix(in srgb,var(--miss) 13%,var(--surf))}
+.pbank{display:grid;gap:7px;margin-top:12px}
+.ptile{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--surf);box-shadow:0 2px 0 var(--line);padding:9px 12px;font:600 12.8px/1.45 "JetBrains Mono",ui-monospace,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.ptile:active{transform:translateY(1px);box-shadow:none}
+.ptile.used{display:none}
+/* Auto-FSRS Dock */
+.autodock{max-width:560px;margin:0 auto;display:grid;gap:8px}
+.autobtn{min-height:56px;border-radius:17px;border:0;font-weight:800;font-size:16px;color:#fff;background:var(--pri);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(14,21,48,.14)}
+.autobtn.g0{background:var(--miss)}.autobtn.g1{background:var(--shaky)}.autobtn.g2{background:var(--easy)}.autobtn.g3{background:var(--pri)}
+.autobtn small{font-weight:700;font-size:13px;opacity:.9}
+.ovr{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mut);font-weight:700}
+.ovr button{border:0;background:var(--surf2);color:var(--ink);font-size:12px;font-weight:700;padding:5px 10px;border-radius:10px}
+.ovr button.on{background:var(--soft);color:var(--pri)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -414,7 +482,7 @@ const IC = {
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>'};
 const icon = (n, cls) => '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>";
-const TABS = [["", "Today", "home"], ["skim", "Skim", "book"], ["progress", "Progress", "chart"], ["chapters", "Chapters", "list"]];
+const TABS = [["", "Train", "bolt"], ["skim", "Library", "book"], ["progress", "Progress", "chart"], ["chapters", "Settings", "list"]];
 document.getElementById("tabs").innerHTML = TABS.map(t => '<a href="#' + t[0] + '" data-v="' + t[0] + '"><span class="p">' + icon(t[2]) + "</span>" + t[1] + "</a>").join("");
 
 // FSRS-5 with its published default parameters (open-spaced-repetition, "The Algorithm").
@@ -529,9 +597,9 @@ function saveRound() {
     const snap = {
       d: today(), pos: round.pos, res: round.res, conf: round.conf,
       missed: round.missed.map(c => c.id),
-      label: round.label || (round.gap ? "Session gaps" : round.weak ? "Weak drill" : round.star ? "Starred drill" : round.chapter ? "Chapter quiz" : "Study round"),
-      weak: !!round.weak, chapter: !!round.chapter, star: !!round.star, gap: !!round.gap, gapSkill: round.gapSkill || "",
-      q: round.q.map(x => ({id: x.c.id, rev: x.rev, conf: x.conf, typed: x.typed, shown: x.shown, tries: x.tries, write: x.write, code: x.code, fu: x.fu, hinted: !!x.hinted, rung: x.rung || 0, bank: x.bank || null, picks: x.picks || null, slot: x.slot || 0, r1res: x.r1res || null, r2res: x.r2res || null}))
+      label: round.label || (round.node ? "Sprint workout" : round.gap ? "Session gaps" : round.weak ? "Weak drill" : round.star ? "Starred drill" : round.chapter ? "Chapter quiz" : "Study round"),
+      weak: !!round.weak, chapter: !!round.chapter, star: !!round.star, gap: !!round.gap, gapSkill: round.gapSkill || "", node: round.node || "",
+      q: round.q.map(x => ({id: x.c.id, rev: x.rev, conf: x.conf, typed: x.typed, shown: x.shown, tries: x.tries, write: x.write, code: x.code, fu: x.fu, hinted: !!x.hinted, rung: x.rung || 0, imode: x.imode || "", mistakes: x.mistakes || 0, autoG: x.autoG == null ? null : x.autoG, bank: x.bank || null, picks: x.picks || null, slot: x.slot || 0, r1res: x.r1res || null, r2res: x.r2res || null, bugStep: x.bugStep || 0, bugWrong: x.bugWrong || [], bugClue: x.bugClue || "", bugOpts: x.bugOpts || null, bugPick: x.bugPick == null ? -1 : x.bugPick, pbank: x.pbank || null, ppicks: x.ppicks || null, pres: x.pres || null}))
     };
     localStorage.setItem(ROUND_KEY, JSON.stringify(snap));
   } catch (e) {}
@@ -544,11 +612,11 @@ function loadSavedRound() {
     const q = [];
     for (const x of snap.q) {
       const c = byId[x.id]; if (!c) continue;
-      q.push({c, rev: !!x.rev, conf: x.conf || null, typed: x.typed || "", shown: !!x.shown, tries: x.tries || 0, write: !!x.write, code: !!x.code, t0: 0, fu: x.fu || 0, hinted: !!x.hinted, rung: x.rung || 0, bank: x.bank || null, picks: x.picks || null, slot: x.slot || 0, r1res: x.r1res || null, r2res: x.r2res || null});
+      q.push({c, rev: !!x.rev, conf: x.conf || null, typed: x.typed || "", shown: !!x.shown, tries: x.tries || 0, write: !!x.write, code: !!x.code, t0: 0, fu: x.fu || 0, hinted: !!x.hinted, rung: x.rung || 0, imode: x.imode || "", mistakes: x.mistakes || 0, autoG: x.autoG == null ? null : x.autoG, bank: x.bank || null, picks: x.picks || null, slot: x.slot || 0, r1res: x.r1res || null, r2res: x.r2res || null, bugStep: x.bugStep || 0, bugWrong: x.bugWrong || [], bugClue: x.bugClue || "", bugOpts: x.bugOpts || null, bugPick: x.bugPick == null ? -1 : x.bugPick, pbank: x.pbank || null, ppicks: x.ppicks || null, pres: x.pres || null});
     }
     if (snap.pos >= q.length) return null;
     return {q, pos: snap.pos, res: snap.res || [], missed: (snap.missed || []).map(id => byId[id]).filter(Boolean), conf: snap.conf || [],
-            weak: !!snap.weak, chapter: !!snap.chapter, star: !!snap.star, gap: !!snap.gap, gapSkill: snap.gapSkill || "", label: snap.label || "Study round"};
+            weak: !!snap.weak, chapter: !!snap.chapter, star: !!snap.star, gap: !!snap.gap, gapSkill: snap.gapSkill || "", node: snap.node || "", label: snap.label || "Study round"};
   } catch (e) { return null; }
 }
 
@@ -688,14 +756,33 @@ function initR1(c) {
   const picks = (c.r1.ans || []).map(() => -1);
   return {bank, picks, slot: 0};
 }
+function initBug(c) {
+  if (!c || !c.bug) return {bugStep: 0, bugWrong: [], bugClue: "", bugOpts: null, bugPick: -1};
+  return {bugStep: 0, bugWrong: [], bugClue: "", bugOpts: shuffle((c.bug.opts || []).slice()), bugPick: -1};
+}
+function initParsons(c) {
+  if (!c || !c.parsons) return {pbank: null, ppicks: null, pres: null};
+  const pbank = shuffle((c.parsons.lines || []).concat(c.parsons.dist || []));
+  return {pbank, ppicks: [], pres: null};
+}
+function primaryTapMode(c) {
+  if (c.bug) return "bug";
+  if (c.parsons) return "parsons";
+  if (c.r1) return "r1";
+  return "";
+}
 function item(c) {
   const st = S.cards[c.id];
   const code = (c.k === "work" && (c.t === "Code" || c.t === "Implement")) || (c.k === "reinforce" && (c.t === "Code" || c.t === "Formula" || c.t === "Debug"));
   const hits = gapHits(c.id);
-  const rung = isGap(c) ? (hits === 0 && c.r1 ? 1 : hits >= 2 ? 3 : 2) : 0;
-  const r1state = rung === 1 ? initR1(c) : {bank: null, picks: null, slot: 0};
-  const autoWrite = rung === 1 ? false : (S.set.write || code || c.k === "reinforce");
-  return {c, rev: c.k === "word" && st && st.n >= 2 && Math.random() < 0.5, conf: null, typed: "", shown: false, tries: 0, write: autoWrite, code, t0: 0, fu: 0, hinted: false, rung, bank: r1state.bank, picks: r1state.picks, slot: r1state.slot, r1res: null, r2res: null};
+  const tapM = isGap(c) ? primaryTapMode(c) : "";
+  const imode = isGap(c) ? (hits === 0 && tapM ? tapM : (c.r2 ? "r2" : tapM)) : "";
+  const rung = isGap(c) ? (imode === "r2" ? (hits >= 2 ? 3 : 2) : 1) : 0;
+  const r1s = imode === "r1" ? initR1(c) : {bank: null, picks: null, slot: 0};
+  const bugs = imode === "bug" ? initBug(c) : {bugStep: 0, bugWrong: [], bugClue: "", bugOpts: null, bugPick: -1};
+  const pars = imode === "parsons" ? initParsons(c) : {pbank: null, ppicks: null, pres: null};
+  const autoWrite = imode === "r2" ? true : (imode ? false : (S.set.write || code));
+  return Object.assign({c, rev: c.k === "word" && st && st.n >= 2 && Math.random() < 0.5, conf: null, typed: "", shown: false, tries: 0, write: autoWrite, code, t0: 0, fu: 0, hinted: false, rung, imode, mistakes: 0, autoG: null, r1res: null, r2res: null}, r1s, bugs, pars);
 }
 function buildRound(len) {
   const {due, fresh} = plan(), out = [], cap = S.focus === "q" ? 99 : 3;
@@ -740,6 +827,33 @@ function gapRound(skill) {
   const active = gapCards(skill);
   const src = active.length ? active : allGapCards().filter(c => !isBuried(c.id) && (!skill || c.sk === skill));
   return {q: src.slice(0, Math.max(S.set.len, 12)).map(item), pos: 0, res: [], missed: [], conf: [], gap: true, gapSkill: skill || "", label: skill ? "Gaps · " + skill : "Session gaps"};
+}
+function nodeCards(nodeId) {
+  return deck.cards.filter(c => isGap(c) && c.nd === nodeId && !S.hide[c.id]).sort((a, b) => a.i - b.i);
+}
+function nodeProgress(nodeId) {
+  const cs = nodeCards(nodeId);
+  const closed = cs.filter(isGraduated).length;
+  const started = cs.filter(c => !!S.cards[c.id]).length;
+  const due = cs.filter(c => { const st = S.cards[c.id]; return !st || st.due <= today() || !isGraduated(c); }).length;
+  return {total: cs.length, closed, started, due, done: cs.length > 0 && closed === cs.length};
+}
+function nextSprintNode() {
+  const nodes = (deck.sprint && deck.sprint.nodes) || [];
+  for (const nd of nodes) if (!nodeProgress(nd.id).done) return nd;
+  return nodes[0] || null;
+}
+function nodeRound(nodeId) {
+  const nd = ((deck.sprint && deck.sprint.nodes) || []).find(n => n.id === nodeId);
+  const cs = nodeCards(nodeId);
+  const active = cs.filter(c => !isGraduated(c));
+  const src = active.length ? active : cs;
+  return {q: src.map(item), pos: 0, res: [], missed: [], conf: [], gap: true, node: nodeId, label: nd ? nd.num + ". " + nd.title : "Sprint workout"};
+}
+function sprintWorkoutRound() {
+  const nd = nextSprintNode();
+  if (nd) return nodeRound(nd.id);
+  return gapRound("");
 }
 // Weak drill: job, gap and notation cards you graded Missed or Shaky last time, or that keep slipping.
 function weakCards() {
@@ -854,13 +968,109 @@ const ASKR = {Code: "Type the working Python from a blank box before checking.",
   Debug: "Predict the output or bug, why it happens, and the fix.", Concept: "Explain the mechanism in your own words first."};
 const QKEYS_PY = [["4sp", "    "], ["def", "def "], ["for", "for "], ["in", " in "], ["!=", " != "], ["[]", "[]"], ["{}", "{}"], ["yield", "yield "], ["raise", "raise "], ["self.", "self."]];
 const QKEYS_MATH = [["@", " @ "], [".T", ".T"], ["(32, 64)", "(32, 64)"], ["(10, 64)", "(10, 64)"], ["-log(", "-log("], ["np.max(x)", "np.max(x)"], ["exp(", "np.exp("], ["1/sqrt(d_k)", "1/sqrt(d_k)"], ["c^2", "c^2"]];
+const IMODE_LABEL = {bug: "Tap the Bug", parsons: "Assemble Code", r1: "Fill the Trap", r2: "Blank Cell"};
 function rungBar(it, open) {
   const c = it.c;
   if (!isGap(c)) return "";
-  const cls = it.rung === 1 ? "" : it.rung === 3 ? " r3" : " r2";
-  const lbl = it.rung === 1 ? "Rung 1 · Guided Fill" : it.rung === 3 ? "Graduated · Cold Recall" : "Rung 2 · Blank Cell";
-  const sw = !open && c.r1 ? '<button type="button" class="rungsw" id="rungsw">' + (it.rung === 1 ? "Try blank cell →" : "← Back to fill") + "</button>" : "";
+  const isR2 = it.imode === "r2";
+  const cls = isR2 ? (gapHits(c.id) >= 2 ? " r3" : " r2") : "";
+  const lbl = isR2 ? (gapHits(c.id) >= 2 ? "Graduated · Blank Cell" : "Rung 2 · Blank Cell") : ("Rung 1 · " + (IMODE_LABEL[it.imode] || "Interactive"));
+  const tapM = primaryTapMode(c);
+  const sw = !open && tapM && c.r2
+    ? '<button type="button" class="rungsw" id="rungsw">' + (isR2 ? "← Switch to " + IMODE_LABEL[tapM] : "Try Blank Cell →") + "</button>"
+    : "";
   return '<div class="rungbar"><span class="rungtag' + cls + '">' + lbl + "</span>" + sw + "</div>";
+}
+function renderBug(it, open) {
+  const bg = it.c.bug;
+  if (!bg) return "";
+  if (!it.bugOpts) Object.assign(it, initBug(it.c));
+  const wrongSet = new Set(it.bugWrong || []);
+  let h = '<div class="bugbox">';
+  bg.lines.forEach((ln, idx) => {
+    const empty = !ln.trim();
+    const cls = empty ? " blank" : (it.bugStep >= 1 && idx === bg.bad) ? " found" : wrongSet.has(idx) ? " wrong" : "";
+    const dis = empty || open || it.bugStep >= 1;
+    h += '<button type="button" class="bline' + cls + '" data-bl="' + idx + '"' + (dis ? " disabled" : "") + '><span class="ln">' + (idx + 1) + "</span><span>" + (empty ? " " : hlCode(ln)) + "</span></button>";
+  });
+  h += "</div>";
+  if (it.bugStep === 0 && !open) {
+    h += it.bugClue
+      ? '<div class="fb bad"><b>Not that line — look closer:</b> ' + inline(it.bugClue) + "</div>"
+      : '<p class="ask" style="margin-top:10px">Tap the exact line that causes the bug.</p>';
+  }
+  if (it.bugStep >= 1) {
+    if (!open) h += '<div class="fb ok"><b>Line ' + (bg.bad + 1) + " spotted!</b> Now pick why it breaks:</div>";
+    h += '<div class="bq">' + inline(bg.q) + '</div><div class="bopts">';
+    it.bugOpts.forEach(([txt, isOk, why], oi) => {
+      const picked = it.bugPick === oi;
+      const cls = (open && isOk) || (picked && isOk) ? " ok" : (picked && !isOk) ? " bad" : "";
+      h += '<button type="button" class="bopt' + cls + '" data-bo="' + oi + '"' + (open ? " disabled" : "") + ">" + inline(txt) + "</button>";
+    });
+    h += "</div>";
+    if (it.bugPick >= 0 && !open && it.bugOpts[it.bugPick] && !it.bugOpts[it.bugPick][1]) {
+      h += '<div class="fb bad"><b>Not quite:</b> ' + inline(it.bugOpts[it.bugPick][2]) + "</div>";
+    }
+  }
+  return h;
+}
+function renderParsons(it, open) {
+  const ps = it.c.parsons;
+  if (!ps) return "";
+  if (!it.pbank) Object.assign(it, initParsons(it.c));
+  const picks = it.ppicks || [];
+  let h = '<div class="pzone' + (picks.length ? " has" : "") + '">';
+  if (!picks.length) {
+    h += '<div class="pempty">Tap lines below in the right order (' + ps.lines.length + " lines needed · watch for trap lines!)</div>";
+  } else {
+    picks.forEach((bi, pos) => {
+      const cls = it.pres ? (it.pres.ok[pos] ? " ok" : " bad") : "";
+      h += '<button type="button" class="pline' + cls + '" data-pp="' + pos + '"' + (open ? " disabled" : "") + '><span class="ln">' + (pos + 1) + "</span><span>" + hlCode(it.pbank[bi]) + '</span><span class="px">' + (open ? "" : "×") + "</span></button>";
+    });
+  }
+  h += "</div>";
+  if (!open) {
+    const used = new Set(picks);
+    h += '<div class="pbank">' + it.pbank.map((ln, bi) =>
+      '<button type="button" class="ptile' + (used.has(bi) ? " used" : "") + '" data-pt="' + bi + '">' + hlCode(ln) + "</button>"
+    ).join("") + "</div>";
+  }
+  if (it.pres) {
+    if (it.pres.allOk) {
+      h += '<div class="fb ok"><b>Clean code assembled!</b>' + (it.mistakes === 0 ? " Nailed on try 1." : " Fixed cleanly.") + "</div>";
+    } else {
+      h += '<div class="fb bad"><b>' + esc(it.pres.head) + "</b>" +
+        (it.pres.notes.length ? "<ul>" + it.pres.notes.map(n => "<li>" + inline(n) + "</li>").join("") + "</ul>" : "") + "</div>";
+    }
+  }
+  return h;
+}
+function checkParsons(it) {
+  const ps = it.c.parsons, picks = it.ppicks || [];
+  const ok = [], notes = [], seen = new Set();
+  let wrong = 0;
+  for (let i = 0; i < picks.length; i++) {
+    const ln = it.pbank[picks[i]];
+    const good = i < ps.lines.length && ln === ps.lines[i];
+    ok.push(good);
+    if (!good) {
+      wrong++;
+      const msg = (ps.why && ps.why[ln]) || (ps.lines.indexOf(ln) >= 0 ? "Line " + (i + 1) + " is right code in the wrong position." : "Line " + (i + 1) + " is a trap distractor.");
+      if (!seen.has(msg)) { seen.add(msg); notes.push(msg); }
+    }
+  }
+  const missing = Math.max(0, ps.lines.length - picks.length);
+  const allOk = wrong === 0 && missing === 0 && picks.length === ps.lines.length;
+  const head = missing ? "Need " + ps.lines.length + " lines (" + missing + " more to place)" : wrong + " line" + (wrong === 1 ? "" : "s") + " off — fix the coral lines";
+  it.pres = {ok, wrong, allOk, notes, head};
+  if (allOk) {
+    it.autoG = it.mistakes === 0 ? 2 : 1;
+    it.conf = it.mistakes === 0 ? "sure" : "unsure";
+    it.shown = true; haptic(1);
+  } else {
+    it.mistakes = (it.mistakes || 0) + 1;
+    haptic(2);
+  }
 }
 function renderR1(it, open) {
   const r1 = it.c.r1;
@@ -909,8 +1119,8 @@ function checkR1(it) {
     }
   }
   it.r1res = {ok, wrong, allOk: wrong === 0, notes};
-  if (wrong === 0) { it.conf = "sure"; it.shown = true; haptic(1); }
-  else haptic(2);
+  if (wrong === 0) { it.autoG = (it.mistakes || 0) === 0 ? 2 : 1; it.conf = it.mistakes === 0 ? "sure" : "unsure"; it.shown = true; haptic(1); }
+  else { it.mistakes = (it.mistakes || 0) + 1; haptic(2); }
 }
 function runR2Check(c, typed) {
   const txt = String(typed || "");
@@ -957,14 +1167,18 @@ function cardFace(it, open) {
     if (!it.t0) it.t0 = Date.now();
     h += '<div class="timer" aria-hidden="true"><i style="animation-duration:' + S.set.timer + "s;animation-delay:-" + ((Date.now() - it.t0) / 1000).toFixed(1) + 's"></i></div>';
   }
-  if (it.rung === 1 && c.r1) {
+  if (it.imode === "bug" && c.bug) {
+    h += renderBug(it, open);
+  } else if (it.imode === "parsons" && c.parsons) {
+    h += renderParsons(it, open);
+  } else if (it.imode === "r1" && c.r1) {
     h += renderR1(it, open);
   }
   if (!open && c.h) {
     h += '<div class="nudgewrap"><button type="button" class="nudgebtn" id="nudgebtn">' + icon("bulb") + (it.hinted ? "Hide nudge" : "Need a nudge?") + "</button>" +
       (it.hinted ? '<div class="nudgebox"><b>Nudge:</b>' + inline(c.h) + "</div>" : "") + "</div>";
   }
-  if (!open && it.write && it.rung !== 1) {
+  if (!open && it.write && (!it.imode || it.imode === "r2")) {
     if (it.code) h += renderQuickKeys(c);
     const ph = c.k === "reinforce" && c.t === "Formula" ? "Write the shapes / formula from scratch" : it.code ? "Type your Python code from scratch" : "Write your answer before checking";
     h += '<textarea id="typed" class="' + (it.code ? "mono" : "") + '" placeholder="' + ph + '" aria-label="Your answer" spellcheck="false" autocapitalize="off">' + esc(it.typed) + "</textarea>";
@@ -1002,10 +1216,17 @@ function viewRound() {
     (round.undo && round.undo.pos === round.pos - 1 ? '<button id="undo">' + icon("undo") + "Undo</button>" : "") +
     '<button id="star" class="star' + (starred ? " on" : "") + '">' + icon("star") + (starred ? "Starred" : "Star") + "</button>" +
     '<button id="later">' + icon("clock") + "Later</button>" +
-    (it.shown || it.rung === 1 ? "" : '<button id="wr" class="' + (it.write ? "on" : "") + '">' + icon("pen") + "Write</button>") +
+    (it.shown || (it.imode && it.imode !== "r2") ? "" : '<button id="wr" class="' + (it.write ? "on" : "") + '">' + icon("pen") + "Write</button>") +
     '<button id="ask">' + icon("chat") + 'Ask</button><button id="hide">' + icon("hide") + "Hide</button></div>";
   if (needFu) {
     h += '<div class="dock"><div class="in one"><button class="btn pri" id="fu">Show the follow-up answer</button></div></div>';
+  } else if (it.shown && it.autoG != null && isGap(it.c)) {
+    const ag = it.autoG, d = gap(today(), schedule(st, ag, true).due);
+    const lbl = ag === 2 ? "Continue · Solid" : ag === 1 ? "Continue · Shaky" : ag === 3 ? "Continue · Easy" : "Got it · Try again soon";
+    const sub = ag === 0 ? "re-queued" : ivText(d);
+    const note = !isGraduated(it.c) && ag >= 2 ? (gapHits(it.c.id) === 1 ? "Graduates this skill to FSRS!" : "1/2 hits · upgrades to Blank Cell next") : "Auto-graded from your attempt";
+    h += '<div class="dock"><p class="hint">' + note + '</p><div class="autodock"><button class="autobtn g' + ag + '" data-g="' + ag + '">' + lbl + " <small>(" + sub + ')</small></button>' +
+      '<div class="ovr"><span>Override:</span>' + GRADES.map((g, i) => '<button type="button" class="' + (i === ag ? "on" : "") + '" data-g="' + i + '">' + g[0] + "</button>").join("") + "</div></div></div>";
   } else if (it.shown) {
     const gapHint = isGap(it.c) && !isGraduated(it.c)
       ? (gapHits(it.c.id) === 1 ? "1 more Solid/Easy graduates this gap to normal FSRS" : "Needs 2 Solid/Easy hits in a row to graduate")
@@ -1015,14 +1236,23 @@ function viewRound() {
         const d = gap(today(), schedule(st, i, isGap(it.c)).due);
         return '<button class="g ' + g[1] + '" data-g="' + i + '">' + g[0] + "<small>" + (i === 0 ? "again" : ivText(d)) + "</small></button>";
       }).join("") + "</div></div>";
-  } else if (it.rung === 1 && it.c.r1) {
+  } else if (it.imode === "bug" && it.c.bug) {
+    h += '<div class="dock"><div class="in one"><button class="btn cf" id="bugrev">Show answer</button></div></div>';
+  } else if (it.imode === "parsons" && it.c.parsons) {
+    const ready = it.ppicks && it.ppicks.length >= it.c.parsons.lines.length;
+    if (it.pres && !it.pres.allOk) {
+      h += '<div class="dock"><div class="in duo"><button class="btn cf" id="prev">Show answer</button><button class="btn pri cf" id="pfix">Fix wrong lines</button></div></div>';
+    } else {
+      h += '<div class="dock"><div class="in duo"><button class="btn cf" id="pclr">Clear</button><button class="btn pri cf" id="pchk">' + (ready ? "Check code" : "Show answer") + "</button></div></div>";
+    }
+  } else if (it.imode === "r1" && it.c.r1) {
     const allFilled = it.picks && it.picks.every(x => x >= 0);
     if (it.r1res && !it.r1res.allOk) {
       h += '<div class="dock"><div class="in duo"><button class="btn cf" id="r1rev">Show answer</button><button class="btn pri cf" id="r1fix">Fix wrong blanks</button></div></div>';
     } else {
       h += '<div class="dock"><div class="in duo"><button class="btn cf" id="r1clr">Clear</button><button class="btn pri cf" id="r1chk">' + (allFilled ? "Check blanks" : "Show answer") + "</button></div></div>";
     }
-  } else if (it.rung >= 2 && it.c.r2 && it.write) {
+  } else if (it.imode === "r2" && it.c.r2 && it.write) {
     h += '<div class="dock"><div class="in duo"><button class="btn cf" id="r2rev">Show answer</button><button class="btn pri cf" id="r2chkbtn">Check attempt</button></div></div>';
   } else {
     h += '<div class="dock"><div class="in duo"><button class="btn cf" data-c="unsure">Not sure</button><button class="btn pri cf" data-c="sure">I know it</button></div></div>';
@@ -1034,10 +1264,72 @@ function viewRound() {
   if (nb) nb.onclick = () => { it.hinted = !it.hinted; haptic(0); saveRound(); render(); };
   const rsw = document.getElementById("rungsw");
   if (rsw) rsw.onclick = () => {
-    if (it.rung === 1) { it.rung = 2; it.write = true; it.r1res = null; }
-    else { it.rung = 1; it.write = false; it.r2res = null; if (!it.bank) Object.assign(it, initR1(it.c)); }
+    const tapM = primaryTapMode(it.c);
+    if (it.imode !== "r2" && it.c.r2) { it.imode = "r2"; it.rung = 2; it.write = true; it.r1res = null; it.pres = null; }
+    else if (tapM) {
+      it.imode = tapM; it.rung = 1; it.write = false; it.r2res = null;
+      if (tapM === "r1" && !it.bank) Object.assign(it, initR1(it.c));
+      if (tapM === "bug" && !it.bugOpts) Object.assign(it, initBug(it.c));
+      if (tapM === "parsons" && !it.pbank) Object.assign(it, initParsons(it.c));
+    }
     haptic(0); saveRound(); render();
   };
+  // Tap-the-Bug handlers
+  app.querySelectorAll("[data-bl]").forEach(b => b.onclick = () => {
+    const idx = +b.dataset.bl, bg = it.c.bug;
+    if (idx === bg.bad) { it.bugStep = 1; it.bugClue = ""; haptic(1); }
+    else {
+      if (it.bugWrong.indexOf(idx) < 0) it.bugWrong.push(idx);
+      it.bugClue = (bg.clues && bg.clues[idx]) || ("Line " + (idx + 1) + " is fine — check another line.");
+      it.mistakes = (it.mistakes || 0) + 1; haptic(2);
+    }
+    saveRound(); render();
+  });
+  app.querySelectorAll("[data-bo]").forEach(b => b.onclick = () => {
+    const oi = +b.dataset.bo;
+    it.bugPick = oi;
+    if (it.bugOpts[oi] && it.bugOpts[oi][1]) {
+      it.autoG = (it.mistakes || 0) === 0 ? 2 : 1;
+      it.conf = it.mistakes === 0 ? "sure" : "unsure";
+      it.shown = true; haptic(1); window.scrollTo(0, 0);
+    } else {
+      it.mistakes = (it.mistakes || 0) + 1; haptic(2);
+    }
+    saveRound(); render();
+  });
+  const bugrev = document.getElementById("bugrev");
+  if (bugrev) bugrev.onclick = () => { it.bugStep = 1; it.autoG = 0; it.conf = "unsure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); };
+  // Parsons Code Assembly handlers
+  app.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => {
+    const bi = +b.dataset.pt;
+    if (it.pres) it.pres = null;
+    if (it.ppicks.indexOf(bi) < 0) it.ppicks.push(bi);
+    haptic(0); saveRound(); render();
+  });
+  app.querySelectorAll("[data-pp]").forEach(b => b.onclick = () => {
+    const pos = +b.dataset.pp;
+    if (it.pres) it.pres = null;
+    it.ppicks.splice(pos, 1);
+    haptic(0); saveRound(); render();
+  });
+  const pclr = document.getElementById("pclr");
+  if (pclr) pclr.onclick = () => { it.ppicks = []; it.pres = null; haptic(0); saveRound(); render(); };
+  const pchk = document.getElementById("pchk");
+  if (pchk) pchk.onclick = () => {
+    if (it.ppicks && it.ppicks.length >= it.c.parsons.lines.length) checkParsons(it);
+    else { it.autoG = 0; it.conf = "unsure"; it.shown = true; haptic(0); }
+    saveRound(); render(); window.scrollTo(0, 0);
+  };
+  const pfix = document.getElementById("pfix");
+  if (pfix) pfix.onclick = () => {
+    if (it.pres) {
+      it.ppicks = it.ppicks.filter((_, i) => it.pres.ok[i]);
+      it.pres = null;
+    }
+    haptic(0); saveRound(); render();
+  };
+  const prev = document.getElementById("prev");
+  if (prev) prev.onclick = () => { it.autoG = 0; it.conf = "unsure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); };
   app.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => {
     const si = +b.dataset.slot;
     if (it.r1res) it.r1res = null;
@@ -1075,7 +1367,7 @@ function viewRound() {
     haptic(0); saveRound(); render();
   };
   const r1rev = document.getElementById("r1rev");
-  if (r1rev) r1rev.onclick = () => { it.conf = "unsure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); };
+  if (r1rev) r1rev.onclick = () => { it.autoG = 0; it.conf = "unsure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); };
   app.querySelectorAll("[data-qk]").forEach(b => b.onclick = () => {
     const t = document.getElementById("typed"); if (!t) return;
     const ins = b.dataset.ins, s = t.selectionStart || t.value.length, e = t.selectionEnd || t.value.length;
@@ -1089,13 +1381,14 @@ function viewRound() {
   if (r2chkbtn) r2chkbtn.onclick = () => {
     if (!it.typed.trim()) { toast("Type your attempt first, or tap Show answer."); const t = document.getElementById("typed"); if (t) t.focus(); return; }
     it.r2res = runR2Check(it.c, it.typed);
-    if (it.r2res && it.r2res.allOk) { it.conf = "sure"; it.shown = true; haptic(1); window.scrollTo(0, 0); }
-    else haptic(2);
+    if (it.r2res && it.r2res.allOk) { it.autoG = (it.mistakes || 0) === 0 ? 2 : 1; it.conf = "sure"; it.shown = true; haptic(1); window.scrollTo(0, 0); }
+    else { it.mistakes = (it.mistakes || 0) + 1; haptic(2); }
     saveRound(); render();
   };
   const r2rev = document.getElementById("r2rev");
   if (r2rev) r2rev.onclick = () => {
     if (it.typed.trim() && it.c.r2) it.r2res = runR2Check(it.c, it.typed);
+    it.autoG = it.r2res && it.r2res.allOk ? 2 : 0;
     it.conf = it.typed.trim() ? "sure" : "unsure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0);
   };
   const wr = document.getElementById("wr");
@@ -1121,7 +1414,7 @@ function viewRound() {
 function swipe(el) {
   const tint = document.getElementById("tint"), badge = document.getElementById("sbadge");
   let x0 = 0, y0 = 0, dx = 0, on = false, horiz = null;
-  el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; if (e.target.closest(".scroll, pre, .mx, textarea, .fu, .r1box, .toks, .qkeys, .r2chk, button")) return; on = true; horiz = null; x0 = e.clientX; y0 = e.clientY; dx = 0; });
+  el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; if (e.target.closest(".scroll, pre, .mx, textarea, .fu, .r1box, .toks, .qkeys, .r2chk, .bugbox, .bopts, .pzone, .pbank, button")) return; on = true; horiz = null; x0 = e.clientX; y0 = e.clientY; dx = 0; });
   el.addEventListener("pointermove", e => {
     if (!on) return;
     dx = e.clientX - x0; const dy = e.clientY - y0;
@@ -1172,9 +1465,12 @@ function viewDone() {
       "<span>" + esc(where(c)) + (c.s && c.k !== "gist" ? " · " + esc(c.t) : "") + "</span></li>").join("") + "</ul></div>";
     h += '<button class="btn wide" id="askm" style="margin-top:12px">' + icon("chat") + "Ask Claude about these</button>";
   }
-  h += '<div class="two" style="margin-top:20px"><button class="btn pri" id="again">' + (round.gap && gapCards(round.gapSkill).length ? "Next gaps" : "Another round") + '</button><a class="btn" href="#">Done</a></div>';
+  h += '<div class="two" style="margin-top:20px"><button class="btn pri" id="again">' + (round.node ? "Next sprint step" : round.gap && gapCards(round.gapSkill).length ? "Next gaps" : "Another round") + '</button><a class="btn" href="#">Back to Train</a></div>';
   app.innerHTML = h;
-  document.getElementById("again").onclick = () => { round = round.gap && gapCards(round.gapSkill).length ? gapRound(round.gapSkill) : buildRound(S.set.len); render(); };
+  document.getElementById("again").onclick = () => {
+    round = round.node ? sprintWorkoutRound() : round.gap && gapCards(round.gapSkill).length ? gapRound(round.gapSkill) : buildRound(S.set.len);
+    render();
+  };
   const am = document.getElementById("askm");
   if (am) am.onclick = () => copyText(askPrompt(round.missed, false), "Copied. Paste it into Claude.");
 }
@@ -1201,93 +1497,79 @@ function ring(done, goal) {
     "<small>of " + goal + " today</small></span></b></div>";
 }
 
+function nodeRing(closed, total, done) {
+  const R = 19, C = 2 * Math.PI * R, f = total ? Math.min(1, closed / total) : 0;
+  const col = done ? "var(--easy)" : closed > 0 ? "var(--pri)" : "var(--mut)";
+  return '<div class="nring"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="' + R + '" fill="none" stroke="var(--surf2)" stroke-width="5"/>' +
+    '<circle cx="23" cy="23" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (C * f) + " " + C + '"/></svg>' +
+    "<b>" + (done ? icon("check") : closed + "/" + total) + "</b></div>";
+}
+function nodeMechanics(nodeId) {
+  const cs = nodeCards(nodeId), tags = [];
+  if (cs.some(c => c.bug)) tags.push("Tap-the-Bug");
+  if (cs.some(c => c.parsons)) tags.push("Assemble");
+  if (cs.some(c => c.r1 && !c.bug && !c.parsons)) tags.push("Fill-the-Trap");
+  if (cs.some(c => c.r2)) tags.push("Blank Cell");
+  return tags;
+}
+
 function viewToday() {
-  const {due, fresh} = plan(), r = buildRound(S.set.len), dueAll = plan(true).due.length;
-  const chs = Object.values(S.sel).reduce((a, s) => a + s.length, 0), newN = r.q.filter(x => !S.cards[x.c.id]).length;
-  const done = S.days[today()] || 0, goal = done + dueAll + Math.min(newLeft(), plan(true).fresh.length);
-  let h = '<section class="band"><div class="bandtop"><span>' + parseDay(today()).toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "short"}) +
+  const sp = deck.sprint || {title: "Ready for micrograd & D2L", subtitle: "One-thumb interactive training", nodes: []};
+  const allGaps = allGapCards(), closedAll = allGaps.filter(isGraduated).length;
+  const pct = allGaps.length ? Math.round(100 * closedAll / allGaps.length) : 0;
+  const nextNd = nextSprintNode();
+  const nextProg = nextNd ? nodeProgress(nextNd.id) : null;
+  const dueAll = plan(true).due.length;
+  const done = S.days[today()] || 0;
+  const dailyGoal = Math.max(done, 8);
+
+  let h = '<section class="sband"><div class="bandtop"><span>' + parseDay(today()).toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "short"}) +
     '</span><span class="streak">' + icon("flame") + streak() + "</span></div>";
-  if (!chs) h += '<div class="hero"><div><div class="l">Pick your chapters</div><div class="s">Tick what you have finished.</div></div></div><a class="btn go wide" style="background:#fff;color:var(--pri2)" href="#chapters">Choose chapters</a>';
-  else {
-    h += '<div class="hero"><div><div class="n">' + r.q.length + '</div><div class="l">' + (r.q.length === 1 ? "card" : "cards") + " ready</div>" +
-      '<div class="s">' + (r.q.length ? (r.q.length - newN) + " due · " + newN + " new" : fresh.length || due.length ? "All done for now" : "Everything learned") + "</div></div>" + ring(done, Math.max(goal, 1)) + "</div>";
-    h += r.q.length ? '<div class="two"><button class="btn go" id="go">Start round</button><button class="btn" id="quick">Quick 5</button></div>'
-      : '<p class="s" style="margin:0;font-weight:600">' + (fresh.length ? "Spacing is doing its work. Come back tomorrow." : due.length ? "Nothing in this focus. Try Mixed." : "Tick your next finished chapter.") + "</p>";
-  }
-  h += "</section>";
+  h += '<div class="sp-hero"><div><span class="sp-kicker">' + icon("bolt") + 'Sprint 1</span><h1 class="sp-title">' + esc(sp.title) + '</h1><p class="sp-sub">' + esc(sp.subtitle) + "</p></div>" + ring(done, dailyGoal) + "</div>";
+  h += '<div class="sp-bar"><i style="width:' + pct + '%"></i></div>';
+  h += '<div class="sp-stat"><span>' + closedAll + " of " + allGaps.length + " skills mastered</span><span>" + pct + "%</span></div>";
+  const ctaLabel = nextNd && !nextProg.done
+    ? "Continue · " + nextNd.num + ". " + nextNd.title
+    : "Review Sprint (" + allGaps.length + " skills)";
+  h += '<button class="btn go wide" id="spgo">' + icon("bolt") + esc(ctaLabel) + "</button></section>";
+
   const savedR = loadSavedRound();
   if (savedR) {
     const left = savedR.q.length - savedR.pos;
-    h += '<div class="resume"><div><b>' + esc(savedR.label || "Paused round") + "</b><span>" + left + " of " + savedR.q.length + ' left</span></div><div class="racts"><button class="btn" id="rdrop">Drop</button><button class="btn pri" id="rres">Resume</button></div></div>';
+    h += '<div class="resume"><div><b>' + esc(savedR.label || "Paused workout") + "</b><span>" + left + " of " + savedR.q.length + ' left</span></div><div class="racts"><button class="btn" id="rdrop">Drop</button><button class="btn pri" id="rres">Resume</button></div></div>';
   }
-  const allGaps = allGapCards();
-  if (allGaps.length) {
-    const closedG = allGaps.filter(isGraduated).length;
-    const activeAll = gapCards("");
-    const r1Count = activeAll.filter(c => gapHits(c.id) === 0 && c.r1).length;
-    const r2Count = activeAll.length - r1Count;
-    const pct = Math.round(100 * closedG / allGaps.length);
-    const skills = [];
-    for (const c of allGaps) if (c.sk && skills.indexOf(c.sk) < 0) skills.push(c.sk);
-    if (gapSkillPick && skills.indexOf(gapSkillPick) < 0) gapSkillPick = "";
-    const curActive = gapCards(gapSkillPick);
-    h += '<section class="gapbox' + (activeAll.length ? "" : " done") + '">';
-    h += '<div class="gaptop"><h3>' + icon("target") + (activeAll.length ? "Step 1 · Close active gaps" : "Session gaps graduated") + '</h3><span class="gbadge">' + closedG + " / " + allGaps.length + " closed</span></div>";
-    h += '<p class="gsub">' + (activeAll.length
-      ? "<strong>Rung 1</strong> fills exact syntax & formula traps with one thumb; <strong>Rung 2</strong> auto-checks your blank-cell typing."
-      : "All diagnostic gaps passed Rung 1 + Rung 2 — FSRS-5 is now spacing them automatically.") + "</p>";
-    if (activeAll.length) {
-      h += '<div class="gmeta"><span><b>' + r1Count + "</b> on Rung 1 (Fill)</span><span><b>" + r2Count + "</b> on Rung 2 (Blank Cell)</span></div>";
-    }
-    h += '<div class="gtrack"><i class="gfill" style="width:' + pct + '%"></i></div>';
-    if (activeAll.length) {
-      h += '<div class="gskills"><button type="button" class="gsk' + (!gapSkillPick ? " on" : "") + '" data-gsk="">All <span>' + activeAll.length + "</span></button>" +
-        skills.map(sk => {
-          const n = gapCards(sk).length;
-          return '<button type="button" class="gsk' + (gapSkillPick === sk ? " on" : "") + '" data-gsk="' + esc(sk) + '">' + esc(sk) + " <span>" + n + "</span></button>";
-        }).join("") + "</div>";
-      h += '<button class="btn pri wide" id="gapgo">' + icon("bolt") + "Train " + (curActive.length ? curActive.length + " " : "") + (gapSkillPick ? esc(gapSkillPick) : "active gaps") + "</button>";
-    } else {
-      h += '<button class="btn wide" id="gapgo">' + icon("refresh") + "Review graduated gaps</button>";
-    }
-    h += "</section>";
+
+  h += '<h2>Your Sprint Path</h2><div class="path">';
+  for (const nd of sp.nodes || []) {
+    const p = nodeProgress(nd.id);
+    const isCur = nextNd && nextNd.id === nd.id && !p.done;
+    const tags = nodeMechanics(nd.id);
+    h += '<button type="button" class="node' + (isCur ? " cur" : p.done ? " done" : "") + '" data-nd="' + esc(nd.id) + '">' +
+      nodeRing(p.closed, p.total, p.done) +
+      '<div class="ninfo"><b>' + nd.num + ". " + esc(nd.title) + "</b><span>" + esc(nd.sub) + "</span>" +
+      '<div class="ntags">' + tags.map(t => "<i>" + esc(t) + "</i>").join("") + "</div></div>" +
+      (isCur ? '<span class="npill">Next</span>' : p.done ? '<span class="npill">Done</span>' : '<span class="nchev">' + icon("next") + "</span>") +
+      "</button>";
   }
-  h += '<h2>Step 2 · Spaced retention</h2>';
-  h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.filter(f => f[0] === "all" || f[0] === "q" || S.set.kinds[f[0]] !== 0).map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
-  const weak = weakCards().length, stars = starredCards().length, buriedN = buriedTodayCount();
-  if (weak || stars) {
-    h += '<div class="qdrills">' +
-      (weak ? '<button class="btn weakb" id="weak">' + icon("bolt") + "Weak <span>" + weak + "</span></button>" : "") +
-      (stars ? '<button class="btn starb" id="starbtn">' + icon("star") + "Starred <span>" + stars + "</span></button>" : "") +
-      "</div>";
-  }
-  if (r.q.length) h += '<h2>Up next</h2><div class="card peek" id="peek" role="button" tabindex="0" aria-label="Answer this card">' + '<div class="chead">' + chip(r.q[0].c, r.q[0].rev) + '<span class="src">' + esc(where(r.q[0].c)) + "</span></div>" + rungBar(r.q[0], true) + cardBody(r.q[0], false) + '<div class="peekgo">Tap to start ' + icon("next") + "</div></div>";
-  h += '<details class="box morebox"><summary>Today’s numbers & 7-day forecast</summary>' +
-    '<div class="tiles"><div class="tile"><b>' + dueAll + '</b><span>due now</span></div><div class="tile"><b>' + newLeft() + '</b><span>new left</span></div><div class="tile"><b>' + done + "</b><span>done today</span></div></div>" +
-    forecast() + "</details>";
-  if (buriedN) h += '<p class="note" style="margin:12px 0 0;text-align:center">' + buriedN + " skipped until tomorrow · <a href=\"#\" id=\"unbury\">Bring back</a></p>";
-  h += '<p class="note" style="margin-top:18px;text-align:center">' + sync.status + "</p>";
+  h += "</div>";
+
+  const fsrsR = buildRound(S.set.len);
+  h += '<div class="fsrs-strip"><div><b>Book FSRS Deck</b><span>' + (dueAll ? dueAll + " due · " : "") + deck.cards.length.toLocaleString() + ' total cards</span></div>' +
+    '<div style="display:flex;gap:8px">' + (fsrsR.q.length ? '<button class="btn pri" id="fsrsgo">Review</button>' : "") + '<button class="btn" id="libgo">Library</button></div></div>';
+  h += '<p class="note" style="margin-top:16px;text-align:center">' + sync.status + "</p>";
   app.innerHTML = h;
-  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.focus = b.dataset.f; save(); render(); });
-  app.querySelectorAll("[data-gsk]").forEach(b => b.onclick = () => { gapSkillPick = b.dataset.gsk; haptic(0); render(); });
-  const gapgo = document.getElementById("gapgo");
-  if (gapgo) gapgo.onclick = () => { round = gapRound(gapSkillPick); location.hash = "round"; };
+
+  const spgo = document.getElementById("spgo");
+  if (spgo) spgo.onclick = () => { round = sprintWorkoutRound(); location.hash = "round"; };
+  app.querySelectorAll("[data-nd]").forEach(b => b.onclick = () => { round = nodeRound(b.dataset.nd); location.hash = "round"; });
   const rres = document.getElementById("rres");
   if (rres) rres.onclick = () => { round = savedR; location.hash = "round"; };
   const rdrop = document.getElementById("rdrop");
-  if (rdrop) rdrop.onclick = () => { clearRound(); render(); toast("Paused round cleared"); };
-  const go = document.getElementById("go");
-  if (go) go.onclick = () => { round = r; location.hash = "round"; };
-  const wb = document.getElementById("weak");
-  if (wb) wb.onclick = () => { round = weakRound(); location.hash = "round"; };
-  const sb = document.getElementById("starbtn");
-  if (sb) sb.onclick = () => { round = starredRound(); location.hash = "round"; };
-  const ub = document.getElementById("unbury");
-  if (ub) ub.onclick = e => { e.preventDefault(); S.bury = {}; save(); render(); toast("Skipped cards brought back"); };
-  const pk = document.getElementById("peek");
-  if (pk) pk.onclick = pk.onkeydown = e => { if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; round = r; location.hash = "round"; };
-  const qk = document.getElementById("quick");
-  if (qk) qk.onclick = () => { round = buildRound(5); location.hash = "round"; };
+  if (rdrop) rdrop.onclick = () => { clearRound(); render(); toast("Paused workout cleared"); };
+  const fsrsgo = document.getElementById("fsrsgo");
+  if (fsrsgo) fsrsgo.onclick = () => { round = fsrsR; location.hash = "round"; };
+  const libgo = document.getElementById("libgo");
+  if (libgo) libgo.onclick = () => { skimTab = "deck"; location.hash = "skim"; };
 }
 
 function chapterActiveIds(b, n) {
@@ -1484,7 +1766,7 @@ function openPicker(title, opts, cur, onPick) {
 window.addEventListener("popstate", () => { if (sheetOpen) closeSheet(true); });
 const timeLabel = (h, m) => new Date(2000, 0, 1, h, m).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
 
-let skimTab = "skim"; // "skim" | "examples" | "search"
+let skimTab = "deck"; // "deck" | "skim" | "examples" | "search"
 let searchQ = "", searchFlt = "all", searchT = 0;
 let exQ = "", exGrp = "all";
 const SEARCH_FILTERS = [["all", "All"], ["reinforce", "Gaps"], ["star", "Starred"], ["hide", "Hidden"], ["work", "Work"], ["interview", "Interview"], ["formula", "Formulas"], ["notation", "Notation"]];
@@ -1649,9 +1931,38 @@ function renderExamplesBody() {
 function viewSkim() {
   const exCount = (deck.examples || []).length;
   const seg = '<div class="seg" role="tablist">' +
-    '<button type="button" class="' + (skimTab === "skim" ? "on" : "") + '" data-st="skim">Chapter</button>' +
-    '<button type="button" class="' + (skimTab === "examples" ? "on" : "") + '" data-st="examples">Examples (' + exCount + ")</button>" +
+    '<button type="button" class="' + (skimTab === "deck" ? "on" : "") + '" data-st="deck">Deck</button>' +
+    '<button type="button" class="' + (skimTab === "skim" ? "on" : "") + '" data-st="skim">Skim</button>' +
+    '<button type="button" class="' + (skimTab === "examples" ? "on" : "") + '" data-st="examples">Examples</button>' +
     '<button type="button" class="' + (skimTab === "search" ? "on" : "") + '" data-st="search">Search</button></div>';
+  if (skimTab === "deck") {
+    const {due, fresh} = plan(), r = buildRound(S.set.len), dueAll = plan(true).due.length;
+    const newN = r.q.filter(x => !S.cards[x.c.id]).length, done = S.days[today()] || 0;
+    const weak = weakCards().length, stars = starredCards().length, buriedN = buriedTodayCount();
+    let h = '<div class="top"><h1>Library Deck</h1></div>' + seg;
+    h += '<div class="box"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px"><div><b style="font-size:22px">' + r.q.length + ' cards ready</b><div class="note">' + (r.q.length ? (r.q.length - newN) + " due · " + newN + " new" : "All caught up in this focus") + '</div></div><span class="gbadge">' + dueAll + " due</span></div>" +
+      (r.q.length ? '<div class="two"><button class="btn pri" id="lgo">Start round</button><button class="btn" id="lquick">Quick 5</button></div>' : "") + "</div>";
+    h += '<div class="chips" role="group" aria-label="Focus">' + FOCUS.filter(f => f[0] === "all" || f[0] === "q" || S.set.kinds[f[0]] !== 0).map(f => '<button class="chip' + ((S.focus || "all") === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>").join("") + "</div>";
+    if (weak || stars) {
+      h += '<div class="qdrills">' +
+        (weak ? '<button class="btn weakb" id="lweak">' + icon("bolt") + "Weak <span>" + weak + "</span></button>" : "") +
+        (stars ? '<button class="btn starb" id="lstar">' + icon("star") + "Starred <span>" + stars + "</span></button>" : "") + "</div>";
+    }
+    if (r.q.length) h += '<h2>Up next</h2><div class="card peek" id="lpeek" role="button" tabindex="0"><div class="chead">' + chip(r.q[0].c, r.q[0].rev) + '<span class="src">' + esc(where(r.q[0].c)) + "</span></div>" + cardBody(r.q[0], false) + '<div class="peekgo">Tap to start ' + icon("next") + "</div></div>";
+    h += '<h2>Next 7 days</h2><div class="box">' + forecast() + "</div>";
+    h += '<div class="tiles"><div class="tile"><b>' + dueAll + '</b><span>due now</span></div><div class="tile"><b>' + newLeft() + '</b><span>new left</span></div><div class="tile"><b>' + done + "</b><span>done today</span></div></div>";
+    if (buriedN) h += '<p class="note" style="margin:12px 0 0;text-align:center">' + buriedN + " skipped until tomorrow · <a href=\"#\" id=\"lunbury\">Bring back</a></p>";
+    app.innerHTML = h;
+    app.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { skimTab = b.dataset.st; render(); });
+    app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.focus = b.dataset.f; save(); render(); });
+    const lgo = document.getElementById("lgo"); if (lgo) lgo.onclick = () => { round = r; location.hash = "round"; };
+    const lquick = document.getElementById("lquick"); if (lquick) lquick.onclick = () => { round = buildRound(5); location.hash = "round"; };
+    const lweak = document.getElementById("lweak"); if (lweak) lweak.onclick = () => { round = weakRound(); location.hash = "round"; };
+    const lstar = document.getElementById("lstar"); if (lstar) lstar.onclick = () => { round = starredRound(); location.hash = "round"; };
+    const lpeek = document.getElementById("lpeek"); if (lpeek) lpeek.onclick = () => { round = r; location.hash = "round"; };
+    const lub = document.getElementById("lunbury"); if (lub) lub.onclick = e => { e.preventDefault(); S.bury = {}; save(); render(); toast("Skipped cards brought back"); };
+    return;
+  }
   if (skimTab === "examples") {
     const exs = deck.examples || [];
     const groups = ["all"].concat(Array.from(new Set(exs.map(e => e.g).filter(Boolean))));
@@ -1919,10 +2230,12 @@ window.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   if ((e.key === " " || e.key === "Enter") && !it.shown) {
     e.preventDefault();
-    if (it.rung === 1 && it.c.r1 && it.picks && it.picks.every(x => x >= 0)) checkR1(it);
-    else { it.conf = "sure"; it.shown = true; haptic(0); }
+    if (it.imode === "r1" && it.c.r1 && it.picks && it.picks.every(x => x >= 0)) checkR1(it);
+    else if (it.imode === "parsons" && it.c.parsons && it.ppicks && it.ppicks.length >= it.c.parsons.lines.length) checkParsons(it);
+    else { if (isGap(it.c)) it.autoG = 0; it.conf = "sure"; it.shown = true; haptic(0); }
     saveRound(); render(); window.scrollTo(0, 0);
   }
+  else if ((e.key === " " || e.key === "Enter") && it.shown && !needFu && it.autoG != null && isGap(it.c)) { e.preventDefault(); grade(it.autoG); }
   else if (k === "u" && !it.shown) { e.preventDefault(); it.conf = "unsure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); }
   else if ((e.key === " " || e.key === "Enter") && needFu) { e.preventDefault(); it.fu = 1; haptic(0); saveRound(); render(); }
   else if (it.shown && !needFu && (k === "1" || k === "2" || k === "3" || k === "4")) { e.preventDefault(); grade(+k - 1); }
