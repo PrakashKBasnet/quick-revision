@@ -234,9 +234,36 @@ textarea.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
 .resume .btn{min-height:42px;padding:8px 14px;font-size:14px;border-radius:12px}
 .starb{margin:10px 0 0;justify-content:center;gap:8px;background:var(--surf);box-shadow:var(--sh);color:var(--ink)}
 .starb svg{width:18px;height:18px;color:var(--shaky);fill:currentColor}.starb span{background:var(--shaky);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surf2);padding:4px;border-radius:16px;margin-bottom:14px}
-.seg button{min-height:42px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:15px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surf2);padding:4px;border-radius:16px;margin-bottom:14px}
+.seg button{min-height:42px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:14px;color:var(--mut);padding:0 4px}
 .seg button.on{background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
+/* Rich Skim: chapter intro, math-steps derivations, worked examples */
+.chintro{margin-bottom:12px}
+.chintro summary{min-height:44px;font-size:15px;color:var(--pri)}
+.chintro .ci-b{padding-top:4px;font-size:15px}
+.chintro .ci-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:10px 0 4px}
+.chpills{display:grid;gap:8px;margin-bottom:12px}
+.chpill{width:100%;text-align:left;background:var(--surf);border:0;border-radius:16px;padding:12px 14px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chpill:active{transform:scale(.99)}
+.chpill b{display:block;font-size:15px;line-height:1.25}
+.chpill span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.ms{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+.ms summary{min-height:40px;font-size:14px;font-weight:700;color:var(--pri)}
+.ms-row{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ms-row:last-of-type{border-bottom:0}
+.ms-why{font-size:14px;color:var(--mut);margin:4px 0 0;line-height:1.45}
+.ms-ctl{display:flex;gap:8px;margin-top:8px}
+.ms-ctl button{border:0;background:var(--soft);color:var(--pri);font-weight:700;font-size:13px;padding:7px 12px;border-radius:10px}
+.ex-sec{margin:12px 0}
+.ex-lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:0 0 6px}
+.ex-step{background:var(--surf2);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.ex-step h4{margin:0 0 6px;font-size:15px;font-weight:800}
+.ex-step pre{background:var(--code);padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.45;margin:6px 0;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",ui-monospace,monospace}
+.ex-step p{margin:6px 0 0;font-size:14px;color:var(--mut);line-height:1.45}
+.ex-sym{display:grid;gap:6px;margin-top:6px;font-size:14px}
+.ex-sym div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+.ex-sym code{font:.85em "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 6px;border-radius:6px;font-weight:700}
+.sheet.tall{max-height:88vh}
 .sbar{position:relative;margin-bottom:10px}
 .sbar input{width:100%;min-height:48px;padding:10px 40px 10px 42px;border-radius:16px;border:2px solid var(--line);background:var(--surf);color:var(--ink);font:600 16px Figtree,sans-serif}
 .sbar input:focus{border-color:var(--pri);outline:0}
@@ -1071,9 +1098,85 @@ function openPicker(title, opts, cur, onPick) {
 window.addEventListener("popstate", () => { if (sheetOpen) closeSheet(true); });
 const timeLabel = (h, m) => new Date(2000, 0, 1, h, m).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
 
-let skimTab = "skim"; // "skim" | "search"
+let skimTab = "skim"; // "skim" | "examples" | "search"
 let searchQ = "", searchFlt = "all", searchT = 0;
+let exQ = "", exGrp = "all";
 const SEARCH_FILTERS = [["all", "All"], ["star", "Starred"], ["hide", "Hidden"], ["work", "Work"], ["interview", "Interview"], ["formula", "Formulas"], ["notation", "Notation"]];
+
+function openExampleSheet(ex) {
+  let shown = 1;
+  const total = (ex.st || []).length;
+  const symHtml = (ex.sy || []).length
+    ? '<details class="sci" style="border-top:1px solid var(--line);margin-top:10px"><summary>Symbols (' + ex.sy.length + ')</summary><div class="ex-sym">' +
+      ex.sy.map(([k, v]) => "<div><code>" + esc(k) + "</code><span>" + inline(v) + "</span></div>").join("") + "</div></details>"
+    : "";
+  const setupHtml = ex.su && (ex.su.t || ex.su.tb)
+    ? '<div class="ex-sec"><div class="ex-lbl">Setup</div>' +
+      (ex.su.t ? '<p style="margin:0 0 8px;font-size:15px">' + inline(ex.su.t) + "</p>" : "") +
+      (ex.su.tb ? '<div class="scroll"><pre style="background:var(--code);padding:10px 12px;border-radius:12px;font-size:12px;margin:0;line-height:1.45">' + esc(ex.su.tb) + "</pre></div>" : "") + "</div>"
+    : "";
+  const codeHtml = ex.code
+    ? '<details class="sci" style="border-top:1px solid var(--line);margin-top:8px"><summary>Python code' + (ex.lib ? " · " + esc(ex.lib.split("/")[0].trim()) : "") + '</summary><div class="md"><pre><code>' + hlCode(ex.code) + "</code></pre>" +
+      (ex.out ? '<div class="ex-lbl">Real output</div><pre style="margin-bottom:8px"><code>' + esc(ex.out) + "</code></pre>"
+        : ex.miss ? '<p class="note">Needs <code>' + esc(ex.miss) + "</code> (not installed locally).</p>" : "") + "</div></details>"
+    : "";
+  const body = '<div class="sprev">' +
+    '<div class="chead" style="margin-bottom:8px"><span class="kc k-formula">' + esc(ex.g || "Worked Example") + '</span><span class="src">' + esc((bookName[ex.b] || ex.b) + " · ch " + ex.c) + "</span></div>" +
+    (ex.u ? '<p style="margin:0 0 10px;font-size:15px;color:var(--mut)">' + inline(ex.u) + "</p>" : "") +
+    (ex.x ? '<div class="md">' + md(ex.x) + "</div>" : "") +
+    setupHtml + symHtml +
+    '<div class="ex-sec"><div class="ex-lbl">Step-by-step numbers</div><div id="exsteps"></div>' +
+    '<div class="ms-ctl" id="exctl"><button type="button" id="exnext">Next step →</button><button type="button" id="exall">Show all (' + total + ")</button></div></div>" +
+    codeHtml +
+    '<div class="acts2" style="grid-template-columns:1fr"><button class="btn pri" id="exask">Ask Claude about this example</button></div></div>';
+  openSheet(ex.t, body, w => {
+    const sh = w.querySelector(".sheet"); if (sh) sh.classList.add("tall");
+    const box = w.querySelector("#exsteps"), ctl = w.querySelector("#exctl");
+    const draw = () => {
+      box.innerHTML = (ex.st || []).slice(0, shown).map(st =>
+        '<div class="ex-step"><h4>' + esc(st.t) + "</h4><pre>" + esc(st.m) + "</pre>" + (st.w ? "<p>" + inline(st.w) + "</p>" : "") + "</div>"
+      ).join("");
+      if (shown >= total) ctl.style.display = "none";
+      else w.querySelector("#exnext").textContent = "Next step (" + (shown + 1) + "/" + total + ") →";
+    };
+    draw();
+    w.querySelector("#exnext").onclick = () => { shown = Math.min(total, shown + 1); draw(); };
+    w.querySelector("#exall").onclick = () => { shown = total; draw(); };
+    w.querySelector("#exask").onclick = () => copyText("Explain the worked example \"" + ex.t + "\" (" + (bookName[ex.b] || ex.b) + " ch " + ex.c + ") with a fresh tiny number check and quiz me on one step.", "Copied. Paste it into Claude.");
+  });
+}
+
+function renderMathStepsHtml(list) {
+  if (!list || !list.length) return "";
+  return list.map((ms, idx) =>
+    '<details class="ms" data-ms="' + idx + '" data-tot="' + ms.r.length + '"><summary>' + esc(ms.t) + " (" + ms.r.length + " steps)</summary>" +
+    ms.r.map((row, ri) => '<div class="ms-row" data-ri="' + ri + '"' + (ri > 0 ? ' hidden' : "") + '>' +
+      (row.x ? '<div class="md">' + md(row.x) + "</div>" : "") +
+      (row.w ? '<p class="ms-why">' + inline(row.w) + "</p>" : "") + "</div>").join("") +
+    (ms.r.length > 1 ? '<div class="ms-ctl"><button type="button" data-msnext>Step 2/' + ms.r.length + ' →</button><button type="button" data-msall>Show all</button></div>' : "") +
+    "</details>"
+  ).join("");
+}
+
+function wireMathSteps(root) {
+  root.querySelectorAll("details.ms").forEach(det => {
+    let shown = 1;
+    const tot = +det.dataset.tot || 1;
+    const rows = det.querySelectorAll(".ms-row");
+    const ctl = det.querySelector(".ms-ctl");
+    const nxt = det.querySelector("[data-msnext]");
+    const all = det.querySelector("[data-msall]");
+    const upd = () => {
+      rows.forEach((r, i) => { r.hidden = i >= shown; });
+      if (ctl) ctl.style.display = shown >= tot ? "none" : "flex";
+      if (nxt && shown < tot) nxt.textContent = "Step " + (shown + 1) + "/" + tot + " →";
+      fitMath();
+    };
+    if (nxt) nxt.onclick = () => { shown = Math.min(tot, shown + 1); upd(); };
+    if (all) all.onclick = () => { shown = tot; upd(); };
+    det.ontoggle = () => { if (det.open) fitMath(); };
+  });
+}
 
 function cardPreviewTitle(c) {
   if (c.k === "gist") return c.t || "";
@@ -1132,12 +1235,60 @@ function renderSearchBody() {
   listEl.querySelectorAll("[data-cid]").forEach(b => b.onclick = () => { const c = byId[b.dataset.cid]; if (c) openCardSheet(c); });
 }
 
+function renderExamplesBody() {
+  const listEl = document.getElementById("exres"), metaEl = document.getElementById("exmeta");
+  if (!listEl || !metaEl) return;
+  const exs = deck.examples || [];
+  const q = exQ.trim().toLowerCase();
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+  const matches = exs.filter(ex => {
+    if (exGrp !== "all" && ex.g !== exGrp) return false;
+    if (terms.length) {
+      const hay = ((ex.t || "") + " " + (ex.g || "") + " " + (ex.u || "") + " " + (bookName[ex.b] || "")).toLowerCase();
+      for (const tm of terms) if (hay.indexOf(tm) < 0) return false;
+    }
+    return true;
+  });
+  metaEl.innerHTML = "<span>" + matches.length + " worked example" + (matches.length === 1 ? "" : "s") + " · step-by-step numbers + Python</span>";
+  listEl.innerHTML = matches.length
+    ? matches.map(ex => '<button class="sitem" data-ex="' + esc(ex.id) + '"><div class="chead"><span class="kc k-formula">' + esc(ex.g || "ML") + '</span><span class="src">' + esc((bookName[ex.b] || ex.b) + " · ch " + ex.c) + '</span></div><div class="st">' + esc(ex.t) + '</div><div class="note">' + esc((ex.u || "").slice(0, 120)) + "</div></button>").join("")
+    : '<div class="box empty"><b>No matching examples</b><span class="note">Try another keyword or group.</span></div>';
+  listEl.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => {
+    const ex = exs.find(x => x.id === b.dataset.ex);
+    if (ex) openExampleSheet(ex);
+  });
+}
+
 function viewSkim() {
-  const seg = '<div class="seg" role="tablist"><button type="button" class="' + (skimTab === "skim" ? "on" : "") + '" data-st="skim">Chapter Skim</button><button type="button" class="' + (skimTab === "search" ? "on" : "") + '" data-st="search">Search (' + deck.cards.length + ")</button></div>";
+  const exCount = (deck.examples || []).length;
+  const seg = '<div class="seg" role="tablist">' +
+    '<button type="button" class="' + (skimTab === "skim" ? "on" : "") + '" data-st="skim">Chapter</button>' +
+    '<button type="button" class="' + (skimTab === "examples" ? "on" : "") + '" data-st="examples">Examples (' + exCount + ")</button>" +
+    '<button type="button" class="' + (skimTab === "search" ? "on" : "") + '" data-st="search">Search</button></div>';
+  if (skimTab === "examples") {
+    const exs = deck.examples || [];
+    const groups = ["all"].concat(Array.from(new Set(exs.map(e => e.g).filter(Boolean))));
+    let h = '<div class="top"><h1>Worked Examples</h1></div>' + seg;
+    h += '<div class="sbar"><span class="si">' + icon("search") + '</span><input type="search" id="exq" value="' + esc(exQ) + '" placeholder="Search attention, LoRA, AdamW, Bayes, KV cache…" aria-label="Search worked examples">' +
+      (exQ ? '<button class="sclr" id="exclr" aria-label="Clear search">' + icon("x") + "</button>" : "") + "</div>";
+    h += '<div class="chips" style="margin-top:4px">' + groups.map(g =>
+      '<button class="chip' + (exGrp === g ? " on" : "") + '" data-eg="' + esc(g) + '">' + esc(g === "all" ? "All (" + exs.length + ")" : g) + "</button>"
+    ).join("") + "</div>";
+    h += '<div class="smeta" id="exmeta"></div><div class="slist" id="exres"></div>';
+    app.innerHTML = h;
+    app.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { skimTab = b.dataset.st; render(); });
+    app.querySelectorAll("[data-eg]").forEach(b => b.onclick = () => { exGrp = b.dataset.eg; render(); });
+    const eq = document.getElementById("exq");
+    if (eq) eq.oninput = () => { exQ = eq.value; renderExamplesBody(); };
+    const ec = document.getElementById("exclr");
+    if (ec) ec.onclick = () => { exQ = ""; render(); };
+    renderExamplesBody();
+    return;
+  }
   if (skimTab === "search") {
     const starN = Object.keys(S.star || {}).length, hideN = Object.keys(S.hide || {}).length;
     let h = '<div class="top"><h1>Search</h1></div>' + seg;
-    h += '<div class="sbar"><span class="si">' + icon("search") + '</span><input type="search" id="sq" value="' + esc(searchQ) + '" placeholder="Search formulas, terms, code, bugs…" aria-label="Search all cards">' +
+    h += '<div class="sbar"><span class="si">' + icon("search") + '</span><input type="search" id="sq" value="' + esc(searchQ) + '" placeholder="Search ' + deck.cards.length + ' cards: formulas, terms, code, bugs…" aria-label="Search all cards">' +
       (searchQ ? '<button class="sclr" id="sclr" aria-label="Clear search">' + icon("x") + "</button>" : "") + "</div>";
     h += '<div class="chips" style="margin-top:4px">' + SEARCH_FILTERS.map(([k, lab]) => {
       const cnt = k === "star" && starN ? " (" + starN + ")" : k === "hide" && hideN ? " (" + hideN + ")" : "";
@@ -1163,15 +1314,59 @@ function viewSkim() {
     return;
   }
   const cur = S.skim && opts.find(o => o[0] + "|" + o[1] === S.skim) || opts[0];
+  const chKey = cur[0] + "|" + cur[1];
   const cs = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && (c.k === "gist" || c.k === "word")), secs = [];
   for (const c of cs) { let s = secs[secs.length - 1]; if (!s || s.t !== c.t) secs.push(s = {t: c.t, s: c.s, gist: "", words: []}); if (c.k === "gist") s.gist = c.a; else s.words.push(c); }
+  const intro = (deck.intros || {})[chKey] || null;
+  const chExs = (deck.examples || []).filter(e => e.b === cur[0] && e.c === cur[1]);
+  const chForms = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && c.k === "formula");
+  const chJob = deck.cards.filter(c => c.b === cur[0] && c.c === cur[1] && (c.k === "work" || c.k === "interview"));
+  const stepsMap = deck.steps || {};
   const ct = deck.books[bookIdx[cur[0]]].chapters.find(x => x[0] === cur[1]);
   let h = '<div class="top"><h1>Skim</h1></div>' + seg + pickBtn("sk", cur[1] + ". " + (ct ? ct[1] : ""), true, bookName[cur[0]]);
-  h += '<button class="btn pri wide" id="cq" style="margin:12px 0 16px">Quiz me on this chapter</button>';
-  h += secs.map(s => '<div class="box sec"><h3>' + (s.s ? "<span>" + esc(s.s) + "</span>" : "") + esc(s.t) + '</h3><div class="md">' + md(s.gist || "") + "</div>" +
-    (s.words.length ? '<div class="w">' + s.words.map(w => "<b>" + inline(w.f) + "</b> " + inline(w.a)).join(" · ") + "</div>" : "") + "</div>").join("");
+  h += '<button class="btn pri wide" id="cq" style="margin:12px 0 14px">Quiz me on this chapter</button>';
+  if (intro && (intro.u || intro.y)) {
+    h += '<details class="box chintro"><summary>Where it\'s used &amp; why it helps</summary><div class="ci-b">' +
+      (intro.u ? '<div class="ci-h">Where it\'s used today</div><div class="md">' + md(intro.u) + "</div>" : "") +
+      (intro.y ? '<div class="ci-h">Why understanding it helps you</div><div class="md">' + md(intro.y) + "</div>" : "") +
+      "</div></details>";
+  }
+  if (chExs.length) {
+    h += '<div class="chpills">' + chExs.map(ex =>
+      '<button class="chpill" data-openex="' + esc(ex.id) + '"><div><b>' + esc(ex.t) + "</b><span>Worked example · " + ex.st.length + " steps + Python</span></div>" + icon("next") + "</button>"
+    ).join("") + "</div>";
+  }
+  if (chForms.length) {
+    h += '<details class="box chintro"><summary>Chapter formulas (' + chForms.length + ')</summary><div class="slist" style="margin-top:8px">' +
+      chForms.map(c => '<button class="sitem" style="background:var(--surf2);box-shadow:none" data-openc="' + esc(c.id) + '"><div class="st">' + esc(c.f) + "</div>" + (c.x ? '<div class="md">' + md(c.x) + "</div>" : "") + "</button>").join("") +
+      "</div></details>";
+  }
+  if (secs.length) {
+    h += secs.map(s => {
+      const msList = stepsMap[chKey + "|" + (s.s || s.t)] || [];
+      return '<div class="box sec"><h3>' + (s.s ? "<span>" + esc(s.s) + "</span>" : "") + esc(s.t) + '</h3><div class="md">' + md(s.gist || "") + "</div>" +
+        (s.words.length ? '<div class="w">' + s.words.map(w => "<b>" + inline(w.f) + "</b> " + inline(w.a)).join(" · ") + "</div>" : "") +
+        renderMathStepsHtml(msList) + "</div>";
+    }).join("");
+  } else if (intro && intro.s && intro.s.length) {
+    h += '<div class="box sec"><h3>Sections in this chapter</h3><ul class="list">' +
+      intro.s.map(([sn, st]) => "<li>" + (sn ? "<b>" + esc(sn) + "</b> " : "") + esc(st) + "</li>").join("") + "</ul></div>";
+  }
+  if (!secs.length && chJob.length) {
+    h += '<h2>Key work &amp; interview cards (' + chJob.length + ')</h2><div class="slist">' +
+      chJob.map(c => '<button class="sitem" data-openc="' + esc(c.id) + '"><div class="chead">' + chip(c, false) + '<span class="src">' + esc(c.t) + '</span></div><div class="st">' + esc(cardPreviewTitle(c)) + "</div></button>").join("") + "</div>";
+  }
   app.innerHTML = h;
   app.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { skimTab = b.dataset.st; render(); });
+  app.querySelectorAll("[data-openex]").forEach(b => b.onclick = () => {
+    const ex = (deck.examples || []).find(x => x.id === b.dataset.openex);
+    if (ex) openExampleSheet(ex);
+  });
+  app.querySelectorAll("[data-openc]").forEach(b => b.onclick = () => {
+    const c = byId[b.dataset.openc];
+    if (c) openCardSheet(c);
+  });
+  wireMathSteps(app);
   document.getElementById("sk").onclick = () => openPicker("Chapter", opts.map(o => { const t = deck.books[bookIdx[o[0]]].chapters.find(x => x[0] === o[1]); return [o[0] + "|" + o[1], o[1] + ". " + (t ? t[1] : ""), "", bookName[o[0]]]; }),
     cur[0] + "|" + cur[1], v => { S.skim = v; save(); render(); window.scrollTo(0, 0); });
   document.getElementById("cq").onclick = () => { round = chapterRound(cur[0], cur[1]); location.hash = "round"; };
@@ -1317,7 +1512,7 @@ function render() {
 }
 // Long paper formulas shrink to fit the phone (down to 60%); only the very longest still scroll sideways.
 function fitMath() {
-  app.querySelectorAll(".mx").forEach(mx => {
+  document.querySelectorAll(".mx").forEach(mx => {
     mx.style.fontSize = "";
     const r = mx.clientWidth / mx.scrollWidth;
     if (r < 1) mx.style.fontSize = Math.max(0.6, r * 0.97).toFixed(3) + "em";
