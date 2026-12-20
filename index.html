@@ -470,12 +470,13 @@ const ivText = d => d <= 1 ? "tomorrow" : d < 31 ? d + " days" : d < 365 ? Math.
 const mathTok = h => h.replace(/@@M(\d+)@@/g, (m, n) => deck && deck.math ? '<span class="mi">' + deck.math[+n] + "</span>" : m);
 function plainMath(s) { return String(s).replace(/@@[MD](\d+)@@/g, (m, n) => deck && deck.tex ? "$" + deck.tex[+n] + "$" : m); }
 function inline(s) {
-  return mathTok(String(s).split(/(`[^`\n]+`)/).map(p => {
-    if (p.length > 1 && p[0] === "`" && p.endsWith("`")) return "<code>" + esc(p.slice(1, -1)) + "</code>";
-    return esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/(^|[\s(])\*(\S(?:[^*\n]*?\S)?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>")
-      .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
-  }).join(""));
+  // Park inline code first so **`code`** (bold around code) still renders as bold code.
+  const codes = [];
+  const t = String(s).replace(/`([^`\n]+)`/g, (_, c) => { codes.push("<code>" + esc(c) + "</code>"); return "\u0000" + (codes.length - 1) + "\u0000"; });
+  return mathTok(esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s(])\*(\S(?:[^*\n]*?\S)?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => codes[+i]));
 }
 const CODE_KW = new Set(["import","from","as","def","class","return","if","elif","else","for","in","while","with","try","except","raise","and","or","not","is","lambda","None","True","False","const","let","var","function","await","async"]);
 function hlCode(src) {
@@ -587,8 +588,11 @@ function starredCards() {
 }
 function starredRound() { return {q: shuffle(starredCards().slice(0, S.set.len)).map(item), pos: 0, res: [], missed: [], conf: [], star: true, label: "Starred drill"}; }
 function customRound(cards, label) { return {q: shuffle(cards.slice(0, Math.max(S.set.len, 20))).map(item), pos: 0, res: [], missed: [], conf: [], label: label || "Custom drill"}; }
+function kindEnabled(c) { const ty = typeOf(c); return S.set.kinds[ty] !== 0 || S.focus === ty; }
 function chapterRound(b, ch) {
-  const cs = deck.cards.filter(c => c.b === b && c.c === ch && !S.hide[c.id] && !isBuried(c.id));
+  const all = deck.cards.filter(c => c.b === b && c.c === ch && !S.hide[c.id] && !isBuried(c.id));
+  const filt = all.filter(kindEnabled);
+  const cs = filt.length ? filt : all;
   const seen = cs.filter(c => S.cards[c.id]).sort((x, y) => nowR(S.cards[x.id]) - nowR(S.cards[y.id]));
   const out = seen.concat(cs.filter(c => !S.cards[c.id])).slice(0, S.set.len);
   return {q: shuffle(out).map(item), pos: 0, res: [], missed: [], conf: [], chapter: true, label: (bookName[b] || b) + " ch " + ch};
@@ -883,8 +887,13 @@ function viewToday() {
   if (qk) qk.onclick = () => { round = buildRound(5); location.hash = "round"; };
 }
 
+function chapterActiveIds(b, n) {
+  const all = (b.per[n] || []).filter(id => !S.hide[id]);
+  const filt = all.filter(id => byId[id] && kindEnabled(byId[id]));
+  return filt.length ? filt : all;
+}
 function chapterStats(b, n) {
-  const ids = (b.per[n] || []).filter(id => !S.hide[id]), seen = ids.filter(id => S.cards[id]);
+  const ids = chapterActiveIds(b, n), seen = ids.filter(id => S.cards[id]);
   const r = seen.length ? seen.reduce((a, id) => a + nowR(S.cards[id]), 0) / seen.length : 0;
   return {total: ids.length, seen: seen.length, r};
 }
@@ -892,12 +901,18 @@ function rColor(r) { return r >= 0.9 ? "var(--easy)" : r >= 0.8 ? "var(--solid)"
 function applyRestore(raw) {
   try {
     const b = JSON.parse(String(raw || "").trim().replace(/^QUICK-REVISION-BACKUP\s*/, ""));
+    if (!b || typeof b !== "object" || (!b.cards && !b.days && !b.sel)) throw new Error("bad");
     let k = 0;
     for (const id in b.cards || {}) { const r = normCard(b.cards[id]), l = S.cards[id]; if (!l || (r.t || 0) > (l.t || 0)) { S.cards[id] = r; k++; } }
     for (const d in b.days || {}) S.days[d] = Math.max(S.days[d] || 0, b.days[d]);
     for (const d in b.ds || {}) if (!S.ds[d]) S.ds[d] = b.ds[d];
     if (b.sel) for (const x in b.sel) S.sel[x] = Array.from(new Set((S.sel[x] || []).concat(b.sel[x]))).sort((p, q) => p - q);
     if (b.star) S.star = Object.assign(S.star || {}, b.star);
+    if (b.hide) S.hide = Object.assign(S.hide || {}, b.hide);
+    if (b.set && typeof b.set === "object") {
+      S.set = Object.assign(S.set, b.set, {kinds: Object.assign({}, S.set.kinds, b.set.kinds || {})});
+      applyTheme();
+    }
     S.t = Date.now(); save(); sync.meta(); toast("Restored " + k + " cards."); render();
   } catch (e) { toast("That isn't a Quick Revision backup."); }
 }
@@ -922,7 +937,7 @@ function openChapterSheet(bid, ch) {
   const ct = b.chapters.find(x => x[0] === ch);
   const st = chapterStats(b, ch);
   const t = today();
-  const due = (b.per[ch] || []).filter(id => !S.hide[id] && S.cards[id] && S.cards[id].due <= t).length;
+  const due = chapterActiveIds(b, ch).filter(id => S.cards[id] && S.cards[id].due <= t).length;
   const body = '<div class="chsheet"><p class="note" style="margin:0">' + esc(b.name) + '</p>' +
     '<div class="chstats"><div><b>' + st.seen + "/" + st.total + "</b><span>Met</span></div>" +
     '<div><b>' + (st.seen ? Math.round(100 * st.r) + "%" : "–") + "</b><span>Recall</span></div>" +
@@ -1240,7 +1255,7 @@ function viewChapters() {
   const keep = () => { S.t = Date.now(); save(); sync.meta(); render(); };
   document.getElementById("thm").onclick = () => openPicker("Appearance", THEMES.map(o => [o[0], o[1]]), S.set.theme || "system", v => { S.set.theme = v; applyTheme(); keep(); });
   document.getElementById("len").onclick = () => openPicker("Cards per round", [[5, "5 cards", "About two minutes"], [8, "8 cards"], [12, "12 cards", "About five minutes"], [16, "16 cards"], [20, "20 cards", "About ten minutes"]], S.set.len, v => { S.set.len = v; keep(); });
-  document.getElementById("pd").onclick = () => openPicker("New cards a day", [[5, "5 a day", "Gentle"], [10, "10 a day"], [15, "15 a day"], [25, "25 a day", "Default"], [40, "40 a day"], [60, "60 a day", "Heavy: lots of reviews later"]], S.set.perDay, v => { S.set.perDay = v; keep(); });
+  document.getElementById("pd").onclick = () => openPicker("New cards a day", [[5, "5 a day", "Gentle"], [10, "10 a day"], [15, "15 a day", "Default"], [25, "25 a day"], [40, "40 a day"], [60, "60 a day", "Heavy: lots of reviews later"]], S.set.perDay, v => { S.set.perDay = v; keep(); });
   document.getElementById("tmr").onclick = () => openPicker("Answer timer", [[0, "Off"], [60, "60 seconds", "A crisp interview answer"], [90, "90 seconds", "Room for an example"]], S.set.timer || 0, v => { S.set.timer = v; keep(); });
   document.getElementById("ret").onclick = () => openPicker("Recall target", RET.map(o => [o[0], o[1], o[2]]), S.set.ret, v => { S.set.ret = v; keep(); });
   const bh = document.getElementById("brwhid");
