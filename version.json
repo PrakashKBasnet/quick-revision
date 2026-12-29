@@ -1,12 +1,14 @@
 {
- "content": 28,
+ "content": 29,
  "apk": 4,
- "hash": "1dd3c12d4294b5243549431a4a83050eb788461b43275e6801ce2f136c39c27a",
+ "hash": "1e6e639d1f2b14e5f7124800072f7106e797242cdbfd0814e59157c56e7abf13",
  "files": [
   "index.html",
   "deck.json",
   "katex.css",
-  "mobile_labs.js"
+  "mobile_labs.js",
+  "diagnostics.js",
+  "recall.css"
  ],
  "apkFile": "quick-revision.apk"
 }

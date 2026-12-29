@@ -673,12 +673,14 @@ details.rm-fold summary::after{flex:none}
 .lockin-log div{padding:8px 0;border-top:1px solid #ffffff35}
 .lockin-log b{font:500 14px var(--mono)}
 </style>
+<link rel="stylesheet" href="recall.css">
 </head>
 <body>
 <main id="app"><div class="top"><h1>Quick Revision</h1><p class="note" id="load">Loading your cards…</p></div></main>
 <nav class="tabs" id="tabs"></nav>
 <div class="toast" id="toast"></div>
 <script src="mobile_labs.js"></script>
+<script src="diagnostics.js"></script>
 <script>
 {
 const KEY = "rv1";
@@ -701,6 +703,7 @@ const FURTHER = {
   notation: ["Say the line out loud in words.", "Where have you seen this symbol in a paper or a docstring?"],
   reinforce: ["Close the answer and rewrite the tricky line cold.", "Name the exact trap you fell into before so it never bites twice."]};
 const IC = {
+  settings: '<path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
   undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -725,7 +728,7 @@ const IC = {
   more: '<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>'};
 const icon = (n, cls) => '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>";
-const TABS = [["", "Roadmap", "map"], ["skim", "Library", "book"], ["progress", "Progress", "chart"], ["chapters", "Settings", "list"]];
+const TABS = [["", "Recall", "home"], ["read", "Read", "book"], ["skim", "Library", "list"], ["progress", "Progress", "chart"], ["chapters", "Settings", "settings"]];
 document.getElementById("tabs").innerHTML = TABS.map(t => '<a href="#' + t[0] + '" data-v="' + t[0] + '"><span class="p">' + icon(t[2]) + "</span>" + t[1] + "</a>").join("");
 
 // FSRS-5 with its published default parameters (open-spaced-repetition, "The Algorithm").
@@ -835,8 +838,9 @@ function buriedTodayCount() {
   return n;
 }
 function saveRound() {
+  const key = round?.quick ? quickKey : ROUND_KEY;
   try {
-    if (!round || !round.q || round.pos >= round.q.length) { localStorage.removeItem(ROUND_KEY); return; }
+    if (!round || !round.q || round.pos >= round.q.length) { localStorage.removeItem(key); return; }
     const snap = {
       d: today(), pos: round.pos, res: round.res, conf: round.conf,
       missed: round.missed.map(c => c.id),
@@ -844,21 +848,21 @@ function saveRound() {
       weak: !!round.weak, chapter: !!round.chapter, star: !!round.star, gap: !!round.gap, gapSkill: round.gapSkill || "", node: round.node || "",
       q: round.q.map(x => ({id: x.c.id, rev: x.rev, conf: x.conf, typed: x.typed, shown: x.shown, tries: x.tries, write: x.write, code: x.code, fu: x.fu, hinted: !!x.hinted, rung: x.rung || 0, imode: x.imode || "", mistakes: x.mistakes || 0, autoG: x.autoG == null ? null : x.autoG, bank: x.bank || null, picks: x.picks || null, slot: x.slot || 0, r1res: x.r1res || null, r2res: x.r2res || null, bugStep: x.bugStep || 0, bugWrong: x.bugWrong || [], bugClue: x.bugClue || "", bugOpts: x.bugOpts || null, bugPick: x.bugPick == null ? -1 : x.bugPick, pbank: x.pbank || null, ppicks: x.ppicks || null, pres: x.pres || null}))
     };
-    localStorage.setItem(ROUND_KEY, JSON.stringify(snap));
+    localStorage.setItem(key, JSON.stringify(snap));
   } catch (e) {}
 }
-function clearRound() { try { localStorage.removeItem(ROUND_KEY); } catch (e) {} }
-function loadSavedRound() {
+function clearRound() { try { localStorage.removeItem(round?.quick ? quickKey : ROUND_KEY); } catch (e) {} }
+function loadSavedRound(key=ROUND_KEY) {
   try {
-    const snap = JSON.parse(localStorage.getItem(ROUND_KEY));
-    if (!snap || snap.d !== today() || !Array.isArray(snap.q) || snap.pos >= snap.q.length) return null;
+    const snap = JSON.parse(localStorage.getItem(key));
+    if (!snap || !Array.isArray(snap.q) || snap.pos >= snap.q.length) return null;
     const q = [];
     for (const x of snap.q) {
       const c = byId[x.id]; if (!c) continue;
       q.push({c, rev: !!x.rev, conf: x.conf || null, typed: x.typed || "", shown: !!x.shown, tries: x.tries || 0, write: !!x.write, code: !!x.code, t0: 0, fu: x.fu || 0, hinted: !!x.hinted, rung: x.rung || 0, imode: x.imode || "", mistakes: x.mistakes || 0, autoG: x.autoG == null ? null : x.autoG, bank: x.bank || null, picks: x.picks || null, slot: x.slot || 0, r1res: x.r1res || null, r2res: x.r2res || null, bugStep: x.bugStep || 0, bugWrong: x.bugWrong || [], bugClue: x.bugClue || "", bugOpts: x.bugOpts || null, bugPick: x.bugPick == null ? -1 : x.bugPick, pbank: x.pbank || null, ppicks: x.ppicks || null, pres: x.pres || null});
     }
     if (snap.pos >= q.length) return null;
-    return {q, pos: snap.pos, res: snap.res || [], missed: (snap.missed || []).map(id => byId[id]).filter(Boolean), conf: snap.conf || [],
+    return {quick:key===quickKey, q, pos: snap.pos, res: snap.res || [], missed: (snap.missed || []).map(id => byId[id]).filter(Boolean), conf: snap.conf || [],
             weak: !!snap.weak, chapter: !!snap.chapter, star: !!snap.star, gap: !!snap.gap, gapSkill: snap.gapSkill || "", node: snap.node || "", label: snap.label || "Study round"};
   } catch (e) { return null; }
 }
@@ -1019,7 +1023,7 @@ function item(c) {
   const code = (c.k === "work" && (c.t === "Code" || c.t === "Implement")) || (c.k === "reinforce" && (c.t === "Code" || c.t === "Formula" || c.t === "Debug"));
   const hits = gapHits(c.id);
   const tapM = isGap(c) ? primaryTapMode(c) : "";
-  const imode = isGap(c) ? (hits === 0 && tapM ? tapM : (c.r2 ? "r2" : tapM)) : "";
+  const imode = c.bug && !isGap(c) ? "bug" : isGap(c) ? (hits === 0 && tapM ? tapM : (c.r2 ? "r2" : tapM)) : "";
   const rung = isGap(c) ? (imode === "r2" ? (hits >= 2 ? 3 : 2) : 1) : 0;
   const r1s = imode === "r1" ? initR1(c) : {bank: null, picks: null, slot: 0};
   const bugs = imode === "bug" ? initBug(c) : {bugStep: 0, bugWrong: [], bugClue: "", bugOpts: null, bugPick: -1};
@@ -1157,7 +1161,7 @@ function grade(g) {
   if (it.tries === 0) { round.res.push(g); if (it.conf) round.conf.push([it.conf, g]); }
   // Successive relearning: a miss comes back later in this round until you get it (at most 3 tries).
   // Session-gap misses return sooner (+2) so you rewrite them cold while the correction is fresh.
-  if (g === 0 && it.tries < 2) {
+  if (!round.quick && g === 0 && it.tries < 2) {
     const again = Object.assign(item(c), {tries: it.tries + 1, rev: it.rev, write: it.rung === 1 ? false : it.write});
     const offset = isGap(c) ? 2 : (it.conf === "sure" ? 3 : 4);
     round.q.splice(Math.min(round.q.length, round.pos + offset), 0, again);
@@ -1207,6 +1211,7 @@ function chip(c, rev) { return '<span class="kc k-' + c.k + '">' + KIND[c.k] + (
 function cardBody(it, open) {
   const c = it.c;
   let h = "";
+  if (it.imode === "bug") return '<div class="q md">' + md(c.f) + "</div>";
   if (c.k === "reinforce") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">' + (ASKR[c.t] || "Work it out from scratch before you check.") + "</p>");
   else if (c.k === "work") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">' + (ASKW[c.t] || "What would you do? Answer before you look.") + "</p>");
   else if (c.k === "interview") h += '<div class="q md">' + md(c.f) + "</div>" + (open ? "" : '<p class="ask">Answer out loud, as you would in the interview.</p>');
@@ -1234,6 +1239,7 @@ const QKEYS_MATH = [["@", " @ "], [".T", ".T"], ["(32, 64)", "(32, 64)"], ["(10,
 const IMODE_LABEL = {bug: "Tap the Bug", parsons: "Assemble Code", r1: "Fill the Trap", r2: "Blank Cell"};
 function rungBar(it, open) {
   const c = it.c;
+  if (round?.quick && c.bug) return "";
   if (!isGap(c)) return "";
   const isR2 = it.imode === "r2";
   const cls = isR2 ? (gapHits(c.id) >= 2 ? " r3" : " r2") : "";
@@ -1244,7 +1250,7 @@ function rungBar(it, open) {
     : "";
   return '<div class="rungbar"><span class="rungtag' + cls + '">' + lbl + "</span>" + sw + "</div>";
 }
-function renderBug(it, open) {
+function renderBug(it, open, preview = false) {
   const bg = it.c.bug;
   if (!bg) return "";
   if (!it.bugOpts) Object.assign(it, initBug(it.c));
@@ -1257,6 +1263,7 @@ function renderBug(it, open) {
     h += '<button type="button" class="bline' + cls + '" data-bl="' + idx + '"' + (dis ? " disabled" : "") + '><span class="ln">' + (idx + 1) + "</span><span>" + (empty ? " " : hlCode(ln)) + "</span></button>";
   });
   h += "</div>";
+  if (preview) return h;
   if (it.bugStep === 0 && !open) {
     h += it.bugClue
       ? '<div class="fb bad"><b>Not that line — look closer:</b> ' + inline(it.bugClue) + "</div>"
@@ -1504,7 +1511,8 @@ function cardFace(it, open) {
       h += '<div class="ans md">' + md(sf.main) + "</div>";
       h += '<div class="fu"><b>' + icon("chat") + " They follow up</b><p>" + inline(sf.q) + "</p>" + (it.fu ? '<div class="md">' + md(sf.ans) + "</div>" : '<p class="ask">Answer it out loud too.</p>') + "</div>";
     } else h += '<div class="ans md">' + (c.k === "word" && it.rev ? "<p><strong>" + inline(c.f) + "</strong></p>" : "") + md(c.a) + "</div>";
-    h += cardExtraToolsHtml(c);
+    if (c.transfer) h += '<details class="context"><summary>'+esc(c.transfer[0])+'</summary><div class="md">'+md(c.transfer[1])+'</div></details>';
+    h += cardExtraToolsHtml(c) + contextFor(c);
     if (c.tr) h += '<div class="trap"><b>Watch the trap</b>' + inline(c.tr) + "</div>";
     if (it.tries) h += '<p class="flag">You missed this one a moment ago — rewrite it cleanly.</p>';
     const f = FURTHER[c.k]; h += '<p class="further">' + icon("bulb") + "<span>" + f[c.i % f.length] + "</span></p>";
@@ -1515,7 +1523,7 @@ function cardFace(it, open) {
 function viewRound() {
   if (!round) { round = loadSavedRound(); }
   if (!round) { location.hash = ""; return; }
-  if (round.pos >= round.q.length) return viewDone();
+  if (round.pos >= round.q.length) return round.quick ? viewQuickDone() : viewDone();
   saveRound();
   const it = round.q[round.pos], st = S.cards[it.c.id], starred = !!(S.star && S.star[it.c.id]);
   document.getElementById("tabs").style.display = "none";
@@ -1531,21 +1539,21 @@ function viewRound() {
     '<button id="moreact">' + icon("more") + "More</button></div>";
   if (needFu) {
     h += '<div class="dock"><div class="in one"><button class="btn pri" id="fu">Show the follow-up answer</button></div></div>';
-  } else if (it.shown && it.autoG != null && isGap(it.c)) {
-    const ag = it.autoG, d = gap(today(), schedule(st, ag, true).due);
-    const lbl = ag === 2 ? "Continue · Solid" : ag === 1 ? "Continue · Shaky" : ag === 3 ? "Continue · Easy" : "Got it · Try again soon";
-    const sub = ag === 0 ? "re-queued" : ivText(d);
-    const note = !isGraduated(it.c) && ag >= 2 ? (gapHits(it.c.id) === 1 ? "Graduates this skill to FSRS!" : "1/2 hits · upgrades to Blank Cell next") : "Auto-graded from your attempt";
+  } else if (it.shown && it.autoG != null && (isGap(it.c) || it.c.bug)) {
+    const ag = it.autoG, d = gap(today(), schedule(st, ag, isGap(it.c)).due);
+    const lbl = round.quick ? "Save · "+GRADES[ag][0] : ag === 2 ? "Continue · Solid" : ag === 1 ? "Continue · Shaky" : ag === 3 ? "Continue · Easy" : "Got it · Try again soon";
+    const sub = ag === 0 && !round.quick ? "re-queued" : ivText(d);
+    const note = round.quick ? "Save this rating or choose another below" : !isGraduated(it.c) && ag >= 2 ? (gapHits(it.c.id) === 1 ? "Graduates this skill to FSRS!" : "1/2 hits · upgrades to Blank Cell next") : "Auto-graded from your attempt";
     h += '<div class="dock"><p class="hint">' + note + '</p><div class="autodock"><button class="autobtn g' + ag + '" data-g="' + ag + '">' + lbl + " <small>(" + sub + ')</small></button>' +
       '<div class="ovr"><span>Override:</span>' + GRADES.map((g, i) => '<button type="button" class="' + (i === ag ? "on" : "") + '" data-g="' + i + '">' + g[0] + "</button>").join("") + "</div></div></div>";
   } else if (it.shown) {
-    const gapHint = isGap(it.c) && !isGraduated(it.c)
+    const gapHint = round.quick ? "Rate your recall to save this question" : isGap(it.c) && !isGraduated(it.c)
       ? (gapHits(it.c.id) === 1 ? "1 more Solid/Easy graduates this gap to normal FSRS" : "Needs 2 Solid/Easy hits in a row to graduate")
       : (it.conf === "sure" ? "You felt sure. Be honest if you missed it." : "Swipe right for Solid, left for Missed");
     h += '<div class="dock"><p class="hint">' + gapHint + '</p><div class="in">' +
       GRADES.map((g, i) => {
         const d = gap(today(), schedule(st, i, isGap(it.c)).due);
-        return '<button class="g ' + g[1] + '" data-g="' + i + '">' + g[0] + "<small>" + (i === 0 ? "again" : ivText(d)) + "</small></button>";
+        return '<button class="g ' + g[1] + '" data-g="' + i + '">' + g[0] + "<small>" + (i === 0 && !round.quick ? "again" : ivText(d)) + "</small></button>";
       }).join("") + "</div></div>";
   } else if (it.imode === "bug" && it.c.bug) {
     h += '<div class="dock"><div class="in one"><button class="btn cf" id="bugrev">Show answer</button></div></div>';
@@ -1570,7 +1578,7 @@ function viewRound() {
   }
   app.innerHTML = h;
   const ta = document.getElementById("typed");
-  if (ta) ta.oninput = () => { it.typed = ta.value; };
+  if (ta) ta.oninput = () => { it.typed = ta.value; saveRound(); };
   const nb = document.getElementById("nudgebtn");
   if (nb) nb.onclick = () => { it.hinted = !it.hinted; haptic(0); saveRound(); render(); };
   const rsw = document.getElementById("rungsw");
@@ -1586,15 +1594,13 @@ function viewRound() {
     haptic(0); saveRound(); render();
   };
   // Tap-the-Bug handlers
+  function revealFeedback() {
+    const feedback = app.querySelector(it.shown ? ".ans" : ".fb.bad, .fb.ok");
+    if (feedback) feedback.scrollIntoView({block:"start"});
+  }
   app.querySelectorAll("[data-bl]").forEach(b => b.onclick = () => {
-    const idx = +b.dataset.bl, bg = it.c.bug;
-    if (idx === bg.bad) { it.bugStep = 1; it.bugClue = ""; haptic(1); }
-    else {
-      if (it.bugWrong.indexOf(idx) < 0) it.bugWrong.push(idx);
-      it.bugClue = (bg.clues && bg.clues[idx]) || ("Line " + (idx + 1) + " is fine — check another line.");
-      it.mistakes = (it.mistakes || 0) + 1; haptic(2);
-    }
-    saveRound(); render();
+    chooseLine(it,+b.dataset.bl);
+    saveRound(); render(); revealFeedback();
   });
   app.querySelectorAll("[data-bo]").forEach(b => b.onclick = () => {
     const oi = +b.dataset.bo;
@@ -1606,10 +1612,10 @@ function viewRound() {
     } else {
       it.mistakes = (it.mistakes || 0) + 1; haptic(2);
     }
-    saveRound(); render();
+    saveRound(); render(); revealFeedback();
   });
   const bugrev = document.getElementById("bugrev");
-  if (bugrev) bugrev.onclick = () => { it.bugStep = 1; it.autoG = 0; it.conf = "unsure"; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); };
+  if (bugrev) bugrev.onclick = () => { it.bugStep = 1; it.autoG = 0; it.conf = "unsure"; it.shown = true; haptic(0); saveRound(); render(); revealFeedback(); };
   // Parsons Code Assembly handlers
   app.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => {
     const bi = +b.dataset.pt;
@@ -1785,7 +1791,7 @@ function viewDone() {
       "<span>" + esc(where(c)) + (c.s && c.k !== "gist" ? " · " + esc(c.t) : "") + "</span></li>").join("") + "</ul></div>";
     h += '<button class="btn wide" id="askm" style="margin-top:12px">' + icon("chat") + "Ask Claude about these</button>";
   }
-  h += '<div class="two" style="margin-top:20px"><button class="btn pri" id="again">' + (round.node ? "Next sprint step" : round.gap && gapCards(round.gapSkill).length ? "Next gaps" : "Another round") + '</button><a class="btn" href="#">Back to Roadmap</a></div>';
+  h += '<div class="two" style="margin-top:20px"><button class="btn pri" id="again">' + (round.node ? "Next sprint step" : round.gap && gapCards(round.gapSkill).length ? "Next gaps" : "Another round") + '</button><a class="btn" href="#">Back to Recall</a></div>';
   app.innerHTML = h;
   document.getElementById("again").onclick = () => {
     round = round.node ? sprintWorkoutRound() : round.gap && gapCards(round.gapSkill).length ? gapRound(round.gapSkill) : buildRound(S.set.len);
@@ -2076,7 +2082,8 @@ function showStudy(toggle = false) {
   button.onclick = () => showStudy(true);
   if (log.dataset.day !== key || toggle) {
     log.dataset.day = key;
-    box.closest(".sband").querySelector(".bandtop span").textContent =
+    const stamp = box.closest(".sband")?.querySelector(".bandtop span");
+    if (stamp) stamp.textContent =
       date.toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"short"});
     const days = studyTotals(state, now);
     const keys = Object.keys(days).filter(d => d < key).sort().reverse();
@@ -2102,7 +2109,7 @@ function viewToday() {
   const nextProg = nextNd ? nodeProgress(nextNd.id) : null;
   const dueAll = plan(true).due.length;
   const done = S.days[today()] || 0;
-  const dailyGoal = Math.max(done, 8);
+
   const fsrsR = buildRound(S.set.len);
 
   // Determine current active stage & frontier book on the 11-book research roadmap
@@ -2128,7 +2135,7 @@ function viewToday() {
     <details><summary>Study history</summary><div class="lockin-log"></div></details>
   </section>`;
   if (homeMode === "sprint") {
-    h += '<div class="sp-hero"><div><span class="sp-kicker">' + icon("bolt") + 'Active Sprint</span><h1 class="sp-title">' + esc(sp.title) + '</h1><p class="sp-sub">' + esc(sp.subtitle) + "</p></div>" + ring(done, dailyGoal) + "</div>";
+    h += '<div class="sp-hero"><div><span class="sp-kicker">' + icon("bolt") + 'Active Sprint</span><h1 class="sp-title">' + esc(sp.title) + '</h1><p class="sp-sub">' + esc(sp.subtitle) + "</p></div>" + "</div>";
     h += spineStripHtml();
     h += '<div class="sp-bar"><i style="width:' + spPct + '%"></i></div>';
     h += '<div class="sp-stat"><span>' + earnedSteps + " / " + maxSteps + " rungs · " + closedAll + " of " + allGaps.length + " mastered</span><span>" + spPct + "%</span></div>";
@@ -2138,7 +2145,7 @@ function viewToday() {
     h += '<button class="btn go wide" id="spgo">' + icon("bolt") + esc(ctaLabel) + "</button></section>";
   } else {
     h += '<div class="sp-hero"><div><span class="sp-kicker">' + icon("map") + "Stage " + curStage.num + " of 6 · " + esc(curStage.title) + '</span><h1 class="sp-title">ML Research Path</h1><p class="sp-sub">' +
-      unlockedBooksCount + " of 11 books active · " + (dueAll ? dueAll + " cards due" : "all caught up") + "</p></div>" + ring(done, dailyGoal) + "</div>";
+      unlockedBooksCount + " of 11 books active · " + (dueAll ? dueAll + " cards due" : "all caught up") + "</p></div>" + "</div>";
     h += spineStripHtml();
     const mainCta = sprintActive
       ? "Next Sprint · " + nextNd.num + ". " + nextNd.title
@@ -2917,7 +2924,7 @@ function filterCards() {
 function openCardSheet(c) {
   const starred = !!(S.star && S.star[c.id]), hidden = !!S.hide[c.id];
   const body = '<div class="sprev"><div class="chead" style="margin-bottom:10px">' + chip(c, false) + '<span class="src">' + esc(where(c)) + "</span></div>" +
-    cardBody(item(c), true) + '<div class="ans md">' + md(c.a || "") + "</div>" +
+    cardBody(item(c), true) + (c.bug ? '<div class="md">'+md("```python\n"+c.bug.lines.join("\n")+"\n```")+'</div>' : '') + '<div class="ans md">' + md(c.a || "") + "</div>" +
     cardExtraToolsHtml(c) +
     (c.tr ? '<div class="trap"><b>Watch the trap</b>' + inline(c.tr) + "</div>" : "") +
     '<div class="acts2">' +
@@ -3170,7 +3177,7 @@ const RET = [[0.85, "85% · lighter", "Fewer reviews, more forgetting"], [0.9, "
 const THEMES = [["system", "System"], ["light", "Light"], ["dark", "Dark"]];
 function viewChapters() {
   const hid = Object.keys(S.hide).length;
-  let h = '<div class="top"><h1>Chapters</h1></div>';
+  let h = '<div class="top"><h1>Settings</h1></div>';
   let books = '<h2 style="margin-top:8px">Finished chapters</h2><div class="box" style="padding-top:4px;padding-bottom:4px">';
   for (const b of deck.books) {
     if (!b.count) continue;
@@ -3274,17 +3281,178 @@ function copyText(txt, ok) {
 let tt;
 function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2400); }
 
+// Short sessions are independent of a paused Library workout.
+const quickKey = KEY + "-quick";
+const lanes = {debug:"Debug", explain:"Explain", math:"Math", review:"Review"};
+let lane = lanes[S.lane] ? S.lane : "debug", offset = 0;
+function quickPool(mode) {
+  const {due, fresh} = plan(true);
+  if (mode === "review") return due;
+  const match = c => mode === "debug" ? c.bug :
+    mode === "math" ? ["formula","notation"].includes(c.k) :
+    !c.bug && ["work","interview","gist","review"].includes(c.k);
+  const eligible = pool(true).filter(match);
+  const seen = eligible.filter(c => S.cards[c.id] && S.cards[c.id].due > today())
+    .sort((a,b) => S.cards[a.id].t - S.cards[b.id].t);
+  const unseen = fresh.filter(match);
+  // Put the new traced examples first, then rotate through books.
+  return due.filter(match).concat(mode === "debug" ? unseen.sort((a,b) => Number(!!b.transfer)-Number(!!a.transfer)) : interleave(unseen), seen);
+}
+function quickStart(c, line) {
+  const it = item(c);
+  if (c.bug) Object.assign(it, initBug(c), {imode:"bug",write:false});
+  round = {quick:true, q:[it], pos:0, res:[], missed:[], conf:[], label:"Quick recall"};
+  if (line != null) chooseLine(it, line);
+  saveRound();
+  location.hash = "round";
+}
+function chooseLine(it, idx) {
+  const bg = it.c.bug;
+  if (idx === bg.bad) { it.bugStep = 1; it.bugClue = ""; haptic(1); }
+  else {
+    if (!it.bugWrong.includes(idx)) it.bugWrong.push(idx);
+    it.bugClue = bg.clues?.[idx] || "Line " + (idx + 1) + " can stay. " + (it.c.h || "Trace the values one line earlier.");
+    it.mistakes++; haptic(2);
+  }
+}
+function resumeStrip(saved, quick) {
+  if (!saved) return "";
+  const c = saved.q[saved.pos].c;
+  return '<div class="resume"><div><b>' + esc(quick ? "Unfinished question" : saved.label) +
+    '</b><span>' + esc(where(c)) + '</span></div><div class="racts"><button class="btn" data-drop="'+Number(quick)+'">Drop</button><button class="btn pri" data-resume="'+Number(quick)+'">Resume</button></div></div>';
+}
+function viewRecall() {
+  const quick = loadSavedRound(quickKey), workout = loadSavedRound();
+  const cards = quickPool(lane), c = cards[offset % cards.length];
+  const last = byId[S.readId];
+  let h = '<div class="folio"><header class="deskhead"><h1>Recall</h1><a href="#roadmap">'+icon("map")+' Roadmap</a></header>' +
+    '<section class="lockin" id="lockin" aria-label="Study stopwatch"><div class="lockin-row"><div><strong>'+icon("clock")+' Today</strong><time role="timer">00:00:00</time></div><button class="btn">Start</button></div><details><summary>Study history</summary><div class="lockin-log"></div></details></section>';
+  h += resumeStrip(quick,true) + resumeStrip(workout,false);
+  if (!quick) {
+    h += '<div class="modes">' + Object.entries(lanes).map(([id,text]) => '<button data-lane="'+id+'" aria-pressed="'+(lane===id)+'">'+text+'</button>').join("")+'</div>';
+    if (c) {
+      const bug = !!c.bug, st = S.cards[c.id];
+      h += '<article class="paper"><div class="byline"><span>'+esc(where(c))+'</span><button id="swap">'+icon("refresh")+' Swap</button></div>' +
+        '<div class="eyebrow">'+(bug ? "Find the bug" : esc(KIND[c.k]))+(st ? (st.due<=today() ? " · Due" : " · Extra practice") : "")+'</div>' +
+        (bug ? '<div class="md lead">'+md(c.f)+'</div><p class="tapnote">Tap the line you would change.</p>'+renderBug(item(c),false,true) :
+          cardBody(item(c),false)) +
+        '<button class="btn wide '+(bug ? 'quiet':'pri')+'" id="begin">'+(bug ? (c.h ? 'Get a hint':'Open exercise') : 'Try this question')+icon("next")+'</button></article>';
+    } else h += '<div class="box">'+(lane==="review" ? 'Nothing due. Pick another mode to practice whenever you like.' : 'No matching cards in your selected chapters. <a href="#chapters">Choose chapters and card types</a>')+'</div>';
+  }
+  h += '<a class="booklink" href="#read">'+icon("book")+'<span><small>'+(last ? "Continue reading" : "Read by chapter")+'</small><b>'+esc(last ? last.t : "Course notes & examples")+'</b></span>'+icon("next")+'</a></div>';
+  app.innerHTML = h; showStudy();
+  app.querySelectorAll("[data-lane]").forEach(b=>b.onclick=()=>{ lane=S.lane=b.dataset.lane;offset=0;save();render(); });
+  app.querySelectorAll("[data-resume]").forEach(b=>b.onclick=()=>{round=+b.dataset.resume?quick:workout;location.hash="round";});
+  app.querySelectorAll("[data-drop]").forEach(b=>b.onclick=()=>{localStorage.removeItem(+b.dataset.drop?quickKey:ROUND_KEY);render();});
+  if (!c || quick) return;
+  const swap = document.getElementById("swap");
+  swap.disabled = cards.length < 2;
+  swap.onclick=()=>{offset++;render();};
+  app.querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>quickStart(c,+b.dataset.bl));
+  document.getElementById("begin").onclick=()=>{quickStart(c);if(c.bug && c.h){round.q[0].hinted=true;saveRound();}};
+}
+function viewQuickDone() {
+  clearRound();
+  app.classList.remove("inround");
+  document.getElementById("tabs").style.display="";
+  const c=round.q[0]?.c;
+  if (!c) {location.hash="";return;}
+  const st=S.cards[c.id], next=quickPool(lane).find(x=>x.id!==c.id);
+  app.innerHTML='<div class="folio"><header class="deskhead"><h1>Saved</h1><a href="#">Done</a></header><article class="paper"><div class="eyebrow">'+esc(where(c))+'</div><h2>'+esc(c.title || GRADES[st.g][0])+'</h2><p>Next review '+esc(st.due)+'. You can stop here.</p>' +
+    (next?'<button class="btn pri wide" id="oneMore">One more '+icon("next")+'</button>':'')+
+    '<button class="btn wide quiet" id="revisit">Read explanation</button><button class="btn wide quiet" id="undo">Undo rating</button></article></div>';
+  if(next) document.getElementById("oneMore").onclick=()=>{quickStart(next);render();window.scrollTo(0,0);};
+  document.getElementById("revisit").onclick=()=>openCardSheet(c);
+  document.getElementById("undo").onclick=undoGrade;
+}
+function notesFor(c) {
+  return deck.cards.filter(x=>x.b===c.b && x.c===c.c && x.k==="gist" && !S.hide[x.id]);
+}
+function contextFor(c) {
+  const notes=notesFor(c);
+  if(!notes.length) return "";
+  const note=notes.find(x=>x.s===c.s);
+  const intro=deck.intros?.[c.b+"|"+c.c]?.y;
+  return '<details class="context"><summary>Read the chapter context</summary><div class="md">'+
+    (note && note!==c ? '<b>'+inline(note.t)+'</b>'+md(note.a) : '')+(intro ? md(intro) : '')+
+    '<a class="btn wide" href="#read/'+(note||notes[0]).id+'">Open chapter '+icon("next")+'</a></div></details>';
+}
+function viewReader(id) {
+  const notes=deck.cards.filter(c=>c.k==="gist" && !S.hide[c.id]);
+  const current=notes.find(c=>c.id===id) || notes.find(c=>c.id===S.readId) ||
+    notes.find(c=>S.sel[c.b]?.includes(c.c)) || notes[0];
+  if(!current){app.innerHTML='<p>No visible sections. <a href="#skim">Open Library</a></p>';return;}
+  const chapter=notesFor(current), index=chapter.indexOf(current), absolute=notes.indexOf(current);
+  const book=deck.books[bookIdx[current.b]], title=book.chapters.find(x=>x[0]===current.c)?.[1] || book.name;
+  const related=deck.cards.filter(c=>c.b===current.b && c.c===current.c && !S.hide[c.id] && !isBuried(c.id) && ["work","interview","review","quiz","reinforce"].includes(c.k));
+  const terms=deck.cards.filter(c=>c.k==="word" && c.b===current.b && c.c===current.c && c.s===current.s && !S.hide[c.id]);
+  const words = s => String(s).toLowerCase().match(/[a-z]{4,}/g) || [];
+  const concepts = new Set(words([current.t,current.a,...terms.map(c=>c.f)].join(" ")));
+  for(const w of words("with this when that they from what which into each than their have does only your them will more both")) concepts.delete(w);
+  const score = c => (c.s===current.s ? 3 : 0) + (c.bug ? 1 : 0) +
+    [...new Set(words(c.f+" "+c.a.slice(0,250)))].filter(w=>concepts.has(w)).length;
+  const example=related.map(c=>[c,score(c)]).sort((a,b)=>b[1]-a[1])[0]?.[0];
+  const intro=deck.intros?.[current.b+"|"+current.c];
+  const go=c=>"#read/"+c.id;
+  const oldId=S.readId;
+  const at=oldId===current.id ? S.readY||0 : 0;
+  S.readId=current.id; S.readY=at;
+  if(oldId!==current.id)save();
+  const starred=notes.filter(c=>S.star[c.id]);
+  app.innerHTML='<div class="folio"><header class="deskhead"><h1>Read</h1><button id="contents">'+icon("list")+' Chapters</button></header>'+
+    '<div class="readtools"><button id="bookmarks">'+icon("star")+' Saved ('+starred.length+')</button><button id="size" aria-label="Change reading size">Aa · '+(S.readSize||18)+'</button></div>'+
+    '<article class="paper reading" style="--reading:'+(Number(S.readSize)||18)+'px"><div class="eyebrow">'+esc(book.name)+' · '+current.c+'</div>'+
+    '<button class="chapterTitle" id="sections">'+esc(title)+icon("down")+'</button>'+
+    '<div class="readprogress"><i style="width:'+100*(index+1)/chapter.length+'%"></i></div>'+
+    '<div class="byline"><span>Section '+(index+1)+' of '+chapter.length+'</span><button id="mark">'+icon("star")+(S.star[current.id]?"Saved":"Save")+'</button></div>'+
+    '<h2>'+inline(current.t)+'</h2><div class="md">'+md(current.a)+'</div>'+
+    (terms.length ? '<details class="context"><summary>Key terms · '+terms.length+'</summary><div class="md">'+terms.map(c=>'<strong>'+inline(c.f)+'</strong>'+md(c.a)).join("")+'</div></details>':"")+
+    (intro?.y ? '<details class="context"><summary>Why this chapter matters</summary><div class="md">'+md(intro.y)+(intro.u?md(intro.u):"")+'</div></details>':"")+
+    (example ? '<div class="example"><div class="eyebrow">'+(example.s===current.s?"Try it":"From this chapter")+'</div><div class="md">'+md(example.f)+'</div>'+
+      (example.bug?'<div class="md">'+md("```python\n"+example.bug.lines.join("\n")+"\n```")+'</div>':"")+
+      (!loadSavedRound(quickKey)?'<button class="btn pri wide" id="tryRead">'+(example.bug?"Find the bug":"Test yourself")+'</button>':'<a class="btn wide" href="#">Resume unfinished question</a>')+
+      '<details class="context"><summary>Read the explanation</summary><div class="md">'+md(example.a)+(example.tr?md(example.tr):"")+'</div></details></div>':"")+
+    '</article><div class="two pageturn">'+(absolute?'<a class="btn" href="'+go(notes[absolute-1])+'">Previous</a>':'<a class="btn" href="#">Recall</a>')+
+    (notes[absolute+1]?'<a class="btn pri" href="'+go(notes[absolute+1])+'">'+(index+1===chapter.length?"Next chapter":"Next section")+'</a>':'<a class="btn pri" href="#">Finish</a>')+'</div></div>';
+  function choose(list,label) {
+    openPicker(label,list.map(c=>[c.id,c.s+"  "+c.t,bookName[c.b]]),current.id,v=>location.hash=go(byId[v]));
+  }
+  document.getElementById("sections").onclick=()=>choose(chapter,"Sections");
+  document.getElementById("contents").onclick=()=>{
+    const first=notes.filter((c,i)=>!i || c.b!==notes[i-1].b || c.c!==notes[i-1].c);
+    openPicker("Chapters",first.map(c=>[c.id,c.c+". "+(deck.books[bookIdx[c.b]].chapters.find(x=>x[0]===c.c)?.[1]||c.t),"",bookName[c.b]]),chapter[0].id,v=>location.hash=go(byId[v]));
+  };
+  document.getElementById("bookmarks").onclick=()=>starred.length?choose(starred,"Saved sections"):toast("Tap Save on a section to keep it here.");
+  document.getElementById("mark").onclick=()=>{toggleStar(current.id);render();};
+  document.getElementById("size").onclick=()=>{S.readSize=({18:20,20:22,22:16,16:18})[S.readSize||18]||18;save();render();};
+  const test=document.getElementById("tryRead");
+  if(test)test.onclick=()=>quickStart(example);
+  requestAnimationFrame(()=>{if(location.hash.startsWith("#read")) window.scrollTo(0,at);});
+}
+let readDelay;
+function storeReading() {
+  if(!document.querySelector(".reading"))return;
+  S.readY=window.scrollY;
+  clearTimeout(readDelay);
+  readDelay=setTimeout(save,400);
+}
+window.addEventListener("scroll",storeReading,{passive:true});
+window.addEventListener("pagehide",()=>{if(document.querySelector(".reading"))save();});
+
+
 function render() {
   clearTimeout(studyTick);
   if (!deck) return;
   const v = location.hash.replace("#", "");
   if (v !== "round") { app.classList.remove("inround"); document.getElementById("tabs").style.display = ""; round = null; }
-  document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === v.split("/")[0]));
   if (v === "round") viewRound();
   else if (v === "skim") viewSkim();
   else if (v === "progress") viewProgress();
   else if (v === "chapters") viewChapters();
-  else viewToday();
+  else if(v === "roadmap") viewToday();
+  else if(v.split("/")[0]==="read") viewReader(v.slice(5));
+  else viewRecall();
   fitMath();
 }
 // Long paper formulas shrink to fit the phone (down to 60%); only the very longest still scroll sideways.
@@ -3365,6 +3533,7 @@ async function startSync() {
 }
 
 fetch("deck.json").then(r => r.json()).then(d => {
+  if (typeof diagnosticCards === "function") d.cards.push(...diagnosticCards());
   deck = d;
   d.books.forEach((b, i) => { bookName[b.id] = b.name; bookIdx[b.id] = i; b.per = {}; b.count = 0; });
   d.cards.forEach((c, i) => { c.i = i; byId[c.id] = c; const b = d.books[bookIdx[c.b]]; (b.per[c.c] = b.per[c.c] || []).push(c.id); b.count++; });
