@@ -13,47 +13,47 @@
 /* Modern cobalt-blue Android study app (Poco X3 Pro 393 x ~800 CSS px),
    with crisp light polish for interactive labs, calculators, and Olah/3B1B/StatQuest math-steps. */
 :root{color-scheme:light;
---bg:#f2f4fa;--surf:#ffffff;--surf2:#e9edf8;--ink:#0e1530;--mut:#5b6480;--line:#dfe3ef;--rule:#cfd6ea;
+--bg:#f2f4fa;--surf:#ffffff;--surf2:#e9edf8;--ink:#0e1530;--mut:#5b6480;--line:#dfe3ef;--rule:#cfd6ea;--hair:rgba(14,21,48,.05);
 --pri:#2f5bea;--pri2:#1d3db8;--onpri:#ffffff;--soft:#e6ecff;
 --acc:#e5484d;--acc-soft:rgba(229,72,77,.12);--onacc:#ffffff;
 --miss:#e5484d;--shaky:#d48806;--solid:#2f5bea;--easy:#12a150;
 --ochre:rgba(212,136,6,.13);
 --kg:#2f5bea;--kw:#0b8f8a;--kq:#7a45e6;--kf:#e2542f;--kj:#c2255c;--ki:#0f8a4f;--kn:#b8860b;--kr:#d9385a;
 --code:#f3f5fb;--grid:rgba(47,91,234,.045);
---sh:0 1px 2px rgba(14,21,48,.06),0 8px 24px rgba(14,21,48,.07);
+--sh:0 1px 2px rgba(14,21,48,.05),0 6px 20px rgba(14,21,48,.065);
 --tk-k:#9a2f7e;--tk-s:#196b43;--tk-n:#b45309;
 --c4:#7a45e6;--c4-soft:rgba(122,69,230,.12);--c5:#0b8f8a;--c5-soft:rgba(11,143,138,.12);
 --sans:Figtree,system-ui,-apple-system,sans-serif;
 --mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=light]){color-scheme:dark;
-    --bg:#0b1020;--surf:#151b2e;--surf2:#1d2541;--ink:#eef1fb;--mut:#98a2c3;--line:#262f50;--rule:#34406b;
-    --pri:#5b7cff;--pri2:#2f4fd6;--onpri:#ffffff;--soft:#1c2650;
+    --bg:#0b1020;--surf:#141b30;--surf2:#1c2642;--ink:#eef1fb;--mut:#98a2c3;--line:#263154;--rule:#344270;--hair:rgba(255,255,255,.065);
+    --pri:#5b7cff;--pri2:#2f4fd6;--onpri:#ffffff;--soft:#1c2854;
     --acc:#ff6369;--acc-soft:rgba(255,99,105,.15);--onacc:#ffffff;
     --miss:#ff6369;--shaky:#ffb340;--solid:#6d8bff;--easy:#2fd479;
     --ochre:rgba(255,179,64,.15);
     --kg:#7d97ff;--kw:#3cd1c9;--kq:#b18cff;--kf:#ff8a65;--kj:#f783ac;--ki:#4cd38a;--kn:#f5c451;--kr:#ff6b8a;
-    --code:#0f1426;--grid:rgba(91,124,255,.07);
-    --sh:0 1px 2px rgba(0,0,0,.22),0 8px 24px rgba(0,0,0,.26);
+    --code:#0f1529;--grid:rgba(91,124,255,.07);
+    --sh:0 2px 6px rgba(0,0,0,.28),0 10px 26px rgba(0,0,0,.28);
     --tk-k:#d896ff;--tk-s:#7ee787;--tk-n:#f2b46d;
     --c4:#b18cff;--c4-soft:rgba(177,140,255,.16);--c5:#3cd1c9;--c5-soft:rgba(60,209,201,.16)}
 }
 :root[data-theme=dark]{color-scheme:dark;
-  --bg:#0b1020;--surf:#151b2e;--surf2:#1d2541;--ink:#eef1fb;--mut:#98a2c3;--line:#262f50;--rule:#34406b;
-  --pri:#5b7cff;--pri2:#2f4fd6;--onpri:#ffffff;--soft:#1c2650;
+  --bg:#0b1020;--surf:#141b30;--surf2:#1c2642;--ink:#eef1fb;--mut:#98a2c3;--line:#263154;--rule:#344270;--hair:rgba(255,255,255,.065);
+  --pri:#5b7cff;--pri2:#2f4fd6;--onpri:#ffffff;--soft:#1c2854;
   --acc:#ff6369;--acc-soft:rgba(255,99,105,.15);--onacc:#ffffff;
   --miss:#ff6369;--shaky:#ffb340;--solid:#6d8bff;--easy:#2fd479;
   --ochre:rgba(255,179,64,.15);
   --kg:#7d97ff;--kw:#3cd1c9;--kq:#b18cff;--kf:#ff8a65;--kj:#f783ac;--ki:#4cd38a;--kn:#f5c451;--kr:#ff6b8a;
-  --code:#0f1426;--grid:rgba(91,124,255,.07);
-  --sh:0 1px 2px rgba(0,0,0,.22),0 8px 24px rgba(0,0,0,.26);
+  --code:#0f1529;--grid:rgba(91,124,255,.07);
+  --sh:0 2px 6px rgba(0,0,0,.28),0 10px 26px rgba(0,0,0,.28);
   --tk-k:#d896ff;--tk-s:#7ee787;--tk-n:#f2b46d;
   --c4:#b18cff;--c4-soft:rgba(177,140,255,.16);--c5:#3cd1c9;--c5-soft:rgba(60,209,201,.16)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:560px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-main.inround{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+main.inround{padding-bottom:calc(188px + env(safe-area-inset-bottom))}
 .top{padding-top:max(16px,env(safe-area-inset-top))}
 h1{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
 h2{font-size:18px;font-weight:700;margin:26px 0 10px}
@@ -66,7 +66,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .btn.wide{width:100%}
 .btn:active{transform:scale(.98)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.box{background:var(--surf);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.box{background:var(--surf);border:1px solid var(--hair);border-radius:20px;padding:16px;box-shadow:var(--sh)}
 .box+.box{margin-top:12px}
 .note{font-size:14px;color:var(--mut)}
 /* Today band + subtle Book Spines progress strip */
@@ -105,9 +105,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .k-gist{--c:var(--kg)}.k-word{--c:var(--kw)}.k-quiz,.k-review{--c:var(--kq)}.k-formula{--c:var(--kf)}.k-work{--c:var(--kj)}.k-interview{--c:var(--ki)}.k-notation{--c:var(--kn)}.k-reinforce{--c:var(--kr)}
 .src{font-size:13px;color:var(--mut);font-weight:600;text-align:right}
 .chead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.card{position:relative;background:var(--surf);border-radius:26px;padding:20px;box-shadow:var(--sh);touch-action:pan-y;will-change:transform}
+.card{position:relative;background:var(--surf);border:1px solid var(--hair);border-radius:26px;padding:22px 20px;box-shadow:var(--sh);touch-action:pan-y;will-change:transform}
 .card.in{animation:rise .2s ease-out}
 @keyframes rise{from{transform:translateY(14px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes ansIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card.fresh{min-height:min(52vh,430px);display:flex;flex-direction:column}
 .card.fresh .body{flex:1;display:flex;flex-direction:column;justify-content:center}
 .front{font-size:27px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:16px 0 8px;overflow-wrap:anywhere}
@@ -124,7 +125,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .scroll{overflow-x:auto;margin:0 0 .8em}
 .md table{border-collapse:collapse;font-size:14px}.md td{border-bottom:1px solid var(--line);padding:5px 8px;white-space:nowrap}
 .q.md{margin-top:14px}
-.ans{margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}
+.ans{margin-top:16px;padding-top:16px;border-top:2px dashed var(--line);animation:ansIn .22s ease-out}
 .mine{background:var(--surf2);border-radius:14px;padding:10px 12px;margin:14px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .mine.mono{font-family:var(--mono);font-size:13.5px;line-height:1.45;border-left:3px solid var(--pri)}
 .mine b{display:block;font-size:12px;font-family:var(--sans);color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
@@ -264,8 +265,8 @@ textarea.mono{font-family:var(--mono);font-size:14px}
 .resume .btn{min-height:42px;padding:8px 14px;font-size:14px;border-radius:12px}
 .starb{margin:10px 0 0;justify-content:center;gap:8px;background:var(--surf);box-shadow:var(--sh);color:var(--ink)}
 .starb svg{width:18px;height:18px;color:var(--shaky);fill:currentColor}.starb span{background:var(--shaky);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px}
-.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--surf2);padding:4px;border-radius:16px;margin-bottom:14px}
-.seg button{min-height:40px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:12.5px;color:var(--mut);padding:0 2px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--surf2);padding:4px;border-radius:16px;margin-bottom:14px}
+.seg button{min-height:39px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:12px;letter-spacing:-.01em;color:var(--mut);padding:0 2px;transition:background .15s,color .15s}
 .seg button.on{background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
 /* Rich Skim: chapter intro, lab & example pills */
 .chintro{margin-bottom:12px}
@@ -380,7 +381,7 @@ textarea.mono{font-family:var(--mono);font-size:14px}
 .node.done .nring b{color:var(--easy)}
 .node.cur .nring b{color:var(--pri)}
 .ninfo b{display:block;font-size:16px;font-weight:800;line-height:1.25;color:var(--ink)}
-.ninfo span{display:block;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.35}
+.ninfo>span{display:block;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.35}
 .ntags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .ntags i{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;background:var(--surf2);color:var(--mut)}
 .node.cur .ntags i{background:var(--soft);color:var(--pri)}
@@ -595,12 +596,44 @@ button.ms-tok{font-family:var(--mono);font-size:11.5px;border:1px solid currentC
 .rm-sttitle{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.2}
 .rm-trail{position:relative;display:grid;gap:10px}
 .rm-trail::before{content:"";position:absolute;left:35px;top:24px;bottom:24px;width:3px;background:var(--line);border-radius:3px;z-index:0}
-.rm-node{position:relative;z-index:1;width:100%;text-align:left;background:var(--surf);border:2px solid transparent;border-radius:20px;padding:13px 14px;box-shadow:var(--sh);display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;transition:transform .12s,border-color .15s}
+.rm-node{position:relative;z-index:1;width:100%;text-align:left;background:var(--surf);border:1.5px solid var(--hair);border-radius:20px;padding:13px 14px;box-shadow:var(--sh);display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;transition:transform .12s,border-color .15s}
 .rm-node:active{transform:scale(.985)}
-.rm-node.here{border-color:var(--pri);box-shadow:0 4px 20px color-mix(in srgb,var(--pri) 18%,transparent)}
-.rm-node.done{border-color:color-mix(in srgb,var(--easy) 35%,transparent)}
-.rm-node.up{opacity:.78}
-.rm-here{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:99px;background:var(--pri);color:#fff;margin-left:6px;vertical-align:1px}
+.rm-node.here{border:2px solid var(--pri);box-shadow:0 6px 24px color-mix(in srgb,var(--pri) 20%,transparent)}
+.rm-node.here .nring::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pri) 42%,transparent);animation:rmPulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes rmPulse{0%{transform:scale(.94);opacity:.85}75%{transform:scale(1.16);opacity:0}100%{transform:scale(1.16);opacity:0}}
+.rm-node.done{border-color:color-mix(in srgb,var(--easy) 38%,transparent)}
+.rm-node.up{opacity:.82}
+.rm-here{display:inline-block!important;width:fit-content;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:99px;background:var(--pri);color:#fff;margin-left:6px;vertical-align:1px}
+/* Progressive disclosure: collapsed future stages on the Roadmap */
+details.rm-fold{margin:14px 0 0;background:var(--surf);border:1px solid var(--hair);border-radius:20px;box-shadow:var(--sh);padding:2px 14px;transition:opacity .15s}
+details.rm-fold:not([open]){opacity:.84}
+details.rm-fold[open]{padding-bottom:14px}
+details.rm-fold summary{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+details.rm-fold summary::after{flex:none}
+.rm-fmeta{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.rm-finfo{min-width:0}
+.rm-finfo b{display:block;font-size:15px;font-weight:800;color:var(--ink);line-height:1.25}
+.rm-finfo small{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Sticky thumb-zone Continue FAB (Fitts's Law: appears smoothly once top CTA scrolls off-screen) */
+.fab{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:6;max-width:calc(min(560px,100vw) - 32px);padding:12px 18px;border-radius:99px;border:0;background:var(--pri);color:#fff;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px color-mix(in srgb,var(--pri) 42%,rgba(0,0,0,.25));opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fab.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.fab:active{transform:translate(-50%,0) scale(.97)}
+.fab svg{width:18px;height:18px}
+/* Book Stop Drawer "Next Up" spotlight + mastery badge */
+.rm-spot{background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 11%,var(--surf)),var(--surf));border:1.5px solid color-mix(in srgb,var(--pri) 35%,var(--line));border-radius:16px;padding:11px 13px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rm-spot small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--pri)}
+.rm-spot b{display:block;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.25;margin-top:1px}
+.rm-spot .btn{min-height:38px;padding:6px 12px;font-size:13px;border-radius:11px;flex:none}
+.rm-chstat{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.rm-chstat.hi{background:color-mix(in srgb,var(--easy) 15%,transparent);color:var(--easy)}
+.rm-chstat.mid{background:var(--soft);color:var(--pri)}
+.rm-chstat.low{background:color-mix(in srgb,var(--miss) 14%,transparent);color:var(--miss)}
+.rm-chstat.dim{background:var(--surf2);color:var(--mut)}
+/* Session live queue micro-pills in round topbar */
+.rq{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mut)}
+.rq .rmiss{color:var(--miss);background:color-mix(in srgb,var(--miss) 13%,transparent);padding:1px 7px;border-radius:99px;font-size:11.5px}
+.acts{gap:16px}
+.acts button{min-width:60px}
 .rm-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .rm-tags i{font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;background:var(--surf2);color:var(--mut)}
 .rm-tags i.due{background:color-mix(in srgb,var(--miss) 13%,transparent);color:var(--miss)}
@@ -630,6 +663,15 @@ button.ms-tok{font-family:var(--mono);font-size:11.5px;border:1px solid currentC
 .rm-chacts button.pri{background:var(--soft);color:var(--pri)}
 .rm-chacts button.lab{background:color-mix(in srgb,var(--easy) 14%,transparent);color:var(--easy)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.lockin{margin:14px 0 6px;padding:12px 14px;background:rgba(8,24,88,.32);border-radius:18px}
+.lockin-row,.lockin-log div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lockin summary{cursor:pointer;font-size:14px;font-weight:600;padding:5px 0}
+.lockin time{display:block;font:600 clamp(22px,6.6vw,30px)/1.25 var(--mono);font-variant-numeric:tabular-nums}
+.lockin .btn{min-height:48px;min-width:94px;background:white;color:#1d3db8;border-radius:14px}
+.lockin .btn.running{background:#102356;color:white;border:1px solid #ffffff80}
+.lockin-log{max-height:180px;overflow:auto;font-size:14px}
+.lockin-log div{padding:8px 0;border-top:1px solid #ffffff35}
+.lockin-log b{font:500 14px var(--mono)}
 </style>
 </head>
 <body>
@@ -680,6 +722,7 @@ const IC = {
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
   map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  more: '<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>'};
 const icon = (n, cls) => '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>";
 const TABS = [["", "Roadmap", "map"], ["skim", "Library", "book"], ["progress", "Progress", "chart"], ["chapters", "Settings", "list"]];
@@ -1478,15 +1521,14 @@ function viewRound() {
   document.getElementById("tabs").style.display = "none";
   app.classList.add("inround");
   let h = '<div class="rbar"><a href="#" class="x" aria-label="Pause round">' + icon("x") + '</a><div class="prog"><i style="width:' + (100 * round.pos / round.q.length) +
-    '%"></i></div><span class="cnt">' + (round.pos + 1) + "/" + round.q.length + "</span></div>";
+    '%"></i></div><span class="rq">' + (round.missed.length ? '<span class="rmiss">' + round.missed.length + ' missed</span>' : "") + "<span>" + (round.pos + 1) + "/" + round.q.length + "</span></span></div>";
   h += '<div class="card in' + (it.shown ? "" : " fresh") + '" id="card"><div class="tint" id="tint"></div><div class="sbadge" id="sbadge"></div>' + cardFace(it, it.shown) + "</div>";
   const needFu = it.shown && !it.fu && it.c.k === "interview" && splitFollow(it.c.a);
   h += '<div class="acts">' +
     (round.undo && round.undo.pos === round.pos - 1 ? '<button id="undo">' + icon("undo") + "Undo</button>" : "") +
     '<button id="star" class="star' + (starred ? " on" : "") + '">' + icon("star") + (starred ? "Starred" : "Star") + "</button>" +
-    '<button id="later">' + icon("clock") + "Later</button>" +
     (it.shown || (it.imode && it.imode !== "r2") ? "" : '<button id="wr" class="' + (it.write ? "on" : "") + '">' + icon("pen") + "Write</button>") +
-    '<button id="ask">' + icon("chat") + 'Ask</button><button id="hide">' + icon("hide") + "Hide</button></div>";
+    '<button id="moreact">' + icon("more") + "More</button></div>";
   if (needFu) {
     h += '<div class="dock"><div class="in one"><button class="btn pri" id="fu">Show the follow-up answer</button></div></div>';
   } else if (it.shown && it.autoG != null && isGap(it.c)) {
@@ -1663,13 +1705,21 @@ function viewRound() {
   const wr = document.getElementById("wr");
   if (wr) wr.onclick = () => { it.write = !it.write; saveRound(); render(); if (it.write) { const t = document.getElementById("typed"); if (t) t.focus(); } };
   document.getElementById("star").onclick = () => { toggleStar(it.c.id); render(); };
-  document.getElementById("later").onclick = buryCurrent;
-  document.getElementById("ask").onclick = () => copyText(askPrompt([it.c], true), "Copied. Paste it into Claude.");
-  document.getElementById("hide").onclick = () => {
-    S.hide[it.c.id] = 1; S.t = Date.now(); save(); sync.meta();
-    round.q = round.q.filter((x, k) => k < round.pos || x.c.id !== it.c.id);
-    saveRound();
-    toast("Card hidden. Unhide in Search → Hidden."); render();
+  document.getElementById("moreact").onclick = () => {
+    openPicker("Card actions", [
+      ["later", "Skip until tomorrow", "Bury this card for today"],
+      ["ask", "Ask Claude about this card", "Copy story-style tutoring prompt"],
+      ["hide", "Hide card permanently", "Unhide anytime in Library → Search → Hidden"]
+    ], "", v => {
+      if (v === "later") buryCurrent();
+      else if (v === "ask") copyText(askPrompt([it.c], true), "Copied. Paste it into Claude.");
+      else if (v === "hide") {
+        S.hide[it.c.id] = 1; S.t = Date.now(); save(); sync.meta();
+        round.q = round.q.filter((x, k) => k < round.pos || x.c.id !== it.c.id);
+        saveRound();
+        toast("Card hidden. Unhide in Search → Hidden."); render();
+      }
+    });
   };
   app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { it.conf = b.dataset.c; it.shown = true; haptic(0); saveRound(); render(); window.scrollTo(0, 0); });
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => grade(+b.dataset.g));
@@ -1871,7 +1921,17 @@ function openBookRoadmapSheet(bid) {
     const st = bookRoadmapStats(bid);
     const sel = S.sel[bid] || [];
     const nextLocked = b.chapters.find(([n]) => sel.indexOf(n) < 0);
+    // Recommended chapter spotlight: lowest-recall unlocked chapter, or first unlocked chapter not yet 50% met, or first locked chapter
+    const unlockedStats = b.chapters.filter(([n]) => sel.indexOf(n) >= 0).map(([n, title]) => ({ n, title, cst: chapterStats(b, n) }));
+    const spotCh = unlockedStats.filter(x => x.cst.seen > 0 && x.cst.r < 0.85).sort((a, c) => a.cst.r - c.cst.r)[0]
+      || unlockedStats.find(x => x.cst.total > 0 && x.cst.seen / x.cst.total < 0.5)
+      || (nextLocked ? { n: nextLocked[0], title: nextLocked[1], locked: true } : unlockedStats[0]);
+
     let h = (notes[bid] ? '<p class="note" style="margin:0 0 10px;line-height:1.45">' + esc(notes[bid]) + "</p>" : "");
+    if (spotCh) {
+      h += '<div class="rm-spot"><div><small>' + (spotCh.locked ? "Next to unlock" : "Recommended next") + "</small><b>Ch " + spotCh.n + ". " + esc(spotCh.title) + '</b></div>' +
+        '<button type="button" class="btn pri" id="bkspot" data-ch="' + spotCh.n + '">' + (spotCh.locked ? "Unlock" : "Practice") + "</button></div>";
+    }
     h += '<div class="chstats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px">' +
       '<div style="background:var(--surf2);border-radius:14px;padding:10px 8px;text-align:center"><b style="display:block;font-size:19px;font-weight:800">' + st.unlockedCh + "/" + st.totalCh + '</b><span style="font-size:12px;color:var(--mut);font-weight:600">Unlocked</span></div>' +
       '<div style="background:var(--surf2);border-radius:14px;padding:10px 8px;text-align:center"><b style="display:block;font-size:19px;font-weight:800">' + st.pct + '%</b><span style="font-size:12px;color:var(--mut);font-weight:600">Cards met</span></div>' +
@@ -1888,10 +1948,12 @@ function openBookRoadmapSheet(bid) {
       const cpct = cst.total ? Math.round(100 * cst.seen / cst.total) : 0;
       const chLabs = ((ML && ML.LABS) || []).filter(l => l.book === bid && l.ch === n);
       const chExs = (deck.examples || []).filter(e => e.b === bid && e.c === n).length;
+      const badgeCls = !on ? "dim" : (cst.seen && cst.r >= 0.9 ? "hi" : cst.seen && cst.r < 0.75 ? "low" : "mid");
+      const badgeTxt = !on ? "Locked" : (cst.seen ? Math.round(100 * cst.r) + "%" : cpct + "%");
       h += '<div class="rm-ch' + (on ? " on" : "") + '"><div class="rm-chtop">' +
         '<input type="checkbox" data-rch="' + n + '"' + (on ? " checked" : "") + ' aria-label="Include chapter ' + n + '">' +
-        '<div><b>' + n + ". " + esc(title) + "</b><small>" + cst.seen + "/" + cst.total + " cards" + (cst.seen ? " · " + Math.round(100 * cst.r) + "% recall" : "") + (chExs ? " · " + chExs + " worked" : "") + "</small></div>" +
-        '<span style="font-size:12px;font-weight:800;color:' + (on ? "var(--pri)" : "var(--mut)") + '">' + cpct + "%</span></div>" +
+        '<div><b>' + n + ". " + esc(title) + "</b><small>" + cst.seen + "/" + cst.total + " cards" + (chExs ? " · " + chExs + " worked" : "") + "</small></div>" +
+        '<span class="rm-chstat ' + badgeCls + '">' + badgeTxt + "</span></div>" +
         '<div class="rm-chbar"><i style="width:' + cpct + "%;background:" + (cst.seen ? rColor(cst.r) : "var(--pri)") + '"></i></div>' +
         '<div class="rm-chacts">' +
         '<button type="button" class="pri" data-rcq="' + n + '">Quiz ch ' + n + "</button>" +
@@ -1901,6 +1963,17 @@ function openBookRoadmapSheet(bid) {
     }
     h += "</div>";
     box.innerHTML = h;
+
+    const bkspot = box.querySelector("#bkspot");
+    if (bkspot && spotCh) bkspot.onclick = () => {
+      if (spotCh.locked) {
+        S.sel[bid] = Array.from(new Set((S.sel[bid] || []).concat(spotCh.n))).sort((a, c) => a - c);
+        S.t = Date.now(); save(); sync.meta(); haptic(1); toast("Unlocked " + b.name + " Ch " + spotCh.n);
+        renderSheet(w); render();
+      } else {
+        closeSheet(); round = chapterRound(bid, spotCh.n); location.hash = "round";
+      }
+    };
 
     box.querySelector("#bkquiz").onclick = () => {
       if (!(S.sel[bid] || []).length && b.chapters.length) { S.sel[bid] = [b.chapters[0][0]]; S.t = Date.now(); save(); sync.meta(); }
@@ -1941,6 +2014,84 @@ function openBookRoadmapSheet(bid) {
   openSheet(b.name, '<div class="sprev" id="bkrm"></div>', renderSheet);
 }
 
+// Keep the timer separate from the large card state. Only taps write to storage.
+const studyKey = "quick-revision.study.v1";
+let studyTick, studyForeground = true;
+function studyClock() {
+  const wall = Date.now();
+  if (AND && typeof AND.elapsedMillis === "function")
+    return {wall, boot: AND.bootCount(), elapsed: AND.elapsedMillis()};
+  return {wall, boot: -1};
+}
+function studyStart(start, now) {
+  if (start.boot >= 0 && start.boot === now.boot && now.elapsed >= start.elapsed)
+    return now.wall - (now.elapsed - start.elapsed);
+  // Browser or phone reboot. The previous boot's elapsed clock is no longer usable.
+  return Math.min(now.wall, start.wall);
+}
+function studyTotals(state, now) {
+  const days = {...state.days};
+  if (!state.start) return days;
+  let cursor = studyStart(state.start, now);
+  while (cursor < now.wall) {
+    const date = new Date(cursor), key = ymd(date);
+    date.setHours(24, 0, 0, 0);
+    const end = Math.min(date.getTime(), now.wall);
+    days[key] = (days[key] || 0) + end - cursor;
+    cursor = end;
+  }
+  return days;
+}
+function studyTime(ms) {
+  const s = Math.floor(ms / 1000);
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(pad).join(":");
+}
+function showStudy(toggle = false) {
+  clearTimeout(studyTick);
+  const box = document.getElementById("lockin");
+  if (!box || !studyForeground || document.hidden) return;
+  const button = box.querySelector("button"), log = box.querySelector(".lockin-log");
+  let state;
+  const now = studyClock();
+  try {
+    state = JSON.parse(localStorage.getItem(studyKey)) || {days:{}};
+    if (toggle) {
+      state = state.start ? {days:studyTotals(state, now)} : {days:state.days, start:now};
+      localStorage.setItem(studyKey, JSON.stringify(state));
+      haptic(0);
+    }
+  } catch (e) {
+    toast("Couldn't save study time. Check device storage.");
+    if (toggle) showStudy();
+    return;
+  }
+  const date = new Date(now.wall), key = ymd(date);
+  const midnight = parseDay(key).getTime();
+  const ms = (state.days[key] || 0) + (state.start ?
+    now.wall - Math.max(midnight, studyStart(state.start, now)) : 0);
+  box.querySelector("time").textContent = studyTime(ms);
+  const label = state.start ? "Pause" : ms ? "Resume" : "Start";
+  if (button.textContent !== label) button.textContent = label;
+  button.classList.toggle("running", !!state.start);
+  button.onclick = () => showStudy(true);
+  if (log.dataset.day !== key || toggle) {
+    log.dataset.day = key;
+    box.closest(".sband").querySelector(".bandtop span").textContent =
+      date.toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"short"});
+    const days = studyTotals(state, now);
+    const keys = Object.keys(days).filter(d => d < key).sort().reverse();
+    log.innerHTML = keys.map(d => '<div><span>' +
+      parseDay(d).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}) +
+      '</span><b>' + studyTime(days[d]) + '</b></div>').join("") || "No previous study days yet.";
+  }
+  date.setHours(24, 0, 0, 0);
+  const remaining = date.getTime() - now.wall;
+  studyTick = setTimeout(() => showStudy(), state.start ? Math.min(remaining, 1000 - ms % 1000) : remaining);
+}
+window.studyVisible = visible => { studyForeground = visible; showStudy(); };
+document.addEventListener("visibilitychange", () => showStudy());
+window.addEventListener("storage", e => { if (e.key === studyKey) showStudy(); });
+
 function viewToday() {
   const sp = deck.sprint || {title: "Ready for micrograd & D2L", subtitle: "One-thumb interactive training", nodes: []};
   const allGaps = allGapCards(), closedAll = allGaps.filter(isGraduated).length;
@@ -1971,6 +2122,11 @@ function viewToday() {
 
   let h = '<section class="sband"><div class="bandtop"><span>' + parseDay(today()).toLocaleDateString(undefined, {weekday: "long", day: "numeric", month: "short"}) +
     '</span><span class="streak">' + icon("flame") + streak() + "</span></div>";
+  h += `<section class="lockin" id="lockin" aria-label="Study stopwatch">
+    <div class="lockin-row"><div><strong>Study time today</strong>
+      <time role="timer">00:00:00</time></div><button class="btn" type="button">Start</button></div>
+    <details><summary>Study history</summary><div class="lockin-log"></div></details>
+  </section>`;
   if (homeMode === "sprint") {
     h += '<div class="sp-hero"><div><span class="sp-kicker">' + icon("bolt") + 'Active Sprint</span><h1 class="sp-title">' + esc(sp.title) + '</h1><p class="sp-sub">' + esc(sp.subtitle) + "</p></div>" + ring(done, dailyGoal) + "</div>";
     h += spineStripHtml();
@@ -2033,9 +2189,8 @@ function viewToday() {
       const stBooks = stg.books.map(bid => ({ bid, st: bookRoadmapStats(bid) }));
       const anyUnlocked = stBooks.some(x => x.st.unlockedCh > 0);
       const allDone = stBooks.every(x => x.st.unlockedCh >= x.st.totalCh && x.st.pct >= 80);
-      h += '<div class="rm-stage"><div class="rm-sthead' + (allDone ? " done" : !anyUnlocked ? " lock" : "") + '">' +
-        '<span class="rm-stnum">Stage ' + stg.num + '</span><span class="rm-sttitle">' + esc(stg.title) + "</span></div>" +
-        '<div class="rm-trail">';
+      const isActiveStage = anyUnlocked || stg.num === curStage.num;
+      let inner = '<div class="rm-trail">';
       for (const { bid, st } of stBooks) {
         bookNum++;
         const isHere = bid === activeBook;
@@ -2048,21 +2203,29 @@ function viewToday() {
         if (st.labs) tags.push('<i class="lab">' + st.labs + " lab" + (st.labs > 1 ? "s" : "") + "</i>");
         if (st.exs) tags.push("<i>" + st.exs + " worked</i>");
         if (isUp) tags.push("<i>Upcoming</i>");
-        h += '<button type="button" class="rm-node' + (isHere ? " here" : isDone ? " done" : isUp ? " up" : "") + '" data-rmb="' + esc(bid) + '">' +
+        inner += '<button type="button" class="rm-node' + (isHere ? " here" : isDone ? " done" : isUp ? " up" : "") + '" data-rmb="' + esc(bid) + '">' +
           ringHtml +
           '<div class="ninfo"><b>' + bookNum + ". " + esc(bookName[bid] || bid) + (isHere ? '<span class="rm-here">You are here</span>' : "") + "</b>" +
           "<span>" + esc((notes[bid] || "").slice(0, 92)) + ((notes[bid] || "").length > 92 ? "…" : "") + "</span>" +
           '<div class="rm-tags">' + tags.join("") + "</div></div>" +
           '<span class="nchev">' + icon("next") + "</span></button>";
       }
-      h += "</div>";
+      inner += "</div>";
       if (stg.projectIdx != null && projs[stg.projectIdx]) {
         const pr = projs[stg.projectIdx];
-        h += '<button type="button" class="rm-proj" data-rmp="' + stg.projectIdx + '"><div class="rm-picon">★</div>' +
+        inner += '<button type="button" class="rm-proj" data-rmp="' + stg.projectIdx + '"><div class="rm-picon">★</div>' +
           '<div><b>Milestone: ' + esc(pr.title) + "</b><span>" + esc(pr.when) + " · tap for deliverable</span></div>" +
           '<span class="nchev">' + icon("next") + "</span></button>";
       }
-      h += "</div>";
+      if (isActiveStage) {
+        h += '<div class="rm-stage"><div class="rm-sthead' + (allDone ? " done" : "") + '">' +
+          '<span class="rm-stnum">Stage ' + stg.num + '</span><span class="rm-sttitle">' + esc(stg.title) + "</span></div>" + inner + "</div>";
+      } else {
+        const prTag = stg.projectIdx != null && projs[stg.projectIdx] ? " · ★ Milestone" : "";
+        h += '<details class="rm-fold"><summary><div class="rm-fmeta"><span class="rm-stnum" style="background:var(--surf2);color:var(--mut)">Stage ' + stg.num + '</span>' +
+          '<div class="rm-finfo"><b>' + esc(stg.title) + "</b><small>" + stBooks.length + " book" + (stBooks.length > 1 ? "s" : "") + " · " + esc(stg.sub) + prTag + "</small></div></div></summary>" +
+          '<div style="margin-top:4px">' + inner + "</div></details>";
+      }
     }
 
     // Collapsed Other / Studio Reference Books
@@ -2083,13 +2246,28 @@ function viewToday() {
   h += '<div class="fsrs-strip"><div><b>Quick FSRS Review</b><span>' + (dueAll ? dueAll + " due · " : "") + deck.cards.length.toLocaleString() + ' cards across your books</span></div>' +
     '<div style="display:flex;gap:8px">' + (fsrsR.q.length ? '<button class="btn pri" id="fsrsgo">Review</button>' : "") + '<button class="btn" id="libgo">Library</button></div></div>';
   h += '<p class="note" style="margin-top:16px;text-align:center">' + sync.status + "</p>";
+  const fabLabel = sprintActive ? "Continue · " + nextNd.title : (dueAll ? "Review " + Math.min(dueAll, S.set.len) + " due" : "Start study round");
+  h += '<button type="button" class="fab" id="fabgo">' + icon("bolt") + esc(fabLabel) + "</button>";
   app.innerHTML = h;
 
+  showStudy();
   app.querySelectorAll("[data-hm]").forEach(b => b.onclick = () => { homeMode = b.dataset.hm; haptic(0); render(); });
   const spgo = document.getElementById("spgo");
   if (spgo) spgo.onclick = () => { round = sprintWorkoutRound(); location.hash = "round"; };
   const maincta = document.getElementById("maincta");
   if (maincta) maincta.onclick = () => { round = sprintActive ? sprintWorkoutRound() : fsrsR; location.hash = "round"; };
+  const fabgo = document.getElementById("fabgo");
+  if (fabgo) {
+    fabgo.onclick = () => { round = sprintActive ? sprintWorkoutRound() : fsrsR; location.hash = "round"; };
+    const heroBtn = maincta || spgo;
+    if (heroBtn && typeof IntersectionObserver !== "undefined") {
+      if (window._fabObs) { try { window._fabObs.disconnect(); } catch (e) {} }
+      window._fabObs = new IntersectionObserver(entries => {
+        if (fabgo.isConnected) fabgo.classList.toggle("show", !entries[0].isIntersecting);
+      }, { threshold: 0.1 });
+      window._fabObs.observe(heroBtn);
+    }
+  }
   const os = document.getElementById("opensprint");
   if (os) os.onclick = () => { homeMode = "sprint"; haptic(0); render(); window.scrollTo(0, 0); };
   app.querySelectorAll("[data-nd]").forEach(b => b.onclick = () => { round = nodeRound(b.dataset.nd); location.hash = "round"; });
@@ -3097,6 +3275,7 @@ let tt;
 function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2400); }
 
 function render() {
+  clearTimeout(studyTick);
   if (!deck) return;
   const v = location.hash.replace("#", "");
   if (v !== "round") { app.classList.remove("inround"); document.getElementById("tabs").style.display = ""; round = null; }
